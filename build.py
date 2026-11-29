@@ -223,6 +223,11 @@ EXTRA_CSS = """
 #as-home .hook-vid{width:min(300px,74vw);margin:18px auto 20px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#000;aspect-ratio:9/16;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 #as-home .hook-vid wistia-player{display:block}
 #as-home .vsl-late .vsl-zone{max-width:860px;margin:0 auto}
+#as-home .hook-proof{font-size:13.5px;font-weight:800;letter-spacing:.02em;color:var(--cream);margin:0 auto 16px}
+#as-home .hook-proof .hp-stars{color:#ffc400;font-size:16px;letter-spacing:1px;margin-right:4px}
+#as-home .hook-proof i{font-style:normal;opacity:.5;margin:0 5px}
+#as-home .feefo-top{max-width:760px;margin:16px auto 0;background:#fff;border:1px solid rgba(201,162,75,.35);border-radius:18px;padding:8px;overflow:hidden}
+#as-home .feefo-top feefo-service-carousel{display:block}
 /* ===== NIGHT NURSE COST METER ===== */
 #as-home .meter{background:var(--ink2);color:var(--cream);padding:44px 0 46px;border-top:1px solid rgba(201,162,75,.25);text-align:center}
 #as-home .meter .sec-kicker{color:var(--gold)}
@@ -280,6 +285,8 @@ FOOT_SCRIPT = """
     var io3 = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ask.classList.add('in');io3.disconnect();}});},{threshold:.15});
     io3.observe(ask);
   }
+  // Smart bassinet: show newborn reviews first.
+  if(document.getElementById('asStage')){ setTimeout(function(){ var t=document.querySelector('#reviewTabs [data-filter="newborn"]'); if(t) t.click(); }, 400); }
   // Smart bassinet: stage selector swaps the message and tags the survey link with the stage.
   var st = document.getElementById('asStage');
   if(st){
@@ -558,6 +565,18 @@ def build(slug, p):
     h = sub_once(h, "  <!-- ===== WHO IT'S FOR ===== -->", vs_section(p) + "  <!-- ===== WHO IT'S FOR ===== -->", "vs")
     if p.get("hook"):
         h = sub_once(h, "  <!-- ===== WHO IT'S FOR ===== -->", late + "  <!-- ===== WHO IT'S FOR ===== -->", "late vsl")
+    if p.get("hook"):
+        # Social proof up top: counter + Feefo badge + Feefo carousel right under the hero, reviews right after the pain section.
+        def cut(h, start, end):
+            a = h.index(start); z = h.index(end)
+            return h[:a] + h[z:], h[a:z]
+        h, counter = cut(h, "  <!-- ===== COUNTER + FEEFO BADGE ===== -->", "  <!-- ===== WHY IT WORKS ===== -->")
+        h, reviews = cut(h, "  <!-- ===== REVIEWS ===== -->", "  <!-- ===== WORRIES ===== -->")
+        counter = sub_once(counter, '      </div>\n    </div>\n  </div>\n',
+                           '      </div>\n      <div class="feefo-top"><feefo-service-carousel></feefo-service-carousel></div>\n    </div>\n  </div>\n', "feefo carousel")
+        h = sub_once(h, "  <!-- ===== SMART BASSINET", counter + "  <!-- ===== SMART BASSINET", "counter up")
+        h = sub_once(h, "  <!-- ===== COMPARISON", reviews + "  <!-- ===== COMPARISON", "reviews up")
+        h = sub_once(h, '<p class="lede">', '<div class="hook-proof"><span class="hp-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5/5 on Feefo <i>&middot;</i> 130 video reviews <i>&middot;</i> 700+ babies sleeping</div>\n      <p class="lede">', "hook proof")
     # 5. 'Why it works' headline.
     h = sub_once(h, '<h2 class="sec-title">Not a course. Not an app. A world-class team on your baby.</h2>',
                  f'<h2 class="sec-title">{p["why_title"]}</h2>', "why")
