@@ -54,6 +54,27 @@ PAGES = {
         ],
         why_title="Not a course. Not an app. A world-class team on your baby.",
     ),
+    "smart-bassinet": dict(
+        source="g-bassinet",
+        pain="bassinet",
+        title="Before You Buy a Smart Bassinet | Actually Sleeping",
+        desc="A smart bassinet rocks your baby to sleep. It can't teach your baby to sleep. Dr. Samantha Abrahamson, PharmD, and her team can: 8-12 hours through the night within 14 days, or you don't pay.",
+        eyebrow="Before You Buy a Smart Bassinet",
+        h1="A Smart Bassinet Rocks Your Baby to Sleep. <em>It Can't Teach Your Baby to Sleep.</em>",
+        lede="It's the most expensive bassinet you can buy, and your baby is out of it in six months. Dr. Samantha Abrahamson, PharmD, and her team teach your baby the skill itself: 8&ndash;12 hours through the night, in a regular crib. <strong>700+ babies. 130 video reviews. Guaranteed.</strong>",
+        vs_kicker="Smart Bassinet vs. Actually Sleeping",
+        vs_title="A bassinet soothes your baby. We teach your baby to sleep.",
+        vs_copy="One is a gadget with an end date. The other is a skill your baby keeps.",
+        vs_them="A smart bassinet",
+        rows=[
+            ("What it does", "Rocks and shushes your baby back to sleep", "Teaches your baby to fall asleep on their own"),
+            ("How long it lasts", "Up to 6 months, then your baby has to move out", "A skill that works in any bed"),
+            ("Around 4 months", "Sleep changes and the wake-ups come back", "A plan built for your baby, adjusted every day"),
+            ("The move to the crib", "No motion, no help, and a baby who was never shown how", "Part of the plan from the start"),
+            ("If your baby still isn't sleeping", "You own a very expensive bassinet", "Sleeping through in 14 days, or you don't pay"),
+        ],
+        why_title="Not a gadget. A world-class team on your baby.",
+    ),
     "night-nurse": dict(
         source="g-nightnurse",
         pain="nurse",
@@ -185,6 +206,8 @@ EXTRA_CSS = """
 #as-home .ask.anim.in li:nth-child(4) .ask-a{animation-delay:1.05s}
 #as-home .ask.anim.in li:nth-child(5) .ask-a{animation-delay:1.4s}
 @keyframes asAsk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#as-home .stage-big{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(30px,6vw,52px);line-height:1.08;letter-spacing:-.02em;color:var(--gold);margin-top:6px;text-wrap:balance}
+#as-home .stage-copy{font-size:16.5px;line-height:1.6;color:rgba(250,247,241,.9);max-width:560px;margin:12px auto 0;text-wrap:pretty}
 /* ===== NIGHT NURSE COST METER ===== */
 #as-home .meter{background:var(--ink2);color:var(--cream);padding:44px 0 46px;border-top:1px solid rgba(201,162,75,.25);text-align:center}
 #as-home .meter .sec-kicker{color:var(--gold)}
@@ -219,7 +242,7 @@ FOOT_SCRIPT = """
   // Carry the ad source through to the survey. URL value wins; otherwise this page's default.
   var def = %(source)r, src = '';
   try { src = (new URLSearchParams(location.search).get('page_source') || '').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40); } catch(e){}
-  var tag = src || def;
+  var tag = src || def; window.__asTag = tag;
   document.querySelectorAll('a[href*="typeform.com"]').forEach(function(a){
     a.href = a.href.split('#')[0] + '#page_source=' + tag;
   });
@@ -240,6 +263,20 @@ FOOT_SCRIPT = """
     ask.classList.add('anim');
     var io3 = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ask.classList.add('in');io3.disconnect();}});},{threshold:.15});
     io3.observe(ask);
+  }
+  // Smart bassinet: stage selector swaps the message and tags the survey link with the stage.
+  var st = document.getElementById('asStage');
+  if(st){
+    st.addEventListener('click', function(ev){
+      var b = ev.target.closest ? ev.target.closest('.meter-opt[data-stage]') : null; if(!b) return;
+      var stage = b.getAttribute('data-stage');
+      st.querySelectorAll('.meter-opt').forEach(function(o){o.setAttribute('aria-pressed', o === b ? 'true' : 'false');});
+      st.querySelectorAll('.stage-panel').forEach(function(p){p.hidden = p.getAttribute('data-for') !== stage;});
+      var base = (window.__asTag || 'g-bassinet').replace(/-(expecting|newborn|older)$/, '');
+      document.querySelectorAll('a[href*="typeform.com"]').forEach(function(a){
+        a.href = a.href.split('#')[0] + '#page_source=' + base + '-' + stage;
+      });
+    });
   }
   // Meters. Night nurse: $40 an hour x 10 hours x nights. Sleep training: wake-ups a night x 30 nights a month.
   var m = document.getElementById('asMeter'); if(!m) return;
@@ -329,6 +366,8 @@ def meter_section(p):
         return ASK_SECTION
     if kind == "wake":
         return WAKE_METER
+    if kind == "bassinet":
+        return BASSINET_SECTION
     return ""
 
 
@@ -351,6 +390,44 @@ ASK_SECTION = """  <!-- ===== FIVE QUESTIONS (sleep consultant) ===== -->
             <p class="ask-a"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>130 video reviews on this page, plus reviews independently verified by Feefo.</p></li>
       </ol>
       <p class="meter-end">Five for five. That's why we can guarantee it.</p>
+    </div>
+  </section>
+"""
+
+BASSINET_SECTION = """  <!-- ===== SMART BASSINET: WHERE ARE YOU? ===== -->
+  <section class="meter" id="asStage">
+    <div class="wrap">
+      <div class="sec-kicker">The Real Cost of a Smart Bassinet</div>
+      <h2>$1,695 for a bassinet your baby uses for <em>six months.</em> Then what?</h2>
+      <p class="meter-copy">Tell us where you are, and see what a smart bassinet does and doesn't do for you.</p>
+      <div class="meter-box">
+        <div class="meter-q" id="asStageLabel">My baby</div>
+        <div class="meter-opts" role="group" aria-labelledby="asStageLabel">
+          <button type="button" class="meter-opt" data-stage="expecting" aria-pressed="true">Isn't born yet</button>
+          <button type="button" class="meter-opt" data-stage="newborn" aria-pressed="false">Was just born</button>
+          <button type="button" class="meter-opt" data-stage="older" aria-pressed="false">Is 10+ weeks old</button>
+        </div>
+        <div class="stage-panel" data-for="expecting">
+          <div class="stage-big">Don't buy it yet.</div>
+          <p class="stage-copy">You're about to spend $1,695 on something your baby will be out of by six months. Talk to Dr. Sam and her team first. Ask what actually gets a newborn sleeping, and what's worth setting up before your baby arrives.</p>
+        </div>
+        <div class="stage-panel" data-for="newborn" hidden>
+          <div class="stage-big">Start with the skill, not the gadget.</div>
+          <p class="stage-copy">We work with newborns. Get a plan built for your baby now, so a rocking bassinet never becomes the only way your baby can fall asleep. For babies under 10 weeks, the 14-day guarantee clock starts at their 10-week birthday.</p>
+        </div>
+        <div class="stage-panel" data-for="older" hidden>
+          <div class="stage-big">Your baby can learn this now.</div>
+          <p class="stage-copy">Whether you own a smart bassinet or are about to buy one, your baby is old enough to learn to fall asleep and stay asleep on their own. 8&ndash;12 hours through the night within 14 days, or you don't pay.</p>
+        </div>
+        <p class="meter-note">$1,695 is the SNOO Smart Sleeper list price on happiestbaby.com (2026). The SNOO is made for babies up to 6 months.</p>
+      </div>
+      <ul class="meter-pains">
+        <li><strong>It has an end date</strong><span>A smart bassinet is made for the first six months, or until your baby can get up on hands and knees. Then your baby has to move to a crib.</span></li>
+        <li><strong>The wake-ups come back</strong><span>Around four months, babies start waking between sleep cycles. A baby who has only ever been rocked back to sleep looks for that help every time.</span></li>
+        <li><strong>The crib is where it falls apart</strong><span>No motion, no sound, no help. And a baby who was never shown how to fall asleep without them.</span></li>
+      </ul>
+      <p class="meter-end">Or teach the skill once. Sleeping through the night in 14 days, or you don't pay.</p>
+      <p class="meter-note" style="margin-top:18px">SNOO&reg; is a registered trademark of Happiest Baby, Inc. Actually Sleeping LLC is not affiliated with, sponsored by or endorsed by Happiest Baby, Inc.</p>
     </div>
   </section>
 """
