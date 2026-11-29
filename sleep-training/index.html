@@ -31,6 +31,7 @@ gtag('config', 'AW-18599035563');
 })();
 </script>
 
+
 <!-- Hyros universal script -->
 <script>
 var hyrosHead = document.head;
@@ -2647,7 +2648,7 @@ hyrosHead.appendChild(hyrosScript);
       var stage = b.getAttribute('data-stage');
       st.querySelectorAll('.meter-opt').forEach(function(o){o.setAttribute('aria-pressed', o === b ? 'true' : 'false');});
       st.querySelectorAll('.stage-panel').forEach(function(p){p.hidden = p.getAttribute('data-for') !== stage;});
-      var base = (window.__asTag || 'g-bassinet').replace(/-(expecting|newborn|older)$/, '');
+      var base = (window.__asTag || def).replace(/-(expecting|newborn|older)$/, '');
       document.querySelectorAll('a[href*="typeform.com"]').forEach(function(a){
         a.href = a.href.split('#')[0] + '#page_source=' + base + '-' + stage;
       });
