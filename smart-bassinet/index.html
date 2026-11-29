@@ -401,6 +401,11 @@ hyrosHead.appendChild(hyrosScript);
 #as-home .hook-vid{width:min(300px,74vw);margin:18px auto 20px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#000;aspect-ratio:9/16;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 #as-home .hook-vid wistia-player{display:block}
 #as-home .vsl-late .vsl-zone{max-width:860px;margin:0 auto}
+#as-home .hook-proof{font-size:13.5px;font-weight:800;letter-spacing:.02em;color:var(--cream);margin:0 auto 16px}
+#as-home .hook-proof .hp-stars{color:#ffc400;font-size:16px;letter-spacing:1px;margin-right:4px}
+#as-home .hook-proof i{font-style:normal;opacity:.5;margin:0 5px}
+#as-home .feefo-top{max-width:760px;margin:16px auto 0;background:#fff;border:1px solid rgba(201,162,75,.35);border-radius:18px;padding:8px;overflow:hidden}
+#as-home .feefo-top feefo-service-carousel{display:block}
 /* ===== NIGHT NURSE COST METER ===== */
 #as-home .meter{background:var(--ink2);color:var(--cream);padding:44px 0 46px;border-top:1px solid rgba(201,162,75,.25);text-align:center}
 #as-home .meter .sec-kicker{color:var(--gold)}
@@ -444,6 +449,7 @@ hyrosHead.appendChild(hyrosScript);
       <h1>A Smart Bassinet Won't Get Your Baby Sleeping Through the Night. <em>Starting Young Will.</em></h1>
       <div class="hook-vid"><wistia-player media-id="uosxtvrhby" aspect="0.5625" player-color="c9a24b" autoplay silent-autoplay="allow"></wistia-player></div>
       <script src="https://fast.wistia.com/player.js" async></script>
+      <div class="hook-proof"><span class="hp-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5/5 on Feefo <i>&middot;</i> 130 video reviews <i>&middot;</i> 700+ babies sleeping</div>
       <p class="lede">
         A $2,000 bassinet rocks your baby back to sleep, and your baby learns to need it. Dr. Samantha Abrahamson, PharmD, and her team start with newborns and expecting parents: sleeping through the night by 8 to 10 weeks, with no cry-it-out battles. <strong>700+ babies. 130 video reviews. Guaranteed.</strong>
       </p>
@@ -454,6 +460,26 @@ hyrosHead.appendChild(hyrosScript);
       </div>
     </div>
   </header>
+  <!-- ===== COUNTER + FEEFO BADGE ===== -->
+  <div class="counter" id="asCounter">
+    <div class="wrap">
+      <div class="counter-num"><span id="asCounterNum">700</span><span class="plus">+</span></div>
+      <div class="counter-label">Babies Sleeping &amp; Counting</div>
+      <p class="counter-sub">Families coached to sleep through the night — <em>and not just one good night.</em> We don't count a baby unless they've slept through 14+ nights straight, naps &amp; all, fully sleep trained.</p>
+      <div class="feefo-proof" aria-label="Independently verified Feefo reviews with a 5 out of 5 service rating">
+        <div class="feefo-proof-copy">
+          <span class="feefo-check" aria-hidden="true">&#10003;</span>
+          <span><strong>Independently verified reviews</strong><small>Collected and verified by Feefo</small></span>
+        </div>
+        <div class="feefo-rating" aria-hidden="true">
+          <span class="feefo-wordmark">feefo<span class="feefo-loops"><i></i><i></i></span></span>
+          <span class="feefo-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="feefo-score">5/5<small>EXCEPTIONAL</small></span>
+        </div>
+      </div>
+      <div class="feefo-top"><feefo-service-carousel></feefo-service-carousel></div>
+    </div>
+  </div>
   <!-- ===== SMART BASSINET: THE REAL PROBLEM + START YOUNG ===== -->
   <section class="meter" id="asStage">
     <div class="wrap">
@@ -499,132 +525,6 @@ hyrosHead.appendChild(hyrosScript);
       </div>
       <p class="meter-end">Skip the gadget. Teach the skill from day one.</p>
       <p class="meter-note" style="margin-top:18px">List prices on the makers' sites, November 2026: SNOO Smart Sleeper $1,695, Cradlewise $1,999. SNOO&reg; is a registered trademark of Happiest Baby, Inc. Cradlewise&reg; is a trademark of Cradlewise, Inc. Actually Sleeping LLC is not affiliated with, sponsored by or endorsed by either company.</p>
-    </div>
-  </section>
-  <!-- ===== COMPARISON (matched to the search) ===== -->
-  <section class="vs">
-    <div class="wrap">
-      <div class="sec-kicker">Smart Bassinet vs. Actually Sleeping</div>
-      <h2 class="sec-title narrow">A bassinet rocks your baby. We teach your baby to sleep.</h2>
-      <p class="sec-copy">One builds a habit you'll have to break. The other builds the skill from the start.</p>
-      <div class="vs2" id="asVs">
-        <div class="vs2-head" aria-hidden="true"><span>A smart bassinet</span><span>Actually <em>Sleeping</em></span></div>
-        <div class="vs2-row">
-          <h3>What it does</h3>
-          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>Rocks and shushes your baby back to sleep</p>
-          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Teaches your baby to fall asleep on their own</p>
-        </div>
-        <div class="vs2-row">
-          <h3>Night wake-ups</h3>
-          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>They keep coming, and you still get up</p>
-          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Sleeping through the night by 8 to 10 weeks</p>
-        </div>
-        <div class="vs2-row">
-          <h3>The habit it builds</h3>
-          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>A baby who needs motion to fall asleep</p>
-          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>A baby who falls asleep on their own, anywhere</p>
-        </div>
-        <div class="vs2-row">
-          <h3>Travel, daycare, grandma's</h3>
-          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>No bassinet, no sleep</p>
-          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>The skill goes where your baby goes</p>
-        </div>
-        <div class="vs2-row">
-          <h3>When your baby outgrows it</h3>
-          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>An older, stronger baby and a habit to break</p>
-          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Nothing to break. The habits were right from the start</p>
-        </div>
-        <div class="vs2-row">
-          <h3>If it doesn't work</h3>
-          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>You own a $2,000 bassinet</p>
-          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Guaranteed, or you don't pay</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- ===== FULL TRAINING (moved down) ===== -->
-  <section class="meter vsl-late">
-    <div class="wrap">
-      <h2>Now watch the full training</h2>
-      <p class="meter-copy">Dr. Sam walks through exactly how we get babies sleeping through the night.</p>
-      <div class="vsl-zone" id="asVslBlock">
-        <div class="vsl-label">Sam's Free Training</div>
-        <div id="asVslPointer">&#9660; WATCH THIS VIDEO FIRST &#9660;</div>
-        <div id="asVslFrame">
-          <button class="vsl-poster" id="asVslPoster" type="button" data-src="https://fast.wistia.net/embed/iframe/z3jubinqt8?seo=true&videoFoam=false&playerColor=c9a24b&autoPlay=true" aria-label="Play Sam's free training video">
-            <span class="vp-kicker">Sam's free training</span>
-            <span class="vp-title">How we get babies sleeping <em>8&ndash;12 hours</em> through the night</span>
-            <span class="vp-row" aria-hidden="true"><img class="vp-sam" src="https://samanthaabrahamson.com/samantha-abrahamson.jpg" alt="" width="72" height="72" decoding="async"><span class="vp-point">&#128073;</span><span class="vp-play"></span></span>
-            <span class="vp-note">Tap to watch with Dr. Sam &middot; sound on</span>
-          </button>
-        </div>
-        <p class="vsl-sub">Sound on &#128266; &mdash; this is required before your consultation. <b>We don't work with anyone who hasn't watched it.</b></p>
-      </div>
-    </div>
-  </section>
-  <!-- ===== WHO IT'S FOR ===== -->
-  <section class="whofor">
-    <div class="wrap">
-      <div class="kicker">Who We Work With</div>
-      <h2>Built for parents whose performance can't survive broken sleep.</h2>
-      <p>Our clients are people who operate at a high level all day — and can't do it on 4 hours of sleep. They don't want another book, app, or Facebook-group theory. They want the outcome, handled by the best, guaranteed.</p>
-      <div class="roles">
-        <span class="role">Surgeons &amp; Physicians</span>
-        <span class="role">Founders &amp; Executives</span>
-        <span class="role">Attorneys</span>
-        <span class="role">Athletes</span>
-        <span class="role">Pilots &amp; First Responders</span>
-        <span class="role">Business Owners</span>
-      </div>
-      <p class="closer">"We're not the cheapest. We're the best — and we're the only ones who guarantee it."</p>
-    </div>
-  </section>
-  <!-- ===== COUNTER + FEEFO BADGE ===== -->
-  <div class="counter" id="asCounter">
-    <div class="wrap">
-      <div class="counter-num"><span id="asCounterNum">700</span><span class="plus">+</span></div>
-      <div class="counter-label">Babies Sleeping &amp; Counting</div>
-      <p class="counter-sub">Families coached to sleep through the night — <em>and not just one good night.</em> We don't count a baby unless they've slept through 14+ nights straight, naps &amp; all, fully sleep trained.</p>
-      <div class="feefo-proof" aria-label="Independently verified Feefo reviews with a 5 out of 5 service rating">
-        <div class="feefo-proof-copy">
-          <span class="feefo-check" aria-hidden="true">&#10003;</span>
-          <span><strong>Independently verified reviews</strong><small>Collected and verified by Feefo</small></span>
-        </div>
-        <div class="feefo-rating" aria-hidden="true">
-          <span class="feefo-wordmark">feefo<span class="feefo-loops"><i></i><i></i></span></span>
-          <span class="feefo-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-          <span class="feefo-score">5/5<small>EXCEPTIONAL</small></span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- ===== WHY IT WORKS ===== -->
-  <section class="section">
-    <div class="wrap">
-      <div class="narrow">
-        <div class="sec-kicker">Why This Works When Nothing Else Did</div>
-        <h2 class="sec-title">Not a gadget. A world-class team on your baby.</h2>
-        <p class="sec-copy">
-          Google is contradictory. Books leave you alone at 3 AM. Courses give you theory and wish you luck. Actually Sleeping is a <strong>proprietary, proven method</strong> executed with you by <strong>Dr. Samantha and her expert team, one-on-one</strong> — a real plan built around your baby, adjusted in real time, until it's done.
-        </p>
-      </div>
-      <div class="std-grid">
-        <div class="std">
-          <div class="n">Step One</div>
-          <h3>The 1% Diagnostic</h3>
-          <p>Before night one, we find everything blocking your baby's sleep — schedule, feeds, temperament, environment, and the exact pattern keeping your household exhausted.</p>
-        </div>
-        <div class="std">
-          <div class="n">Step Two</div>
-          <h3>Your Custom Plan</h3>
-          <p>A precise sleep plan built for your baby, your home, and your schedule — including nights, naps, and exactly what to do at every moment.</p>
-        </div>
-        <div class="std">
-          <div class="n">Step Three</div>
-          <h3>Coached Until It's Done</h3>
-          <p>Daily one-on-one coaching with real-time adjustments. Most babies are sleeping through within 24&ndash;48 hours — and it sticks, guaranteed.</p>
-        </div>
-      </div>
     </div>
   </section>
   <!-- ===== REVIEWS ===== -->
@@ -1931,6 +1831,113 @@ hyrosHead.appendChild(hyrosScript);
       <p class="cta-sub dark">All 130 reviews above are real clients · <a href="https://www.actuallysleeping.com/reviews/" style="font-weight:800;color:var(--gold-deep)">full reviews page &rarr;</a></p>
     </div>
   </section>
+  <!-- ===== COMPARISON (matched to the search) ===== -->
+  <section class="vs">
+    <div class="wrap">
+      <div class="sec-kicker">Smart Bassinet vs. Actually Sleeping</div>
+      <h2 class="sec-title narrow">A bassinet rocks your baby. We teach your baby to sleep.</h2>
+      <p class="sec-copy">One builds a habit you'll have to break. The other builds the skill from the start.</p>
+      <div class="vs2" id="asVs">
+        <div class="vs2-head" aria-hidden="true"><span>A smart bassinet</span><span>Actually <em>Sleeping</em></span></div>
+        <div class="vs2-row">
+          <h3>What it does</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>Rocks and shushes your baby back to sleep</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Teaches your baby to fall asleep on their own</p>
+        </div>
+        <div class="vs2-row">
+          <h3>Night wake-ups</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>They keep coming, and you still get up</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Sleeping through the night by 8 to 10 weeks</p>
+        </div>
+        <div class="vs2-row">
+          <h3>The habit it builds</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>A baby who needs motion to fall asleep</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>A baby who falls asleep on their own, anywhere</p>
+        </div>
+        <div class="vs2-row">
+          <h3>Travel, daycare, grandma's</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>No bassinet, no sleep</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>The skill goes where your baby goes</p>
+        </div>
+        <div class="vs2-row">
+          <h3>When your baby outgrows it</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>An older, stronger baby and a habit to break</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Nothing to break. The habits were right from the start</p>
+        </div>
+        <div class="vs2-row">
+          <h3>If it doesn't work</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>A smart bassinet</b>You own a $2,000 bassinet</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Guaranteed, or you don't pay</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== FULL TRAINING (moved down) ===== -->
+  <section class="meter vsl-late">
+    <div class="wrap">
+      <h2>Now watch the full training</h2>
+      <p class="meter-copy">Dr. Sam walks through exactly how we get babies sleeping through the night.</p>
+      <div class="vsl-zone" id="asVslBlock">
+        <div class="vsl-label">Sam's Free Training</div>
+        <div id="asVslPointer">&#9660; WATCH THIS VIDEO FIRST &#9660;</div>
+        <div id="asVslFrame">
+          <button class="vsl-poster" id="asVslPoster" type="button" data-src="https://fast.wistia.net/embed/iframe/z3jubinqt8?seo=true&videoFoam=false&playerColor=c9a24b&autoPlay=true" aria-label="Play Sam's free training video">
+            <span class="vp-kicker">Sam's free training</span>
+            <span class="vp-title">How we get babies sleeping <em>8&ndash;12 hours</em> through the night</span>
+            <span class="vp-row" aria-hidden="true"><img class="vp-sam" src="https://samanthaabrahamson.com/samantha-abrahamson.jpg" alt="" width="72" height="72" decoding="async"><span class="vp-point">&#128073;</span><span class="vp-play"></span></span>
+            <span class="vp-note">Tap to watch with Dr. Sam &middot; sound on</span>
+          </button>
+        </div>
+        <p class="vsl-sub">Sound on &#128266; &mdash; this is required before your consultation. <b>We don't work with anyone who hasn't watched it.</b></p>
+      </div>
+    </div>
+  </section>
+  <!-- ===== WHO IT'S FOR ===== -->
+  <section class="whofor">
+    <div class="wrap">
+      <div class="kicker">Who We Work With</div>
+      <h2>Built for parents whose performance can't survive broken sleep.</h2>
+      <p>Our clients are people who operate at a high level all day — and can't do it on 4 hours of sleep. They don't want another book, app, or Facebook-group theory. They want the outcome, handled by the best, guaranteed.</p>
+      <div class="roles">
+        <span class="role">Surgeons &amp; Physicians</span>
+        <span class="role">Founders &amp; Executives</span>
+        <span class="role">Attorneys</span>
+        <span class="role">Athletes</span>
+        <span class="role">Pilots &amp; First Responders</span>
+        <span class="role">Business Owners</span>
+      </div>
+      <p class="closer">"We're not the cheapest. We're the best — and we're the only ones who guarantee it."</p>
+    </div>
+  </section>
+  <!-- ===== WHY IT WORKS ===== -->
+  <section class="section">
+    <div class="wrap">
+      <div class="narrow">
+        <div class="sec-kicker">Why This Works When Nothing Else Did</div>
+        <h2 class="sec-title">Not a gadget. A world-class team on your baby.</h2>
+        <p class="sec-copy">
+          Google is contradictory. Books leave you alone at 3 AM. Courses give you theory and wish you luck. Actually Sleeping is a <strong>proprietary, proven method</strong> executed with you by <strong>Dr. Samantha and her expert team, one-on-one</strong> — a real plan built around your baby, adjusted in real time, until it's done.
+        </p>
+      </div>
+      <div class="std-grid">
+        <div class="std">
+          <div class="n">Step One</div>
+          <h3>The 1% Diagnostic</h3>
+          <p>Before night one, we find everything blocking your baby's sleep — schedule, feeds, temperament, environment, and the exact pattern keeping your household exhausted.</p>
+        </div>
+        <div class="std">
+          <div class="n">Step Two</div>
+          <h3>Your Custom Plan</h3>
+          <p>A precise sleep plan built for your baby, your home, and your schedule — including nights, naps, and exactly what to do at every moment.</p>
+        </div>
+        <div class="std">
+          <div class="n">Step Three</div>
+          <h3>Coached Until It's Done</h3>
+          <p>Daily one-on-one coaching with real-time adjustments. Most babies are sleeping through within 24&ndash;48 hours — and it sticks, guaranteed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- ===== WORRIES ===== -->
   <section class="section" id="worries">
     <div class="wrap">
@@ -2657,6 +2664,8 @@ hyrosHead.appendChild(hyrosScript);
     var io3 = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ask.classList.add('in');io3.disconnect();}});},{threshold:.15});
     io3.observe(ask);
   }
+  // Smart bassinet: show newborn reviews first.
+  if(document.getElementById('asStage')){ setTimeout(function(){ var t=document.querySelector('#reviewTabs [data-filter="newborn"]'); if(t) t.click(); }, 400); }
   // Smart bassinet: stage selector swaps the message and tags the survey link with the stage.
   var st = document.getElementById('asStage');
   if(st){
