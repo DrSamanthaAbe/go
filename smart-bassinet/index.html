@@ -390,11 +390,14 @@ hyrosHead.appendChild(hyrosScript);
 #as-home .stage-copy{font-size:16.5px;line-height:1.6;color:rgba(250,247,241,.9);max-width:560px;margin:12px auto 0;text-wrap:pretty}
 #as-home .stage-box{margin-top:30px}
 #as-home .stage-lead{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,26px);line-height:1.2;color:var(--cream);margin-bottom:16px;text-wrap:balance}
-#as-home .stage-video{display:flex;align-items:center;justify-content:center;gap:22px;margin:30px auto 0;max-width:640px;text-align:left}
-#as-home .stage-video video{width:210px;flex:none;aspect-ratio:9/16;border-radius:16px;background:#000;border:1px solid rgba(201,162,75,.4);display:block}
-#as-home .stage-video-cap strong{display:block;font-family:'Playfair Display',serif;font-size:22px;line-height:1.2;color:var(--gold);margin-bottom:8px}
-#as-home .stage-video-cap span{font-size:15.5px;line-height:1.55;color:rgba(250,247,241,.85)}
-@media(max-width:560px){#as-home .stage-video{flex-direction:column;text-align:center}#as-home .stage-video video{width:min(260px,78vw)}}
+#as-home .sy{margin:38px auto 0;max-width:980px}
+#as-home .sy-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3.4vw,32px);color:var(--gold);line-height:1.15}
+#as-home .sy-sub{font-size:16px;color:rgba(250,247,241,.85);margin:8px auto 20px;max-width:520px}
+#as-home .sy-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#as-home .sy-row figure{margin:0}
+#as-home .sy-row wistia-player{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.4);background:#000;aspect-ratio:9/16}
+#as-home .sy-row figcaption{font-family:'Playfair Display',serif;font-size:17px;line-height:1.25;color:var(--cream);margin-top:10px;text-wrap:balance}
+@media(max-width:760px){#as-home .sy-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 10px;-webkit-overflow-scrolling:touch}#as-home .sy-row figure{scroll-snap-align:center}}
 /* ===== NIGHT NURSE COST METER ===== */
 #as-home .meter{background:var(--ink2);color:var(--cream);padding:44px 0 46px;border-top:1px solid rgba(201,162,75,.25);text-align:center}
 #as-home .meter .sec-kicker{color:var(--gold)}
@@ -483,23 +486,28 @@ hyrosHead.appendChild(hyrosScript);
         </div>
         <div class="stage-panel" data-for="expecting">
           <div class="stage-big">Sleeping through the night by 8 to 10 weeks. Guaranteed.</div>
-          <p class="stage-copy">Talk to Dr. Sam and her team before you spend $2,000 on a bassinet. You bring your baby home already knowing what to do, and you lay the right habits from day one. No cry-it-out battles. You don't even have to pull night feeds.</p>
+          <p class="stage-copy">Talk to Dr. Sam and her team before you spend $2,000 on a bassinet. You bring your baby home already knowing what to do, and you lay the right habits from day one. No cry-it-out battles. You don't pull night feeds. Your baby drops them on their own.</p>
         </div>
         <div class="stage-panel" data-for="newborn" hidden>
           <div class="stage-big">Sleeping through the night by 8 to 10 weeks. Guaranteed.</div>
-          <p class="stage-copy">We start right away. You lay the right habits in the first weeks, so there's never a bad one to break. No cry-it-out battles. You don't even have to pull night feeds. Your baby just starts sleeping through.</p>
+          <p class="stage-copy">We start right away. You lay the right habits in the first weeks, so there's never a bad one to break. No cry-it-out battles. You don't pull night feeds. Your baby drops them on their own and starts sleeping through.</p>
         </div>
         <div class="stage-panel" data-for="older" hidden>
           <div class="stage-big">A few nights. Not another six months of waiting.</div>
           <p class="stage-copy">With or without a smart bassinet, your baby already has a habit, and every week you wait makes it harder to break. Dr. Sam and her team break it fast, with the least tears possible. 8&ndash;12 hours through the night within 14 days, or you don't pay.</p>
         </div>
       </div>
-      <div class="stage-video">
-        <video controls playsinline preload="none" poster="start-young.jpg" aria-label="Dr. Sam on why you start young">
-          <source src="start-young.mp4" type="video/mp4">
-        </video>
-        <div class="stage-video-cap"><strong>Dr. Sam: why you start young</strong><span>&ldquo;You're just laying healthy habits instead of having to break them later.&rdquo; 1 minute.</span></div>
+      <div class="sy">
+        <div class="sy-title">Hear it from Dr. Sam</div>
+        <p class="sy-sub">Four short videos on why you start young, and why waiting makes it harder.</p>
+        <div class="sy-row">
+          <figure><wistia-player media-id="6wu6exg6a1" aspect="0.5625"></wistia-player><figcaption>Weeks old, not five months</figcaption></figure>
+          <figure><wistia-player media-id="y64pzp4mkk" aspect="0.5625"></wistia-player><figcaption>You don't even pull night feeds</figcaption></figure>
+          <figure><wistia-player media-id="jx4a97dwmm" aspect="0.5625"></wistia-player><figcaption>Whoever told you to wait was wrong</figcaption></figure>
+          <figure><wistia-player media-id="uosxtvrhby" aspect="0.5625"></wistia-player><figcaption>No habit, nothing to break</figcaption></figure>
+        </div>
       </div>
+      <script src="https://fast.wistia.com/player.js" async></script>
       <p class="meter-end">Skip the gadget. Teach the skill from day one.</p>
       <p class="meter-note" style="margin-top:18px">List prices on the makers' sites, November 2026: SNOO Smart Sleeper $1,695, Cradlewise $1,999. SNOO&reg; is a registered trademark of Happiest Baby, Inc. Cradlewise&reg; is a trademark of Cradlewise, Inc. Actually Sleeping LLC is not affiliated with, sponsored by or endorsed by either company.</p>
     </div>
