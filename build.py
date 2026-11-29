@@ -57,7 +57,7 @@ PAGES = {
     "smart-bassinet": dict(
         source="g-bassinet",
         pain="bassinet",
-        hook="uosxtvrhby",
+        hook="oe5gbfx3bn",
         title="Before You Buy a Smart Bassinet | Actually Sleeping",
         desc="A smart bassinet rocks your baby back to sleep and your baby learns to need it. Dr. Samantha Abrahamson, PharmD, and her team start with newborns and expecting parents: sleeping through the night by 8 to 10 weeks, guaranteed.",
         eyebrow="Before You Buy a Smart Bassinet",
@@ -215,11 +215,14 @@ EXTRA_CSS = """
 #as-home .sy{margin:38px auto 0;max-width:760px}
 #as-home .sy-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3.4vw,32px);color:var(--gold);line-height:1.15}
 #as-home .sy-sub{font-size:16px;color:rgba(250,247,241,.85);margin:8px auto 20px;max-width:520px}
-#as-home .sy-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-#as-home .sy-row figure{margin:0}
-#as-home .sy-row wistia-player{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.4);background:#000;aspect-ratio:9/16}
-#as-home .sy-row figcaption{font-family:'Playfair Display',serif;font-size:17px;line-height:1.25;color:var(--cream);margin-top:10px;text-wrap:balance}
-@media(max-width:760px){#as-home .sy-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 10px;-webkit-overflow-scrolling:touch}#as-home .sy-row figure{scroll-snap-align:center}}
+#as-home .sy-item{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:center;text-align:left;margin-top:26px;padding-top:26px;border-top:1px solid rgba(250,247,241,.14)}
+#as-home .sy-vid{border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.4);background:#000;aspect-ratio:9/16}
+#as-home .sy-vid wistia-player{display:block}
+#as-home .sy-text h3{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(21px,2.6vw,27px);line-height:1.2;color:var(--cream);margin:0 0 14px;text-wrap:balance}
+#as-home .sy-text ul{list-style:none;margin:0;padding:0}
+#as-home .sy-text li{position:relative;padding:0 0 12px 26px;font-size:16px;line-height:1.5;color:rgba(250,247,241,.88)}
+#as-home .sy-text li:before{content:'';position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+@media(max-width:640px){#as-home .sy-item{grid-template-columns:1fr;gap:18px}#as-home .sy-vid{width:min(260px,74vw);margin:0 auto}}
 #as-home .hook-vid{width:min(300px,74vw);margin:18px auto 20px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#000;aspect-ratio:9/16;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 #as-home .hook-vid wistia-player{display:block}
 #as-home .vsl-late .vsl-zone{max-width:860px;margin:0 auto}
@@ -228,6 +231,11 @@ EXTRA_CSS = """
 #as-home .hook-proof i{font-style:normal;opacity:.5;margin:0 5px}
 #as-home .feefo-top{max-width:760px;margin:16px auto 0;background:#fff;border:1px solid rgba(201,162,75,.35);border-radius:18px;padding:8px;overflow:hidden}
 #as-home .feefo-top feefo-service-carousel{display:block}
+#as-home .hook-vid{position:relative}
+#as-home .hook-sound{position:absolute;top:12px;right:12px;z-index:5;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:800 13.5px 'Outfit',sans-serif;letter-spacing:.02em;padding:10px 15px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+#as-home .hook-sound:active{transform:scale(.97)}
+#as-home .hook-sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#as-home .hook-sound[hidden]{display:none}
 /* ===== NIGHT NURSE COST METER ===== */
 #as-home .meter{background:var(--ink2);color:var(--cream);padding:44px 0 46px;border-top:1px solid rgba(201,162,75,.25);text-align:center}
 #as-home .meter .sec-kicker{color:var(--gold)}
@@ -452,12 +460,31 @@ BASSINET_SECTION = """  <!-- ===== SMART BASSINET: THE REAL PROBLEM + START YOUN
         </div>
       </div>
       <div class="sy">
-        <div class="sy-title">More from Dr. Sam</div>
-        <p class="sy-sub">Three more short videos on why you start young, and why waiting makes it harder.</p>
-        <div class="sy-row">
-          <figure><wistia-player media-id="6wu6exg6a1" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>Weeks old, not five months</figcaption></figure>
-          <figure><wistia-player media-id="y64pzp4mkk" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>You don't even pull night feeds</figcaption></figure>
-          <figure><wistia-player media-id="jx4a97dwmm" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>Whoever told you to wait was wrong</figcaption></figure>
+        <div class="sy-title">Two more videos from Dr. Sam</div>
+        <p class="sy-sub">Here's what each one covers, so you know what you'll get from watching.</p>
+        <div class="sy-item">
+          <div class="sy-vid"><wistia-player media-id="8gwdjiesur" aspect="0.5625" player-color="c9a24b"></wistia-player></div>
+          <div class="sy-text">
+            <h3>Why smart bassinets backfire, and what to buy instead</h3>
+            <ul>
+              <li>Why a bassinet that rocks your baby keeps them from ever learning to fall asleep on their own</li>
+              <li>What really happens the night your baby moves to a crib</li>
+              <li>The plain, inexpensive kind of bassinet Dr. Sam is getting for her own twins</li>
+              <li>How babies who learn this skill drop their night feeds on their own</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sy-item">
+          <div class="sy-vid"><wistia-player media-id="uosxtvrhby" aspect="0.5625" player-color="c9a24b"></wistia-player></div>
+          <div class="sy-text">
+            <h3>Why starting at weeks old changes everything</h3>
+            <ul>
+              <li>Why sleep training is far less intense at four weeks than at five months</li>
+              <li>What to get right during the day before your baby ever goes in the crib awake</li>
+              <li>Why you don't have to pull night feeds when there's no habit yet</li>
+              <li>What to do if your baby is already months old</li>
+            </ul>
+          </div>
         </div>
       </div>
       <p class="meter-end">Skip the gadget. Teach the skill from day one.</p>
@@ -554,8 +581,11 @@ def build(slug, p):
         assert m, "vsl block"
         vsl = m.group(1)
         h = h[:m.start()] + h[m.end():]
-        hook = ('<div class="hook-vid"><wistia-player media-id="%s" aspect="0.5625" player-color="c9a24b" autoplay silent-autoplay="allow"></wistia-player></div>\n'
-                '      <script src="https://fast.wistia.com/player.js" async></script>\n      ') % p["hook"]
+        hook = ('<div class="hook-vid"><wistia-player id="asHookPlayer" media-id="%s" aspect="0.5625" player-color="c9a24b" autoplay muted></wistia-player>'
+                '<button type="button" class="hook-sound" id="asHookSound">&#128266; Tap for sound</button></div>\n'
+                '      <script src="https://fast.wistia.com/player.js" async></script>\n'
+                '      <script>(function(){var b=document.getElementById("asHookSound"),p=document.getElementById("asHookPlayer");if(!b||!p)return;'
+                'b.addEventListener("click",function(){try{p.muted=false;p.currentTime=0;var r=p.play&&p.play();if(r&&r.catch)r.catch(function(){});}catch(e){}b.hidden=true;});})();</script>\n      ') % p["hook"]
         h = sub_once(h, '<p class="lede">', hook + '<p class="lede">', "hook")
         late = ('  <!-- ===== FULL TRAINING (moved down) ===== -->\n  <section class="meter vsl-late">\n    <div class="wrap">\n'
                 '      <h2>Now watch the full training</h2>\n'
