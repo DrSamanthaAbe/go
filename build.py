@@ -577,6 +577,11 @@ def build(slug, p):
         h = sub_once(h, "  <!-- ===== SMART BASSINET", counter + "  <!-- ===== SMART BASSINET", "counter up")
         h = sub_once(h, "  <!-- ===== COMPARISON", reviews + "  <!-- ===== COMPARISON", "reviews up")
         h = sub_once(h, '<p class="lede">', '<div class="hook-proof"><span class="hp-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5/5 on Feefo <i>&middot;</i> 130 video reviews <i>&middot;</i> 700+ babies sleeping</div>\n      <p class="lede">', "hook proof")
+    if p.get("hook"):
+        # The training video is no longer at the top: the watch-first gate must scroll to it.
+        old = "window.scrollTo({top:0,behavior:'smooth'});"
+        assert h.count(old) == 2, "gate scroll"
+        h = h.replace(old, "(function(){var b=document.getElementById('asVslBlock');if(b){var y=b.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:'smooth'});}})();")
     # 5. 'Why it works' headline.
     h = sub_once(h, '<h2 class="sec-title">Not a course. Not an app. A world-class team on your baby.</h2>',
                  f'<h2 class="sec-title">{p["why_title"]}</h2>', "why")
