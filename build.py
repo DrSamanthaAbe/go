@@ -114,25 +114,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>html,body{{margin:0;padding:0;background:#14110d}}</style>
 
-<!-- Google tag (Google Ads account 134-139-8046) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18599035563"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){{dataLayer.push(arguments);}}
-gtag('js', new Date());
-gtag('config', 'AW-18599035563');
-// Survey click conversion (fires once, on the first click of a survey button)
-(function(){{
-  var sent = false;
-  document.addEventListener('click', function(e){{
-    var a = e.target.closest ? e.target.closest('a[href*="typeform.com"]') : null;
-    if(!a || sent) return;
-    sent = true;
-    gtag('event','conversion',{{'send_to':'AW-18599035563/c46WCMCGsMEdEKuF26RF'}});
-  }}, true);
-}})();
-</script>
-
+{tags}
 <!-- Hyros universal script -->
 <script>
 var hyrosHead = document.head;
@@ -265,6 +247,9 @@ EXTRA_CSS = """
 }
 """
 
+GOOGLE_TAGS = '<!-- Google tag (Google Ads account 134-139-8046) -->\n<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18599035563"></script>\n<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag(\'js\', new Date());\ngtag(\'config\', \'AW-18599035563\');\n// Survey click conversion (fires once, on the first click of a survey button)\n(function(){\n  var sent = false;\n  document.addEventListener(\'click\', function(e){\n    var a = e.target.closest ? e.target.closest(\'a[href*="typeform.com"]\') : null;\n    if(!a || sent) return;\n    sent = true;\n    gtag(\'event\',\'conversion\',{\'send_to\':\'AW-18599035563/c46WCMCGsMEdEKuF26RF\'});\n  }, true);\n})();\n</script>\n\n'
+META_TAGS = '<!-- Meta Pixel (Meta ads version of this page: no Google Ads tag here) -->\n<script>\n!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version=\'2.0\';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,\'script\',\'https://connect.facebook.net/en_US/fbevents.js\');\nfbq(\'init\',\'922216413839617\');\nfbq(\'track\',\'PageView\');\n// Survey click (fires once, on the first click of a survey button)\n(function(){\n  var sent = false;\n  document.addEventListener(\'click\', function(e){\n    var a = e.target.closest ? e.target.closest(\'a[href*="typeform.com"]\') : null;\n    if(!a || sent) return;\n    sent = true;\n    fbq(\'trackCustom\',\'SurveyClick\');\n  }, true);\n})();\n</script>\n<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=922216413839617&ev=PageView&noscript=1"></noscript>\n'
+
 FOOT_SCRIPT = """
 <script>
 (function(){
@@ -303,7 +288,7 @@ FOOT_SCRIPT = """
       var stage = b.getAttribute('data-stage');
       st.querySelectorAll('.meter-opt').forEach(function(o){o.setAttribute('aria-pressed', o === b ? 'true' : 'false');});
       st.querySelectorAll('.stage-panel').forEach(function(p){p.hidden = p.getAttribute('data-for') !== stage;});
-      var base = (window.__asTag || 'g-bassinet').replace(/-(expecting|newborn|older)$/, '');
+      var base = (window.__asTag || def).replace(/-(expecting|newborn|older)$/, '');
       document.querySelectorAll('a[href*="typeform.com"]').forEach(function(a){
         a.href = a.href.split('#')[0] + '#page_source=' + base + '-' + stage;
       });
@@ -620,7 +605,7 @@ def build(slug, p):
     assert "page_source=homepage" not in h
     # 7. Extra CSS at the end of the page's stylesheet.
     h = sub_once(h, "</style>", EXTRA_CSS + "</style>", "css")
-    page = HEAD.format(title=p["title"], desc=p["desc"]) + h + FOOT_SCRIPT % {"source": p["source"]}
+    page = HEAD.format(title=p["title"], desc=p["desc"], tags="@@TAGS@@").replace("@@TAGS@@", META_TAGS if p.get("net") == "meta" else GOOGLE_TAGS) + h + FOOT_SCRIPT % {"source": p["source"]}
     d = OUT / slug
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(page)
@@ -628,5 +613,8 @@ def build(slug, p):
 
 
 if __name__ == "__main__":
+    # Meta ads copies: same page, own URL, own source tag, Meta pixel instead of the Google Ads tag.
+    for base_slug, src in (("night-nurse", "fb-nightnurse"), ("smart-bassinet", "fb-bassinet")):
+        PAGES["m/" + base_slug] = dict(PAGES[base_slug], source=src, net="meta")
     for slug, p in PAGES.items():
         build(slug, p)
