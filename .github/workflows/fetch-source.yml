@@ -1,0 +1,27 @@
+name: Fetch source page
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fetch-source.yml'
+      - 'src/fetch.trigger'
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch current landing page
+        run: |
+          mkdir -p src
+          curl -sSL --compressed -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36" \
+            -o src/main-page.html -w "%{http_code} %{size_download}\n" \
+            "https://www.actuallysleeping.com/your-baby-actually-sleeping" | tee src/fetch.log
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src
+          git commit -m "Fetch current landing page source" || echo "no change"
+          git push
