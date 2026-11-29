@@ -2595,7 +2595,7 @@ hyrosHead.appendChild(hyrosScript);
   if(!overlay)return;
   function openModal(url){
     yesBtn.setAttribute('href',url);
-    window.scrollTo({top:0,behavior:'smooth'});
+    (function(){var b=document.getElementById('asVslBlock');if(b){var y=b.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:'smooth'});}})();
     overlay.classList.add('open');
     document.body.style.overflow='hidden';
   }
@@ -2607,7 +2607,7 @@ hyrosHead.appendChild(hyrosScript);
   noBtn.addEventListener('click',function(){
     closeModal();
     var block=document.getElementById('asVslBlock');
-    window.scrollTo({top:0,behavior:'smooth'});
+    (function(){var b=document.getElementById('asVslBlock');if(b){var y=b.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:'smooth'});}})();
     if(block){block.classList.add('as-flash');setTimeout(function(){block.classList.remove('as-flash');},6000);}
   });
   overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal();});
