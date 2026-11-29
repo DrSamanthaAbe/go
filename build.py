@@ -57,6 +57,7 @@ PAGES = {
     "smart-bassinet": dict(
         source="g-bassinet",
         pain="bassinet",
+        hook="uosxtvrhby",
         title="Before You Buy a Smart Bassinet | Actually Sleeping",
         desc="A smart bassinet rocks your baby back to sleep and your baby learns to need it. Dr. Samantha Abrahamson, PharmD, and her team start with newborns and expecting parents: sleeping through the night by 8 to 10 weeks, guaranteed.",
         eyebrow="Before You Buy a Smart Bassinet",
@@ -211,14 +212,17 @@ EXTRA_CSS = """
 #as-home .stage-copy{font-size:16.5px;line-height:1.6;color:rgba(250,247,241,.9);max-width:560px;margin:12px auto 0;text-wrap:pretty}
 #as-home .stage-box{margin-top:30px}
 #as-home .stage-lead{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,26px);line-height:1.2;color:var(--cream);margin-bottom:16px;text-wrap:balance}
-#as-home .sy{margin:38px auto 0;max-width:980px}
+#as-home .sy{margin:38px auto 0;max-width:760px}
 #as-home .sy-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3.4vw,32px);color:var(--gold);line-height:1.15}
 #as-home .sy-sub{font-size:16px;color:rgba(250,247,241,.85);margin:8px auto 20px;max-width:520px}
-#as-home .sy-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#as-home .sy-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 #as-home .sy-row figure{margin:0}
 #as-home .sy-row wistia-player{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.4);background:#000;aspect-ratio:9/16}
 #as-home .sy-row figcaption{font-family:'Playfair Display',serif;font-size:17px;line-height:1.25;color:var(--cream);margin-top:10px;text-wrap:balance}
 @media(max-width:760px){#as-home .sy-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 10px;-webkit-overflow-scrolling:touch}#as-home .sy-row figure{scroll-snap-align:center}}
+#as-home .hook-vid{width:min(300px,74vw);margin:18px auto 20px;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#000;aspect-ratio:9/16;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#as-home .hook-vid wistia-player{display:block}
+#as-home .vsl-late .vsl-zone{max-width:860px;margin:0 auto}
 /* ===== NIGHT NURSE COST METER ===== */
 #as-home .meter{background:var(--ink2);color:var(--cream);padding:44px 0 46px;border-top:1px solid rgba(201,162,75,.25);text-align:center}
 #as-home .meter .sec-kicker{color:var(--gold)}
@@ -441,16 +445,14 @@ BASSINET_SECTION = """  <!-- ===== SMART BASSINET: THE REAL PROBLEM + START YOUN
         </div>
       </div>
       <div class="sy">
-        <div class="sy-title">Hear it from Dr. Sam</div>
-        <p class="sy-sub">Four short videos on why you start young, and why waiting makes it harder.</p>
+        <div class="sy-title">More from Dr. Sam</div>
+        <p class="sy-sub">Three more short videos on why you start young, and why waiting makes it harder.</p>
         <div class="sy-row">
           <figure><wistia-player media-id="6wu6exg6a1" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>Weeks old, not five months</figcaption></figure>
           <figure><wistia-player media-id="y64pzp4mkk" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>You don't even pull night feeds</figcaption></figure>
           <figure><wistia-player media-id="jx4a97dwmm" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>Whoever told you to wait was wrong</figcaption></figure>
-          <figure><wistia-player media-id="uosxtvrhby" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>No habit, nothing to break</figcaption></figure>
         </div>
       </div>
-      <script src="https://fast.wistia.com/player.js" async></script>
       <p class="meter-end">Skip the gadget. Teach the skill from day one.</p>
       <p class="meter-note" style="margin-top:18px">List prices on the makers' sites, November 2026: SNOO Smart Sleeper $1,695, Cradlewise $1,999. SNOO&reg; is a registered trademark of Happiest Baby, Inc. Cradlewise&reg; is a trademark of Cradlewise, Inc. Actually Sleeping LLC is not affiliated with, sponsored by or endorsed by either company.</p>
     </div>
@@ -539,8 +541,23 @@ def build(slug, p):
     assert n == 1, "h1"
     h, n = re.subn(r'<p class="lede">.*?</p>', lambda m: f'<p class="lede">\n        {p["lede"]}\n      </p>', h, count=1, flags=re.S)
     assert n == 1, "lede"
+    # 3b. Hook video autoplays at the top; the full training moves further down the page.
+    if p.get("hook"):
+        m = re.search(r'      <!-- ===== VSL ===== -->\n(      <div class="vsl-zone" id="asVslBlock">.*?\n      </div>\n)(?=      <div class="cta-row">)', h, flags=re.S)
+        assert m, "vsl block"
+        vsl = m.group(1)
+        h = h[:m.start()] + h[m.end():]
+        hook = ('<div class="hook-vid"><wistia-player media-id="%s" aspect="0.5625" player-color="c9a24b" autoplay silent-autoplay="allow"></wistia-player></div>\n'
+                '      <script src="https://fast.wistia.com/player.js" async></script>\n      ') % p["hook"]
+        h = sub_once(h, '<p class="lede">', hook + '<p class="lede">', "hook")
+        late = ('  <!-- ===== FULL TRAINING (moved down) ===== -->\n  <section class="meter vsl-late">\n    <div class="wrap">\n'
+                '      <h2>Now watch the full training</h2>\n'
+                '      <p class="meter-copy">Dr. Sam walks through exactly how we get babies sleeping through the night.</p>\n'
+                + vsl.replace('Step 1 &mdash; Watch Sam\'s Training', 'Sam\'s Free Training') + '    </div>\n  </section>\n')
     # 4. Comparison section right after the hero.
     h = sub_once(h, "  <!-- ===== WHO IT'S FOR ===== -->", vs_section(p) + "  <!-- ===== WHO IT'S FOR ===== -->", "vs")
+    if p.get("hook"):
+        h = sub_once(h, "  <!-- ===== WHO IT'S FOR ===== -->", late + "  <!-- ===== WHO IT'S FOR ===== -->", "late vsl")
     # 5. 'Why it works' headline.
     h = sub_once(h, '<h2 class="sec-title">Not a course. Not an app. A world-class team on your baby.</h2>',
                  f'<h2 class="sec-title">{p["why_title"]}</h2>', "why")
