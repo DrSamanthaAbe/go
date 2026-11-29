@@ -333,33 +333,67 @@ hyrosHead.appendChild(hyrosScript);
 #as-home a,#as-home button{touch-action:manipulation}
 #as-home .btn-cta:active{transform:scale(.97);box-shadow:0 6px 16px rgba(201,162,75,.35)}
 #as-home .btn-cta:focus-visible,#as-home .tab:focus-visible,#as-home a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#as-home .vs{background:var(--cream);padding:40px 0 34px}
+#as-home .vs{background:var(--cream);padding:44px 0 38px}
 #as-home .vs .sec-kicker,#as-home .vs .sec-title,#as-home .vs .sec-copy{text-align:center;margin-left:auto;margin-right:auto}
-#as-home .vs-table{position:relative;display:grid;grid-template-columns:1fr;max-width:860px;margin:22px auto 0;border-radius:var(--radius);background:var(--paper);border:1px solid rgba(20,17,13,.08);box-shadow:var(--shadow);overflow:hidden}
-#as-home .vs-row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(20,17,13,.07)}
-#as-home .vs-row:first-child{border-top:0}
-#as-home .vs-q{grid-column:1 / -1;padding:14px 18px 0;font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
-#as-home .vs-a,#as-home .vs-b{padding:8px 18px 16px;font-size:15px;line-height:1.5}
-#as-home .vs-a{color:var(--muted)}
-#as-home .vs-b{color:var(--ink);font-weight:700;background:rgba(201,162,75,.10);border-left:1px solid rgba(201,162,75,.35)}
-#as-home .vs-head .vs-a,#as-home .vs-head .vs-b{padding:14px 18px;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.2}
-#as-home .vs-head .vs-a{color:var(--soft)}
-#as-home .vs-head .vs-b{background:var(--ink);color:var(--cream);border-left-color:var(--ink)}
-#as-home .vs-head .vs-b{gap:.28em}
-#as-home .vs-head .vs-b em{font-style:italic;color:var(--gold)}
-#as-home .vs-row:not(.vs-head) .vs-a{grid-column:1;grid-row:2}
-#as-home .vs-row:not(.vs-head) .vs-b{grid-column:2;grid-row:2;border-top:1px solid rgba(201,162,75,.25);margin-top:10px;padding-top:12px}
-#as-home .vs-row:not(.vs-head) .vs-a{margin-top:10px;padding-top:12px;border-top:1px solid rgba(20,17,13,.06)}
-#as-home .vs-q{padding-bottom:0}
+#as-home .vs .sec-copy{font-size:16px}
+#as-home .vs2{max-width:900px;margin:26px auto 0}
+#as-home .vs2-head{display:none}
+#as-home .vs2-row{padding:18px 0;border-top:1px solid rgba(20,17,13,.1)}
+#as-home .vs2-row:first-of-type{border-top:0}
+#as-home .vs2-row h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;line-height:1.2;color:var(--ink);margin-bottom:10px}
+#as-home .vs2-row p{position:relative;font-size:16px;line-height:1.45;padding-left:34px}
+#as-home .vs2-row p i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900;line-height:1}
+#as-home .vs2 .them{color:var(--soft)}
+#as-home .vs2 .them i{background:rgba(20,17,13,.08);color:var(--muted)}
+#as-home .vs2 .them b{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+#as-home .vs2 .us{margin-top:10px;background:var(--ink);color:var(--cream);font-weight:700;font-size:17px;border-radius:14px;padding:14px 16px 14px 50px}
+#as-home .vs2 .us i{left:16px;top:14px;background:var(--gold);color:var(--ink)}
+#as-home .vs2 .us b{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+#as-home .vs2 .us i{transform:scale(0);opacity:0}
+#as-home .vs2.in .us i{animation:asCheck .34s cubic-bezier(.2,.8,.2,1) both}
+#as-home .vs2.in .vs2-row:nth-of-type(2) .us i{animation-delay:.12s}
+#as-home .vs2.in .vs2-row:nth-of-type(3) .us i{animation-delay:.24s}
+#as-home .vs2.in .vs2-row:nth-of-type(4) .us i{animation-delay:.36s}
+#as-home .vs2.in .vs2-row:nth-of-type(5) .us i{animation-delay:.48s}
+@keyframes asCheck{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @media(min-width:760px){
-  #as-home .vs-row{grid-template-columns:.8fr 1fr 1.15fr}
-  #as-home .vs-q{grid-column:1;grid-row:1;padding:18px 20px;font-size:12px;letter-spacing:.14em;display:flex;align-items:center}
-  #as-home .vs-a,#as-home .vs-b{padding:18px 20px;display:flex;align-items:center}
-  #as-home .vs-row:not(.vs-head) .vs-a{grid-column:2;grid-row:1;margin-top:0;padding-top:18px;border-top:0}
-  #as-home .vs-row:not(.vs-head) .vs-b{grid-column:3;grid-row:1;margin-top:0;padding-top:18px;border-top:0}
-  #as-home .vs-head .vs-a{grid-column:2}
-  #as-home .vs-head .vs-b{grid-column:3}
+  #as-home .vs2{display:grid;grid-template-columns:.78fr 1fr 1.12fr;column-gap:0;position:relative}
+  #as-home .vs2-head,#as-home .vs2-row{display:contents}
+  #as-home .vs2-head span{padding:0 22px 14px;font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--soft);align-self:end}
+  #as-home .vs2-head span:first-child{grid-column:2}
+  #as-home .vs2-head span:last-child{grid-column:3;color:var(--cream);background:var(--ink);border-radius:20px 20px 0 0;padding:22px 26px 14px}
+  #as-home .vs2-head em{font-style:italic;color:var(--gold)}
+  #as-home .vs2-row h3{grid-column:1;margin:0;padding:22px 22px 22px 0;font-size:21px;border-top:1px solid rgba(20,17,13,.1);display:flex;align-items:center}
+  #as-home .vs2-row .them{grid-column:2;padding:22px 22px 22px 56px;border-top:1px solid rgba(20,17,13,.1);font-size:16.5px;display:flex;align-items:center}
+  #as-home .vs2-row .them i{left:22px;top:50%;margin-top:-12px}
+  #as-home .vs2-row .us{grid-column:3;margin:0;border-radius:0;padding:22px 26px 22px 62px;font-size:18px;border-top:1px solid rgba(250,247,241,.12);display:flex;align-items:center}
+  #as-home .vs2-row .us i{left:26px;top:50%;margin-top:-12px}
+  #as-home .vs2-row:last-child .us{border-radius:0 0 20px 20px;padding-bottom:26px}
+  #as-home .vs2 .them b,#as-home .vs2 .us b{display:none}
 }
+/* ===== NIGHT NURSE COST METER ===== */
+#as-home .meter{background:var(--ink2);color:var(--cream);padding:44px 0 46px;border-top:1px solid rgba(201,162,75,.25);text-align:center}
+#as-home .meter .sec-kicker{color:var(--gold)}
+#as-home .meter h2{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.12;letter-spacing:-.02em;max-width:760px;margin:0 auto 10px;color:var(--cream)}
+#as-home .meter h2 em{font-style:italic;color:var(--gold)}
+#as-home .meter .meter-copy{font-size:16px;line-height:1.6;color:rgba(250,247,241,.8);max-width:640px;margin:0 auto}
+#as-home .meter-box{max-width:720px;margin:26px auto 0;border:1px solid rgba(201,162,75,.45);border-radius:20px;padding:24px 18px 22px;background:rgba(201,162,75,.06)}
+#as-home .meter-q{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:8px}
+#as-home .meter-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
+#as-home .meter-opt{appearance:none;font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(250,247,241,.3);background:transparent;color:var(--cream);cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .12s ease}
+#as-home .meter-opt:active{transform:scale(.97)}
+#as-home .meter-opt[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#as-home .meter-opt:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#as-home .meter-total{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(52px,12vw,104px);line-height:1;letter-spacing:-.03em;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:4px}
+#as-home .meter-sub{font-size:16px;font-weight:700;color:var(--cream);margin-top:8px}
+#as-home .meter-sub span{color:var(--gold)}
+#as-home .meter-note{font-size:12.5px;line-height:1.5;color:rgba(250,247,241,.55);margin-top:12px}
+#as-home .meter-pains{list-style:none;display:grid;grid-template-columns:1fr;gap:0;max-width:720px;margin:26px auto 0;text-align:left}
+#as-home .meter-pains li{padding:16px 0;border-top:1px solid rgba(250,247,241,.14)}
+#as-home .meter-pains li strong{display:block;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--cream);margin-bottom:4px}
+#as-home .meter-pains li span{font-size:15.5px;line-height:1.55;color:rgba(250,247,241,.78)}
+#as-home .meter-end{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.8vw,24px);line-height:1.35;color:var(--gold);max-width:640px;margin:22px auto 0}
+@media(min-width:760px){#as-home .meter-pains{grid-template-columns:1fr 1fr 1fr;gap:26px}#as-home .meter-pains li{border-top:2px solid var(--gold);padding:16px 0 0}}
 @media(prefers-reduced-motion:reduce){
   #as-home *,#asVslFrame *,#asVslBlock *{animation:none!important;transition:none!important}
 }
@@ -407,12 +441,28 @@ hyrosHead.appendChild(hyrosScript);
       <div class="sec-kicker">Why Sleep Training Fails At Home</div>
       <h2 class="sec-title narrow">Sleep training on your own is guessing. This is coached, night by night.</h2>
       <p class="sec-copy">The method is rarely the problem. Doing it alone, tired, at 3 AM is. Here is the difference a team makes.</p>
-      <div class="vs-table">
-        <div class="vs-row vs-head"><div class="vs-a">Sleep training on your own</div><div class="vs-b">Actually <em>Sleeping</em></div></div>
-        <div class="vs-row"><div class="vs-q">The plan</div><div class="vs-a">A book, a course or a method from the internet</div><div class="vs-b">Built from a full diagnostic of your baby, your home and your schedule</div></div>
-        <div class="vs-row"><div class="vs-q">At 3 AM when it isn't working</div><div class="vs-a">You guess, give in, or start over tomorrow</div><div class="vs-b">You message the team and get told exactly what to do</div></div>
-        <div class="vs-row"><div class="vs-q">When the plan needs to change</div><div class="vs-a">You find out weeks later</div><div class="vs-b">Adjusted in real time, every day</div></div>
-        <div class="vs-row"><div class="vs-q">If it doesn't work</div><div class="vs-a">You're back where you started</div><div class="vs-b">Sleeping through the night in 14 days, or you don't pay</div></div>
+      <div class="vs2" id="asVs">
+        <div class="vs2-head" aria-hidden="true"><span>Sleep training on your own</span><span>Actually <em>Sleeping</em></span></div>
+        <div class="vs2-row">
+          <h3>The plan</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>Sleep training on your own</b>A book, a course or a method from the internet</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Built from a full diagnostic of your baby, your home and your schedule</p>
+        </div>
+        <div class="vs2-row">
+          <h3>At 3 AM when it isn't working</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>Sleep training on your own</b>You guess, give in, or start over tomorrow</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>You message the team and get told exactly what to do</p>
+        </div>
+        <div class="vs2-row">
+          <h3>When the plan needs to change</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>Sleep training on your own</b>You find out weeks later</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Adjusted in real time, every day</p>
+        </div>
+        <div class="vs2-row">
+          <h3>If it doesn't work</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>Sleep training on your own</b>You're back where you started</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Sleeping through the night in 14 days, or you don't pay</p>
+        </div>
       </div>
     </div>
   </section>
@@ -2493,6 +2543,51 @@ hyrosHead.appendChild(hyrosScript);
   document.querySelectorAll('a[href*="typeform.com"]').forEach(function(a){
     a.href = a.href.split('#')[0] + '#page_source=' + tag;
   });
+})();
+(function(){
+  // Comparison: the checks pop in once, when the section scrolls into view.
+  var vs = document.getElementById('asVs');
+  if(vs){
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){vs.classList.add('in');io.disconnect();}});},{threshold:.25});
+      io.observe(vs);
+    } else { vs.classList.add('in'); }
+  }
+  // Night nurse cost meter: $40 an hour x 10 hours x nights.
+  var m = document.getElementById('asMeter'); if(!m) return;
+  var RATE = 40, HOURS = 10, nights = 7, weeks = 52, shown = 0, raf = 0;
+  var total = document.getElementById('asMeterTotal'), nEl = document.getElementById('asMeterNights');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(n){return '$' + Math.round(n).toLocaleString('en-US');}
+  function run(){
+    var target = RATE * HOURS * nights * weeks;
+    nEl.textContent = (nights * weeks).toLocaleString('en-US');
+    cancelAnimationFrame(raf);
+    if(still){ shown = target; total.textContent = fmt(target); return; }
+    var from = shown, t0 = null, dur = 900;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      shown = from + (target - from) * e;
+      total.textContent = fmt(shown);
+      if(p < 1) raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+  m.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.meter-opt') : null; if(!b) return;
+    var group = b.parentNode.querySelectorAll('.meter-opt');
+    for(var i=0;i<group.length;i++) group[i].setAttribute('aria-pressed','false');
+    b.setAttribute('aria-pressed','true');
+    if(b.hasAttribute('data-nights')) nights = +b.getAttribute('data-nights');
+    if(b.hasAttribute('data-weeks')) weeks = +b.getAttribute('data-weeks');
+    run();
+  });
+  if('IntersectionObserver' in window && !still){
+    total.textContent = '$0';
+    var io2 = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();io2.disconnect();}});},{threshold:.4});
+    io2.observe(total);
+  }
 })();
 </script>
 </body>
