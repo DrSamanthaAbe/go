@@ -54,20 +54,22 @@ PAGES = {
     ),
     "night-nurse": dict(
         source="g-nightnurse",
+        meter=True,
         title="Night Nurse Alternative: Get Your Baby Sleeping Through | Actually Sleeping",
         desc="A night nurse handles the wake-ups. Dr. Samantha Abrahamson, PharmD, and her team end them: 8-12 hours through the night within 14 days, or you don't pay.",
         eyebrow="Before You Hire a Night Nurse",
         h1="A Night Nurse Covers Tonight. We Get Your Baby <em>Sleeping Through Every Night.</em>",
-        lede="A night nurse gets up so you don't have to. Your baby still wakes. Dr. Samantha Abrahamson, PharmD, and her team coach your family one-on-one until your baby sleeps 8&ndash;12 hours through the night, within 14 days. <strong>700+ babies. 130 video reviews. Guaranteed.</strong>",
+        lede="A night nurse means a stranger in your house and a bill every night, and your baby still wakes up. Dr. Samantha Abrahamson, PharmD, and her team fix the sleep itself: 8&ndash;12 hours through the night, within 14 days. <strong>700+ babies. 130 video reviews. Guaranteed.</strong>",
         vs_kicker="Night Nurse vs. Actually Sleeping",
         vs_title="A night nurse handles the wake-ups. We end them.",
-        vs_copy="Overnight help gets you through a hard stretch. It doesn't change how your baby sleeps. Here is the difference.",
+        vs_copy="Overnight help gets you through a hard stretch. It doesn't change how your baby sleeps.",
         vs_them="A night nurse",
         rows=[
-            ("Who is up at 2 AM", "She is, every night she's booked", "Nobody. Your baby is asleep"),
+            ("Who is in your house at night", "A stranger, living in your home", "Just your family"),
+            ("Who is up at 2 AM", "She is. And your baby still wakes", "Nobody. Your baby is asleep"),
+            ("What you pay", "A bill every single night, for months", "One program, with a guarantee"),
             ("What your baby learns", "To be settled by someone else", "To fall asleep and stay asleep on their own"),
-            ("How long you need it", "For as long as the wake-ups last", "Most babies sleep through within 24&ndash;48 hours"),
-            ("If your baby still isn't sleeping", "You keep booking nights", "Sleeping through the night in 14 days, or you don't pay"),
+            ("When it ends", "The wake-ups are still there", "Sleeping through in 14 days, or you don't pay"),
         ],
         why_title="Not a night shift. A world-class team that fixes the sleep itself.",
     ),
@@ -128,33 +130,67 @@ EXTRA_CSS = """
 #as-home a,#as-home button{touch-action:manipulation}
 #as-home .btn-cta:active{transform:scale(.97);box-shadow:0 6px 16px rgba(201,162,75,.35)}
 #as-home .btn-cta:focus-visible,#as-home .tab:focus-visible,#as-home a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#as-home .vs{background:var(--cream);padding:40px 0 34px}
+#as-home .vs{background:var(--cream);padding:44px 0 38px}
 #as-home .vs .sec-kicker,#as-home .vs .sec-title,#as-home .vs .sec-copy{text-align:center;margin-left:auto;margin-right:auto}
-#as-home .vs-table{position:relative;display:grid;grid-template-columns:1fr;max-width:860px;margin:22px auto 0;border-radius:var(--radius);background:var(--paper);border:1px solid rgba(20,17,13,.08);box-shadow:var(--shadow);overflow:hidden}
-#as-home .vs-row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(20,17,13,.07)}
-#as-home .vs-row:first-child{border-top:0}
-#as-home .vs-q{grid-column:1 / -1;padding:14px 18px 0;font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
-#as-home .vs-a,#as-home .vs-b{padding:8px 18px 16px;font-size:15px;line-height:1.5}
-#as-home .vs-a{color:var(--muted)}
-#as-home .vs-b{color:var(--ink);font-weight:700;background:rgba(201,162,75,.10);border-left:1px solid rgba(201,162,75,.35)}
-#as-home .vs-head .vs-a,#as-home .vs-head .vs-b{padding:14px 18px;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.2}
-#as-home .vs-head .vs-a{color:var(--soft)}
-#as-home .vs-head .vs-b{background:var(--ink);color:var(--cream);border-left-color:var(--ink)}
-#as-home .vs-head .vs-b{gap:.28em}
-#as-home .vs-head .vs-b em{font-style:italic;color:var(--gold)}
-#as-home .vs-row:not(.vs-head) .vs-a{grid-column:1;grid-row:2}
-#as-home .vs-row:not(.vs-head) .vs-b{grid-column:2;grid-row:2;border-top:1px solid rgba(201,162,75,.25);margin-top:10px;padding-top:12px}
-#as-home .vs-row:not(.vs-head) .vs-a{margin-top:10px;padding-top:12px;border-top:1px solid rgba(20,17,13,.06)}
-#as-home .vs-q{padding-bottom:0}
+#as-home .vs .sec-copy{font-size:16px}
+#as-home .vs2{max-width:900px;margin:26px auto 0}
+#as-home .vs2-head{display:none}
+#as-home .vs2-row{padding:18px 0;border-top:1px solid rgba(20,17,13,.1)}
+#as-home .vs2-row:first-of-type{border-top:0}
+#as-home .vs2-row h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;line-height:1.2;color:var(--ink);margin-bottom:10px}
+#as-home .vs2-row p{position:relative;font-size:16px;line-height:1.45;padding-left:34px}
+#as-home .vs2-row p i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900;line-height:1}
+#as-home .vs2 .them{color:var(--soft)}
+#as-home .vs2 .them i{background:rgba(20,17,13,.08);color:var(--muted)}
+#as-home .vs2 .them b{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+#as-home .vs2 .us{margin-top:10px;background:var(--ink);color:var(--cream);font-weight:700;font-size:17px;border-radius:14px;padding:14px 16px 14px 50px}
+#as-home .vs2 .us i{left:16px;top:14px;background:var(--gold);color:var(--ink)}
+#as-home .vs2 .us b{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+#as-home .vs2 .us i{transform:scale(0);opacity:0}
+#as-home .vs2.in .us i{animation:asCheck .34s cubic-bezier(.2,.8,.2,1) both}
+#as-home .vs2.in .vs2-row:nth-of-type(2) .us i{animation-delay:.12s}
+#as-home .vs2.in .vs2-row:nth-of-type(3) .us i{animation-delay:.24s}
+#as-home .vs2.in .vs2-row:nth-of-type(4) .us i{animation-delay:.36s}
+#as-home .vs2.in .vs2-row:nth-of-type(5) .us i{animation-delay:.48s}
+@keyframes asCheck{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @media(min-width:760px){
-  #as-home .vs-row{grid-template-columns:.8fr 1fr 1.15fr}
-  #as-home .vs-q{grid-column:1;grid-row:1;padding:18px 20px;font-size:12px;letter-spacing:.14em;display:flex;align-items:center}
-  #as-home .vs-a,#as-home .vs-b{padding:18px 20px;display:flex;align-items:center}
-  #as-home .vs-row:not(.vs-head) .vs-a{grid-column:2;grid-row:1;margin-top:0;padding-top:18px;border-top:0}
-  #as-home .vs-row:not(.vs-head) .vs-b{grid-column:3;grid-row:1;margin-top:0;padding-top:18px;border-top:0}
-  #as-home .vs-head .vs-a{grid-column:2}
-  #as-home .vs-head .vs-b{grid-column:3}
+  #as-home .vs2{display:grid;grid-template-columns:.78fr 1fr 1.12fr;column-gap:0;position:relative}
+  #as-home .vs2-head,#as-home .vs2-row{display:contents}
+  #as-home .vs2-head span{padding:0 22px 14px;font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--soft);align-self:end}
+  #as-home .vs2-head span:first-child{grid-column:2}
+  #as-home .vs2-head span:last-child{grid-column:3;color:var(--cream);background:var(--ink);border-radius:20px 20px 0 0;padding:22px 26px 14px}
+  #as-home .vs2-head em{font-style:italic;color:var(--gold)}
+  #as-home .vs2-row h3{grid-column:1;margin:0;padding:22px 22px 22px 0;font-size:21px;border-top:1px solid rgba(20,17,13,.1);display:flex;align-items:center}
+  #as-home .vs2-row .them{grid-column:2;padding:22px 22px 22px 56px;border-top:1px solid rgba(20,17,13,.1);font-size:16.5px;display:flex;align-items:center}
+  #as-home .vs2-row .them i{left:22px;top:50%;margin-top:-12px}
+  #as-home .vs2-row .us{grid-column:3;margin:0;border-radius:0;padding:22px 26px 22px 62px;font-size:18px;border-top:1px solid rgba(250,247,241,.12);display:flex;align-items:center}
+  #as-home .vs2-row .us i{left:26px;top:50%;margin-top:-12px}
+  #as-home .vs2-row:last-child .us{border-radius:0 0 20px 20px;padding-bottom:26px}
+  #as-home .vs2 .them b,#as-home .vs2 .us b{display:none}
 }
+/* ===== NIGHT NURSE COST METER ===== */
+#as-home .meter{background:var(--ink2);color:var(--cream);padding:44px 0 46px;border-top:1px solid rgba(201,162,75,.25);text-align:center}
+#as-home .meter .sec-kicker{color:var(--gold)}
+#as-home .meter h2{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.12;letter-spacing:-.02em;max-width:760px;margin:0 auto 10px;color:var(--cream)}
+#as-home .meter h2 em{font-style:italic;color:var(--gold)}
+#as-home .meter .meter-copy{font-size:16px;line-height:1.6;color:rgba(250,247,241,.8);max-width:640px;margin:0 auto}
+#as-home .meter-box{max-width:720px;margin:26px auto 0;border:1px solid rgba(201,162,75,.45);border-radius:20px;padding:24px 18px 22px;background:rgba(201,162,75,.06)}
+#as-home .meter-q{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:8px}
+#as-home .meter-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
+#as-home .meter-opt{appearance:none;font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(250,247,241,.3);background:transparent;color:var(--cream);cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .12s ease}
+#as-home .meter-opt:active{transform:scale(.97)}
+#as-home .meter-opt[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#as-home .meter-opt:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#as-home .meter-total{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(52px,12vw,104px);line-height:1;letter-spacing:-.03em;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:4px}
+#as-home .meter-sub{font-size:16px;font-weight:700;color:var(--cream);margin-top:8px}
+#as-home .meter-sub span{color:var(--gold)}
+#as-home .meter-note{font-size:12.5px;line-height:1.5;color:rgba(250,247,241,.55);margin-top:12px}
+#as-home .meter-pains{list-style:none;display:grid;grid-template-columns:1fr;gap:0;max-width:720px;margin:26px auto 0;text-align:left}
+#as-home .meter-pains li{padding:16px 0;border-top:1px solid rgba(250,247,241,.14)}
+#as-home .meter-pains li strong{display:block;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--cream);margin-bottom:4px}
+#as-home .meter-pains li span{font-size:15.5px;line-height:1.55;color:rgba(250,247,241,.78)}
+#as-home .meter-end{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.8vw,24px);line-height:1.35;color:var(--gold);max-width:640px;margin:22px auto 0}
+@media(min-width:760px){#as-home .meter-pains{grid-template-columns:1fr 1fr 1fr;gap:26px}#as-home .meter-pains li{border-top:2px solid var(--gold);padding:16px 0 0}}
 @media(prefers-reduced-motion:reduce){
   #as-home *,#asVslFrame *,#asVslBlock *{animation:none!important;transition:none!important}
 }
@@ -171,6 +207,51 @@ FOOT_SCRIPT = """
     a.href = a.href.split('#')[0] + '#page_source=' + tag;
   });
 })();
+(function(){
+  // Comparison: the checks pop in once, when the section scrolls into view.
+  var vs = document.getElementById('asVs');
+  if(vs){
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){vs.classList.add('in');io.disconnect();}});},{threshold:.25});
+      io.observe(vs);
+    } else { vs.classList.add('in'); }
+  }
+  // Night nurse cost meter: $40 an hour x 10 hours x nights.
+  var m = document.getElementById('asMeter'); if(!m) return;
+  var RATE = 40, HOURS = 10, nights = 7, weeks = 52, shown = 0, raf = 0;
+  var total = document.getElementById('asMeterTotal'), nEl = document.getElementById('asMeterNights');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(n){return '$' + Math.round(n).toLocaleString('en-US');}
+  function run(){
+    var target = RATE * HOURS * nights * weeks;
+    nEl.textContent = (nights * weeks).toLocaleString('en-US');
+    cancelAnimationFrame(raf);
+    if(still){ shown = target; total.textContent = fmt(target); return; }
+    var from = shown, t0 = null, dur = 900;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      shown = from + (target - from) * e;
+      total.textContent = fmt(shown);
+      if(p < 1) raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+  m.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.meter-opt') : null; if(!b) return;
+    var group = b.parentNode.querySelectorAll('.meter-opt');
+    for(var i=0;i<group.length;i++) group[i].setAttribute('aria-pressed','false');
+    b.setAttribute('aria-pressed','true');
+    if(b.hasAttribute('data-nights')) nights = +b.getAttribute('data-nights');
+    if(b.hasAttribute('data-weeks')) weeks = +b.getAttribute('data-weeks');
+    run();
+  });
+  if('IntersectionObserver' in window && !still){
+    total.textContent = '$0';
+    var io2 = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();io2.disconnect();}});},{threshold:.4});
+    io2.observe(total);
+  }
+})();
 </script>
 </body>
 </html>
@@ -184,19 +265,62 @@ def sub_once(text, old, new, label):
 
 
 def vs_section(p):
+    them = p["vs_them"]
     rows = "".join(
-        f'\n        <div class="vs-row"><div class="vs-q">{q}</div><div class="vs-a">{a}</div><div class="vs-b">{b}</div></div>'
+        f"""
+        <div class="vs2-row">
+          <h3>{q}</h3>
+          <p class="them"><i aria-hidden="true">&#10005;</i><b>{them}</b>{a}</p>
+          <p class="us"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>{b}</p>
+        </div>"""
         for q, a, b in p["rows"]
     )
-    return f"""  <!-- ===== COMPARISON (matched to the search) ===== -->
+    return f"""{meter_section(p)}  <!-- ===== COMPARISON (matched to the search) ===== -->
   <section class="vs">
     <div class="wrap">
       <div class="sec-kicker">{p['vs_kicker']}</div>
       <h2 class="sec-title narrow">{p['vs_title']}</h2>
       <p class="sec-copy">{p['vs_copy']}</p>
-      <div class="vs-table">
-        <div class="vs-row vs-head"><div class="vs-a">{p['vs_them']}</div><div class="vs-b">Actually <em>Sleeping</em></div></div>{rows}
+      <div class="vs2" id="asVs">
+        <div class="vs2-head" aria-hidden="true"><span>{them}</span><span>Actually <em>Sleeping</em></span></div>{rows}
       </div>
+    </div>
+  </section>
+"""
+
+
+def meter_section(p):
+    if not p.get("meter"):
+        return ""
+    return """  <!-- ===== NIGHT NURSE COST METER ===== -->
+  <section class="meter" id="asMeter">
+    <div class="wrap">
+      <div class="sec-kicker">The Real Cost of a Night Nurse</div>
+      <h2>A night nurse is a bill <em>every single night.</em> And your baby still wakes up.</h2>
+      <p class="meter-copy">Run your own numbers. Pick how many nights a week you'd need her, and for how long.</p>
+      <div class="meter-box">
+        <div class="meter-q" id="asMeterNightsLabel">Nights a week</div>
+        <div class="meter-opts" role="group" aria-labelledby="asMeterNightsLabel">
+          <button type="button" class="meter-opt" data-nights="3" aria-pressed="false">3 nights</button>
+          <button type="button" class="meter-opt" data-nights="5" aria-pressed="false">5 nights</button>
+          <button type="button" class="meter-opt" data-nights="7" aria-pressed="true">Every night</button>
+        </div>
+        <div class="meter-q" id="asMeterWeeksLabel">For how long</div>
+        <div class="meter-opts" role="group" aria-labelledby="asMeterWeeksLabel">
+          <button type="button" class="meter-opt" data-weeks="13" aria-pressed="false">3 months</button>
+          <button type="button" class="meter-opt" data-weeks="26" aria-pressed="false">6 months</button>
+          <button type="button" class="meter-opt" data-weeks="52" aria-pressed="true">1 year</button>
+        </div>
+        <div class="meter-total" id="asMeterTotal" aria-live="polite">$145,600</div>
+        <div class="meter-sub"><span id="asMeterNights">364</span> nights with someone else awake in your house</div>
+        <p class="meter-note">Based on $40 an hour for a 10-hour night, the median hourly night nurse rate listed on Bornbir (July 2026). Rates in major cities run higher.</p>
+      </div>
+      <ul class="meter-pains">
+        <li><strong>A stranger in your home</strong><span>Every night she's booked, someone else is in your house, in your routine and in your space.</span></li>
+        <li><strong>Your marriage on hold</strong><span>No privacy and no evenings that are just the two of you, for as long as she's there.</span></li>
+        <li><strong>Nothing actually changes</strong><span>She handles the wake-ups. She doesn't end them. The day she leaves, you're back where you started.</span></li>
+      </ul>
+      <p class="meter-end">Or fix the sleep itself, once. Sleeping through the night in 14 days, or you don't pay.</p>
     </div>
   </section>
 """
