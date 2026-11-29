@@ -345,18 +345,18 @@ hyrosHead.appendChild(hyrosScript);
 #as-home .vs-head .vs-a,#as-home .vs-head .vs-b{padding:14px 18px;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.2}
 #as-home .vs-head .vs-a{color:var(--soft)}
 #as-home .vs-head .vs-b{background:var(--ink);color:var(--cream);border-left-color:var(--ink)}
+#as-home .vs-head .vs-b{gap:.28em}
 #as-home .vs-head .vs-b em{font-style:italic;color:var(--gold)}
-#as-home .vs-row .vs-q + .vs-a{grid-column:1}
-#as-home .vs-row:not(.vs-head){grid-template-rows:auto 1fr}
-#as-home .vs-row:not(.vs-head) .vs-b{grid-row:1 / span 2;grid-column:2;display:flex;align-items:center;padding-top:16px}
+#as-home .vs-row:not(.vs-head) .vs-a{grid-column:1;grid-row:2}
+#as-home .vs-row:not(.vs-head) .vs-b{grid-column:2;grid-row:2;border-top:1px solid rgba(201,162,75,.25);margin-top:10px;padding-top:12px}
+#as-home .vs-row:not(.vs-head) .vs-a{margin-top:10px;padding-top:12px;border-top:1px solid rgba(20,17,13,.06)}
+#as-home .vs-q{padding-bottom:0}
 @media(min-width:760px){
   #as-home .vs-row{grid-template-columns:.8fr 1fr 1.15fr}
-  #as-home .vs-head:before{content:''}
-  #as-home .vs-q{grid-column:1;padding:18px 20px;font-size:12px;letter-spacing:.14em;display:flex;align-items:center}
+  #as-home .vs-q{grid-column:1;grid-row:1;padding:18px 20px;font-size:12px;letter-spacing:.14em;display:flex;align-items:center}
   #as-home .vs-a,#as-home .vs-b{padding:18px 20px;display:flex;align-items:center}
-  #as-home .vs-row:not(.vs-head){grid-template-rows:auto}
-  #as-home .vs-row:not(.vs-head) .vs-b{grid-row:auto;grid-column:3}
-  #as-home .vs-row .vs-q + .vs-a{grid-column:2}
+  #as-home .vs-row:not(.vs-head) .vs-a{grid-column:2;grid-row:1;margin-top:0;padding-top:18px;border-top:0}
+  #as-home .vs-row:not(.vs-head) .vs-b{grid-column:3;grid-row:1;margin-top:0;padding-top:18px;border-top:0}
   #as-home .vs-head .vs-a{grid-column:2}
   #as-home .vs-head .vs-b{grid-column:3}
 }
