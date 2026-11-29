@@ -247,6 +247,24 @@ EXTRA_CSS = """
 }
 """
 
+NURSE_SY = """      <div class="sy">
+        <div class="sy-title">One more video, from Dr. Sam's husband</div>
+        <p class="sy-sub">Here's what it covers, so you know what you'll get from watching.</p>
+        <div class="sy-item">
+          <div class="sy-vid"><wistia-player media-id="vi57xs8ea5" aspect="0.5625" player-color="c9a24b"></wistia-player></div>
+          <div class="sy-text">
+            <h3>Stop looking for a night nurse and watch this first</h3>
+            <ul>
+              <li>Why paying someone to cover your nights doesn't change how your baby sleeps</li>
+              <li>How a typical sleep consultant works, and why it drags on for weeks</li>
+              <li>How Dr. Sam and her team work instead: hands-on support from day one, with everything tracked for you</li>
+              <li>The guarantee, in plain terms</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+"""
+
 GOOGLE_TAGS = '<!-- Google tag (Google Ads account 134-139-8046) -->\n<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18599035563"></script>\n<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag(\'js\', new Date());\ngtag(\'config\', \'AW-18599035563\');\n// Survey click conversion (fires once, on the first click of a survey button)\n(function(){\n  var sent = false;\n  document.addEventListener(\'click\', function(e){\n    var a = e.target.closest ? e.target.closest(\'a[href*="typeform.com"]\') : null;\n    if(!a || sent) return;\n    sent = true;\n    gtag(\'event\',\'conversion\',{\'send_to\':\'AW-18599035563/c46WCMCGsMEdEKuF26RF\'});\n  }, true);\n})();\n</script>\n\n'
 META_TAGS = '<!-- Meta Pixel (Meta ads version of this page: no Google Ads tag here) -->\n<script>\n!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version=\'2.0\';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,\'script\',\'https://connect.facebook.net/en_US/fbevents.js\');\nfbq(\'init\',\'922216413839617\');\nfbq(\'track\',\'PageView\');\n// Survey click (fires once, on the first click of a survey button)\n(function(){\n  var sent = false;\n  document.addEventListener(\'click\', function(e){\n    var a = e.target.closest ? e.target.closest(\'a[href*="typeform.com"]\') : null;\n    if(!a || sent) return;\n    sent = true;\n    fbq(\'trackCustom\',\'SurveyClick\');\n  }, true);\n})();\n</script>\n<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=922216413839617&ev=PageView&noscript=1"></noscript>\n'
 
@@ -589,7 +607,8 @@ def build(slug, p):
         h, reviews = cut(h, "  <!-- ===== REVIEWS ===== -->", "  <!-- ===== WORRIES ===== -->")
         counter = sub_once(counter, '      </div>\n    </div>\n  </div>\n',
                            '      </div>\n      <div class="feefo-top"><feefo-service-carousel></feefo-service-carousel></div>\n    </div>\n  </div>\n', "feefo carousel")
-        h = sub_once(h, "  <!-- ===== SMART BASSINET", counter + "  <!-- ===== SMART BASSINET", "counter up")
+        mk = p.get("hook_marker", "  <!-- ===== SMART BASSINET")
+        h = sub_once(h, mk, counter + mk, "counter up")
         h = sub_once(h, "  <!-- ===== COMPARISON", reviews + "  <!-- ===== COMPARISON", "reviews up")
         h = sub_once(h, '<p class="lede">', '<div class="hook-proof"><span class="hp-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5/5 on Feefo <i>&middot;</i> 130 video reviews <i>&middot;</i> 700+ babies sleeping</div>\n      <p class="lede">', "hook proof")
     if p.get("hook"):
@@ -597,6 +616,8 @@ def build(slug, p):
         old = "window.scrollTo({top:0,behavior:'smooth'});"
         assert h.count(old) == 2, "gate scroll"
         h = h.replace(old, "(function(){var b=document.getElementById('asVslBlock');if(b){var y=b.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:'smooth'});}})();")
+    if p.get("sy"):
+        h = sub_once(h, '      <p class="meter-end">', p["sy"] + '      <p class="meter-end">', "sy block")
     # 5. 'Why it works' headline.
     h = sub_once(h, '<h2 class="sec-title">Not a course. Not an app. A world-class team on your baby.</h2>',
                  f'<h2 class="sec-title">{p["why_title"]}</h2>', "why")
@@ -614,7 +635,10 @@ def build(slug, p):
 
 if __name__ == "__main__":
     # Meta ads copies: same page, own URL, own source tag, Meta pixel instead of the Google Ads tag.
-    for base_slug, src in (("night-nurse", "fb-nightnurse"), ("smart-bassinet", "fb-bassinet")):
-        PAGES["m/" + base_slug] = dict(PAGES[base_slug], source=src, net="meta")
+    # Night nurse split-test page (B): same page with the bassinet-page structure. The original stays untouched.
+    PAGES["night-nurse-b"] = dict(PAGES["night-nurse"], source="g-nightnurse-b", hook="wmpwr8jxkf",
+                                  hook_marker="  <!-- ===== NIGHT NURSE COST METER", sy=NURSE_SY)
+    PAGES["m/night-nurse"] = dict(PAGES["night-nurse-b"], source="fb-nightnurse", net="meta")
+    PAGES["m/smart-bassinet"] = dict(PAGES["smart-bassinet"], source="fb-bassinet", net="meta")
     for slug, p in PAGES.items():
         build(slug, p)
