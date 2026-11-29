@@ -58,20 +58,21 @@ PAGES = {
         source="g-bassinet",
         pain="bassinet",
         title="Before You Buy a Smart Bassinet | Actually Sleeping",
-        desc="A smart bassinet rocks your baby to sleep. It can't teach your baby to sleep. Dr. Samantha Abrahamson, PharmD, and her team can: 8-12 hours through the night within 14 days, or you don't pay.",
+        desc="A smart bassinet rocks your baby back to sleep and your baby learns to need it. Dr. Samantha Abrahamson, PharmD, and her team start with newborns and expecting parents: sleeping through the night by 8 to 10 weeks, guaranteed.",
         eyebrow="Before You Buy a Smart Bassinet",
-        h1="A Smart Bassinet Rocks Your Baby to Sleep. <em>It Can't Teach Your Baby to Sleep.</em>",
-        lede="It's the most expensive bassinet you can buy, and your baby is out of it in six months. Dr. Samantha Abrahamson, PharmD, and her team teach your baby the skill itself: 8&ndash;12 hours through the night, in a regular crib. <strong>700+ babies. 130 video reviews. Guaranteed.</strong>",
+        h1="A Smart Bassinet Won't Get Your Baby Sleeping Through the Night. <em>Starting Young Will.</em>",
+        lede="A $2,000 bassinet rocks your baby back to sleep, and your baby learns to need it. Dr. Samantha Abrahamson, PharmD, and her team start with newborns and expecting parents: sleeping through the night by 8 to 10 weeks, with no cry-it-out battles. <strong>700+ babies. 130 video reviews. Guaranteed.</strong>",
         vs_kicker="Smart Bassinet vs. Actually Sleeping",
-        vs_title="A bassinet soothes your baby. We teach your baby to sleep.",
-        vs_copy="One is a gadget with an end date. The other is a skill your baby keeps.",
+        vs_title="A bassinet rocks your baby. We teach your baby to sleep.",
+        vs_copy="One builds a habit you'll have to break. The other builds the skill from the start.",
         vs_them="A smart bassinet",
         rows=[
             ("What it does", "Rocks and shushes your baby back to sleep", "Teaches your baby to fall asleep on their own"),
-            ("How long it lasts", "Up to 6 months, then your baby has to move out", "A skill that works in any bed"),
-            ("Around 4 months", "Sleep changes and the wake-ups come back", "A plan built for your baby, adjusted every day"),
-            ("The move to the crib", "No motion, no help, and a baby who was never shown how", "Part of the plan from the start"),
-            ("If your baby still isn't sleeping", "You own a very expensive bassinet", "Sleeping through in 14 days, or you don't pay"),
+            ("Night wake-ups", "They keep coming, and you still get up", "Sleeping through the night by 8 to 10 weeks"),
+            ("The habit it builds", "A baby who needs motion to fall asleep", "A baby who falls asleep on their own, anywhere"),
+            ("Travel, daycare, grandma's", "No bassinet, no sleep", "The skill goes where your baby goes"),
+            ("When your baby outgrows it", "An older, stronger baby and a habit to break", "Nothing to break. The habits were right from the start"),
+            ("If it doesn't work", "You own a $2,000 bassinet", "Guaranteed, or you don't pay"),
         ],
         why_title="Not a gadget. A world-class team on your baby.",
     ),
@@ -208,6 +209,16 @@ EXTRA_CSS = """
 @keyframes asAsk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 #as-home .stage-big{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(30px,6vw,52px);line-height:1.08;letter-spacing:-.02em;color:var(--gold);margin-top:6px;text-wrap:balance}
 #as-home .stage-copy{font-size:16.5px;line-height:1.6;color:rgba(250,247,241,.9);max-width:560px;margin:12px auto 0;text-wrap:pretty}
+#as-home .stage-box{margin-top:30px}
+#as-home .stage-lead{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,26px);line-height:1.2;color:var(--cream);margin-bottom:16px;text-wrap:balance}
+#as-home .sy{margin:38px auto 0;max-width:980px}
+#as-home .sy-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3.4vw,32px);color:var(--gold);line-height:1.15}
+#as-home .sy-sub{font-size:16px;color:rgba(250,247,241,.85);margin:8px auto 20px;max-width:520px}
+#as-home .sy-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#as-home .sy-row figure{margin:0}
+#as-home .sy-row wistia-player{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.4);background:#000;aspect-ratio:9/16}
+#as-home .sy-row figcaption{font-family:'Playfair Display',serif;font-size:17px;line-height:1.25;color:var(--cream);margin-top:10px;text-wrap:balance}
+@media(max-width:760px){#as-home .sy-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 10px;-webkit-overflow-scrolling:touch}#as-home .sy-row figure{scroll-snap-align:center}}
 /* ===== NIGHT NURSE COST METER ===== */
 #as-home .meter{background:var(--ink2);color:var(--cream);padding:44px 0 46px;border-top:1px solid rgba(201,162,75,.25);text-align:center}
 #as-home .meter .sec-kicker{color:var(--gold)}
@@ -231,6 +242,7 @@ EXTRA_CSS = """
 #as-home .meter-pains li span{font-size:15.5px;line-height:1.55;color:rgba(250,247,241,.78)}
 #as-home .meter-end{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.8vw,24px);line-height:1.35;color:var(--gold);max-width:640px;margin:22px auto 0}
 @media(min-width:760px){#as-home .meter-pains{grid-template-columns:1fr 1fr 1fr;gap:26px}#as-home .meter-pains li{border-top:2px solid var(--gold);padding:16px 0 0}}
+@media(min-width:760px){#as-home .meter-pains.meter-pains-5{grid-template-columns:1fr;gap:0;max-width:640px}#as-home .meter-pains.meter-pains-5 li{border-top:1px solid rgba(250,247,241,.14);padding:16px 0;display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:baseline}#as-home .meter-pains.meter-pains-5 li strong{margin:0}}
 @media(prefers-reduced-motion:reduce){
   #as-home *,#asVslFrame *,#asVslBlock *{animation:none!important;transition:none!important}
 }
@@ -394,40 +406,53 @@ ASK_SECTION = """  <!-- ===== FIVE QUESTIONS (sleep consultant) ===== -->
   </section>
 """
 
-BASSINET_SECTION = """  <!-- ===== SMART BASSINET: WHERE ARE YOU? ===== -->
+BASSINET_SECTION = """  <!-- ===== SMART BASSINET: THE REAL PROBLEM + START YOUNG ===== -->
   <section class="meter" id="asStage">
     <div class="wrap">
-      <div class="sec-kicker">The Real Cost of a Smart Bassinet</div>
-      <h2>$1,695 for a bassinet your baby uses for <em>six months.</em> Then what?</h2>
-      <p class="meter-copy">Tell us where you are, and see what a smart bassinet does and doesn't do for you.</p>
-      <div class="meter-box">
+      <div class="sec-kicker">The Truth About Smart Bassinets</div>
+      <h2>About $2,000 for a bassinet that <em>can't teach your baby to sleep.</em></h2>
+      <p class="meter-copy">SNOO, Cradlewise and every other smart bassinet do the same thing: rock and shush your baby back to sleep. That treats the symptom. Here's what parents find out after they buy one.</p>
+      <ul class="meter-pains meter-pains-5">
+        <li><strong>It might not even work</strong><span>Plenty of babies fight it, or sleep no better in it. It can rock. It can't make a baby sleep through the night.</span></li>
+        <li><strong>You're still getting up</strong><span>It doesn't fix an overtired baby or a day schedule that's off. So the wake-ups keep coming, and so do you.</span></li>
+        <li><strong>Your baby gets hooked on it</strong><span>Every time it rocks your baby back to sleep, your baby learns one thing: I need rocking to fall asleep.</span></li>
+        <li><strong>It doesn't travel</strong><span>A hotel, daycare, a night at grandma's. No motion, no sleep.</span></li>
+        <li><strong>The habit ends in tears</strong><span>By the time your baby outgrows it, they're older, stronger and used to being rocked. Now they can fight you on it.</span></li>
+      </ul>
+      <div class="meter-box stage-box">
+        <div class="stage-lead">The fix is to start now, before there's a habit to break.</div>
         <div class="meter-q" id="asStageLabel">My baby</div>
         <div class="meter-opts" role="group" aria-labelledby="asStageLabel">
           <button type="button" class="meter-opt" data-stage="expecting" aria-pressed="true">Isn't born yet</button>
           <button type="button" class="meter-opt" data-stage="newborn" aria-pressed="false">Was just born</button>
-          <button type="button" class="meter-opt" data-stage="older" aria-pressed="false">Is 10+ weeks old</button>
+          <button type="button" class="meter-opt" data-stage="older" aria-pressed="false">Is a few months old</button>
         </div>
         <div class="stage-panel" data-for="expecting">
-          <div class="stage-big">Don't buy it yet.</div>
-          <p class="stage-copy">You're about to spend $1,695 on something your baby will be out of by six months. Talk to Dr. Sam and her team first. Ask what actually gets a newborn sleeping, and what's worth setting up before your baby arrives.</p>
+          <div class="stage-big">Sleeping through the night by 8 to 10 weeks. Guaranteed.</div>
+          <p class="stage-copy">Talk to Dr. Sam and her team before you spend $2,000 on a bassinet. You bring your baby home already knowing what to do, and you lay the right habits from day one. No cry-it-out battles. You don't pull night feeds. Your baby drops them on their own.</p>
         </div>
         <div class="stage-panel" data-for="newborn" hidden>
-          <div class="stage-big">Start with the skill, not the gadget.</div>
-          <p class="stage-copy">We work with newborns. Get a plan built for your baby now, so a rocking bassinet never becomes the only way your baby can fall asleep. For babies under 10 weeks, the 14-day guarantee clock starts at their 10-week birthday.</p>
+          <div class="stage-big">Sleeping through the night by 8 to 10 weeks. Guaranteed.</div>
+          <p class="stage-copy">We start right away. You lay the right habits in the first weeks, so there's never a bad one to break. No cry-it-out battles. You don't pull night feeds. Your baby drops them on their own and starts sleeping through.</p>
         </div>
         <div class="stage-panel" data-for="older" hidden>
-          <div class="stage-big">Your baby can learn this now.</div>
-          <p class="stage-copy">Whether you own a smart bassinet or are about to buy one, your baby is old enough to learn to fall asleep and stay asleep on their own. 8&ndash;12 hours through the night within 14 days, or you don't pay.</p>
+          <div class="stage-big">A few nights. Not another six months of waiting.</div>
+          <p class="stage-copy">With or without a smart bassinet, your baby already has a habit, and every week you wait makes it harder to break. Dr. Sam and her team break it fast, with the least tears possible. 8&ndash;12 hours through the night within 14 days, or you don't pay.</p>
         </div>
-        <p class="meter-note">$1,695 is the SNOO Smart Sleeper list price on happiestbaby.com (2026). The SNOO is made for babies up to 6 months.</p>
       </div>
-      <ul class="meter-pains">
-        <li><strong>It has an end date</strong><span>A smart bassinet is made for the first six months, or until your baby can get up on hands and knees. Then your baby has to move to a crib.</span></li>
-        <li><strong>The wake-ups come back</strong><span>Around four months, babies start waking between sleep cycles. A baby who has only ever been rocked back to sleep looks for that help every time.</span></li>
-        <li><strong>The crib is where it falls apart</strong><span>No motion, no sound, no help. And a baby who was never shown how to fall asleep without them.</span></li>
-      </ul>
-      <p class="meter-end">Or teach the skill once. Sleeping through the night in 14 days, or you don't pay.</p>
-      <p class="meter-note" style="margin-top:18px">SNOO&reg; is a registered trademark of Happiest Baby, Inc. Actually Sleeping LLC is not affiliated with, sponsored by or endorsed by Happiest Baby, Inc.</p>
+      <div class="sy">
+        <div class="sy-title">Hear it from Dr. Sam</div>
+        <p class="sy-sub">Four short videos on why you start young, and why waiting makes it harder.</p>
+        <div class="sy-row">
+          <figure><wistia-player media-id="6wu6exg6a1" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>Weeks old, not five months</figcaption></figure>
+          <figure><wistia-player media-id="y64pzp4mkk" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>You don't even pull night feeds</figcaption></figure>
+          <figure><wistia-player media-id="jx4a97dwmm" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>Whoever told you to wait was wrong</figcaption></figure>
+          <figure><wistia-player media-id="uosxtvrhby" aspect="0.5625" player-color="c9a24b"></wistia-player><figcaption>No habit, nothing to break</figcaption></figure>
+        </div>
+      </div>
+      <script src="https://fast.wistia.com/player.js" async></script>
+      <p class="meter-end">Skip the gadget. Teach the skill from day one.</p>
+      <p class="meter-note" style="margin-top:18px">List prices on the makers' sites, November 2026: SNOO Smart Sleeper $1,695, Cradlewise $1,999. SNOO&reg; is a registered trademark of Happiest Baby, Inc. Cradlewise&reg; is a trademark of Cradlewise, Inc. Actually Sleeping LLC is not affiliated with, sponsored by or endorsed by either company.</p>
     </div>
   </section>
 """
