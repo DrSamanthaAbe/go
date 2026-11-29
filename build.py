@@ -18,9 +18,9 @@ PAGES = {
         source="g-consultant",
         title="Baby Sleep Consultant With a Guarantee | Actually Sleeping",
         desc="Work one-on-one with Dr. Samantha Abrahamson, PharmD, and her team. Your baby sleeps 8-12 hours through the night within 14 days, or you don't pay.",
-        eyebrow="Baby &amp; Toddler Sleep Consultant",
+        eyebrow="Baby Sleep Consultant",
         h1="The Sleep Consultant Who Guarantees <em>8&#8288;&ndash;&#8288;12&nbsp;Hours Through the Night</em> in 14&nbsp;Days.",
-        lede="You're done reading advice. You want someone to fix it. Dr. Samantha Abrahamson, PharmD, and her team work with your family one-on-one until your baby sleeps through the night. <strong>700+ babies. 130 video reviews. And a guarantee no other sleep consultant offers.</strong>",
+        lede="You're done reading advice. You want someone to fix it. Dr. Samantha Abrahamson, PharmD, and her team work with your family one-on-one until your baby sleeps through the night. <strong>700+ babies. 130 video reviews. And the only guarantee of its kind anywhere.</strong>",
         vs_kicker="Before You Hire a Sleep Consultant",
         vs_title="Most sleep consultants hand you a plan. We stay until it works.",
         vs_copy="A consultation and a PDF leave you alone at 3 AM. Here is what you get when a whole team is on your baby, every day, until the job is done.",
@@ -37,7 +37,7 @@ PAGES = {
         source="g-trainer",
         title="Baby Sleep Trainer: Sleep Training Done With You | Actually Sleeping",
         desc="Sleep training done with you by Dr. Samantha Abrahamson, PharmD, and her team. 8-12 hours through the night within 14 days, or you don't pay.",
-        eyebrow="Baby Sleep Trainer &middot; Done With You",
+        eyebrow="Baby Sleep Trainer",
         h1="Sleep Training, Done With You. <em>8&#8288;&ndash;&#8288;12&nbsp;Hours Through the Night</em> Within 14 Days. Guaranteed.",
         lede="You don't need another method to try on your own. You need a baby sleep trainer in your corner every night. Dr. Samantha Abrahamson, PharmD, and her team coach you one-on-one until it's done. <strong>700+ babies. 130 video reviews. And the only guarantee of its kind anywhere.</strong>",
         vs_kicker="Why Sleep Training Fails At Home",
@@ -140,18 +140,18 @@ EXTRA_CSS = """
 #as-home .vs-head .vs-a,#as-home .vs-head .vs-b{padding:14px 18px;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.2}
 #as-home .vs-head .vs-a{color:var(--soft)}
 #as-home .vs-head .vs-b{background:var(--ink);color:var(--cream);border-left-color:var(--ink)}
+#as-home .vs-head .vs-b{gap:.28em}
 #as-home .vs-head .vs-b em{font-style:italic;color:var(--gold)}
-#as-home .vs-row .vs-q + .vs-a{grid-column:1}
-#as-home .vs-row:not(.vs-head){grid-template-rows:auto 1fr}
-#as-home .vs-row:not(.vs-head) .vs-b{grid-row:1 / span 2;grid-column:2;display:flex;align-items:center;padding-top:16px}
+#as-home .vs-row:not(.vs-head) .vs-a{grid-column:1;grid-row:2}
+#as-home .vs-row:not(.vs-head) .vs-b{grid-column:2;grid-row:2;border-top:1px solid rgba(201,162,75,.25);margin-top:10px;padding-top:12px}
+#as-home .vs-row:not(.vs-head) .vs-a{margin-top:10px;padding-top:12px;border-top:1px solid rgba(20,17,13,.06)}
+#as-home .vs-q{padding-bottom:0}
 @media(min-width:760px){
   #as-home .vs-row{grid-template-columns:.8fr 1fr 1.15fr}
-  #as-home .vs-head:before{content:''}
-  #as-home .vs-q{grid-column:1;padding:18px 20px;font-size:12px;letter-spacing:.14em;display:flex;align-items:center}
+  #as-home .vs-q{grid-column:1;grid-row:1;padding:18px 20px;font-size:12px;letter-spacing:.14em;display:flex;align-items:center}
   #as-home .vs-a,#as-home .vs-b{padding:18px 20px;display:flex;align-items:center}
-  #as-home .vs-row:not(.vs-head){grid-template-rows:auto}
-  #as-home .vs-row:not(.vs-head) .vs-b{grid-row:auto;grid-column:3}
-  #as-home .vs-row .vs-q + .vs-a{grid-column:2}
+  #as-home .vs-row:not(.vs-head) .vs-a{grid-column:2;grid-row:1;margin-top:0;padding-top:18px;border-top:0}
+  #as-home .vs-row:not(.vs-head) .vs-b{grid-column:3;grid-row:1;margin-top:0;padding-top:18px;border-top:0}
   #as-home .vs-head .vs-a{grid-column:2}
   #as-home .vs-head .vs-b{grid-column:3}
 }
