@@ -16,6 +16,7 @@ SURVEY = "https://27uox5zmhva.typeform.com/to/tNALmTdl"
 PAGES = {
     "sleep-consultant": dict(
         source="g-consultant",
+        pain="ask",
         title="Baby Sleep Consultant With a Guarantee | Actually Sleeping",
         desc="Work one-on-one with Dr. Samantha Abrahamson, PharmD, and her team. Your baby sleeps 8-12 hours through the night within 14 days, or you don't pay.",
         eyebrow="Baby Sleep Consultant",
@@ -35,6 +36,7 @@ PAGES = {
     ),
     "sleep-training": dict(
         source="g-trainer",
+        pain="wake",
         title="Baby Sleep Trainer: Sleep Training Done With You | Actually Sleeping",
         desc="Sleep training done with you by Dr. Samantha Abrahamson, PharmD, and her team. 8-12 hours through the night within 14 days, or you don't pay.",
         eyebrow="Baby Sleep Trainer",
@@ -54,7 +56,7 @@ PAGES = {
     ),
     "night-nurse": dict(
         source="g-nightnurse",
-        meter=True,
+        pain="nurse",
         title="Night Nurse Alternative: Get Your Baby Sleeping Through | Actually Sleeping",
         desc="A night nurse handles the wake-ups. Dr. Samantha Abrahamson, PharmD, and her team end them: 8-12 hours through the night within 14 days, or you don't pay.",
         eyebrow="Before You Hire a Night Nurse",
@@ -168,6 +170,21 @@ EXTRA_CSS = """
   #as-home .vs2-row:last-child .us{border-radius:0 0 20px 20px;padding-bottom:26px}
   #as-home .vs2 .them b,#as-home .vs2 .us b{display:none}
 }
+/* ===== ASK-THEM LIST (sleep consultant page) ===== */
+#as-home .ask{list-style:none;max-width:760px;margin:26px auto 0;text-align:left;counter-reset:ask}
+#as-home .ask li{padding:20px 0;border-top:1px solid rgba(250,247,241,.16)}
+#as-home .ask li:first-child{border-top:0;padding-top:4px}
+#as-home .ask-q{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,25px);font-weight:600;line-height:1.25;color:var(--cream)}
+#as-home .ask-a{position:relative;margin-top:12px;padding:14px 16px 14px 52px;border-radius:14px;background:var(--gold);color:var(--ink);font-size:16.5px;font-weight:700;line-height:1.45}
+#as-home .ask-a i{position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:900}
+#as-home .ask-a b{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px;opacity:.75}
+#as-home .ask.anim .ask-a{opacity:0;transform:translateY(8px)}
+#as-home .ask.anim.in .ask-a{animation:asAsk .42s cubic-bezier(.2,.8,.2,1) both}
+#as-home .ask.anim.in li:nth-child(2) .ask-a{animation-delay:.35s}
+#as-home .ask.anim.in li:nth-child(3) .ask-a{animation-delay:.7s}
+#as-home .ask.anim.in li:nth-child(4) .ask-a{animation-delay:1.05s}
+#as-home .ask.anim.in li:nth-child(5) .ask-a{animation-delay:1.4s}
+@keyframes asAsk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 /* ===== NIGHT NURSE COST METER ===== */
 #as-home .meter{background:var(--ink2);color:var(--cream);padding:44px 0 46px;border-top:1px solid rgba(201,162,75,.25);text-align:center}
 #as-home .meter .sec-kicker{color:var(--gold)}
@@ -216,23 +233,37 @@ FOOT_SCRIPT = """
       io.observe(vs);
     } else { vs.classList.add('in'); }
   }
-  // Night nurse cost meter: $40 an hour x 10 hours x nights.
-  var m = document.getElementById('asMeter'); if(!m) return;
-  var RATE = 40, HOURS = 10, nights = 7, weeks = 52, shown = 0, raf = 0;
-  var total = document.getElementById('asMeterTotal'), nEl = document.getElementById('asMeterNights');
+  // "Ask them" answers appear one after another when the list scrolls into view.
+  var ask = document.getElementById('asAsk');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fmt(n){return '$' + Math.round(n).toLocaleString('en-US');}
+  if(ask && !still && 'IntersectionObserver' in window){
+    ask.classList.add('anim');
+    var io3 = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ask.classList.add('in');io3.disconnect();}});},{threshold:.15});
+    io3.observe(ask);
+  }
+  // Meters. Night nurse: $40 an hour x 10 hours x nights. Sleep training: wake-ups a night x 30 nights a month.
+  var m = document.getElementById('asMeter'); if(!m) return;
+  var kind = m.getAttribute('data-meter');
+  var v = kind === 'nurse' ? {nights:7, weeks:52} : {months:6, wakes:3};
+  var shown = 0, raf = 0;
+  var total = document.getElementById('asMeterTotal'), nEl = document.getElementById('asMeterNights');
+  function calc(){
+    return kind === 'nurse'
+      ? {big: 40 * 10 * v.nights * v.weeks, small: v.nights * v.weeks, money: true}
+      : {big: v.months * 30 * v.wakes, small: 30 * v.wakes, money: false};
+  }
+  function fmt(n, money){return (money ? '$' : '') + Math.round(n).toLocaleString('en-US');}
   function run(){
-    var target = RATE * HOURS * nights * weeks;
-    nEl.textContent = (nights * weeks).toLocaleString('en-US');
+    var c = calc(), target = c.big;
+    nEl.textContent = c.small.toLocaleString('en-US');
     cancelAnimationFrame(raf);
-    if(still){ shown = target; total.textContent = fmt(target); return; }
+    if(still){ shown = target; total.textContent = fmt(target, c.money); return; }
     var from = shown, t0 = null, dur = 900;
     function step(ts){
       if(!t0) t0 = ts;
       var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
       shown = from + (target - from) * e;
-      total.textContent = fmt(shown);
+      total.textContent = fmt(shown, c.money);
       if(p < 1) raf = requestAnimationFrame(step);
     }
     raf = requestAnimationFrame(step);
@@ -242,12 +273,13 @@ FOOT_SCRIPT = """
     var group = b.parentNode.querySelectorAll('.meter-opt');
     for(var i=0;i<group.length;i++) group[i].setAttribute('aria-pressed','false');
     b.setAttribute('aria-pressed','true');
-    if(b.hasAttribute('data-nights')) nights = +b.getAttribute('data-nights');
-    if(b.hasAttribute('data-weeks')) weeks = +b.getAttribute('data-weeks');
+    ['nights','weeks','months','wakes'].forEach(function(k){
+      if(b.hasAttribute('data-'+k)) v[k] = +b.getAttribute('data-'+k);
+    });
     run();
   });
   if('IntersectionObserver' in window && !still){
-    total.textContent = '$0';
+    total.textContent = calc().money ? '$0' : '0';
     var io2 = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run();io2.disconnect();}});},{threshold:.4});
     io2.observe(total);
   }
@@ -290,10 +322,75 @@ def vs_section(p):
 
 
 def meter_section(p):
-    if not p.get("meter"):
-        return ""
-    return """  <!-- ===== NIGHT NURSE COST METER ===== -->
-  <section class="meter" id="asMeter">
+    kind = p.get("pain")
+    if kind == "nurse":
+        return NURSE_METER
+    if kind == "ask":
+        return ASK_SECTION
+    if kind == "wake":
+        return WAKE_METER
+    return ""
+
+
+ASK_SECTION = """  <!-- ===== FIVE QUESTIONS (sleep consultant) ===== -->
+  <section class="meter" id="asAskSec">
+    <div class="wrap">
+      <div class="sec-kicker">Before You Pay Any Sleep Consultant</div>
+      <h2>Ask every sleep consultant these <em>five questions.</em> Here are our answers.</h2>
+      <p class="meter-copy">If the answer to any of them is no, you're paying for advice, not for a baby who sleeps.</p>
+      <ol class="ask" id="asAsk">
+        <li><p class="ask-q">&ldquo;Do you guarantee my baby will sleep through the night?&rdquo;</p>
+            <p class="ask-a"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Yes. Sleeping through the night in 14 days, or you don't pay.</p></li>
+        <li><p class="ask-q">&ldquo;Who do I talk to at 3 AM when it isn't working?&rdquo;</p>
+            <p class="ask-a"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Dr. Sam's team. Daily one-on-one coaching, with adjustments in real time.</p></li>
+        <li><p class="ask-q">&ldquo;Is the plan built for my baby, or is it a template?&rdquo;</p>
+            <p class="ask-a"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>Built for your baby from a full diagnostic: schedule, feeds, temperament and environment.</p></li>
+        <li><p class="ask-q">&ldquo;How many babies have you actually gotten sleeping through?&rdquo;</p>
+            <p class="ask-a"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>700+. And we only count a baby after 14+ nights straight, naps and all.</p></li>
+        <li><p class="ask-q">&ldquo;Can I see proof from real families?&rdquo;</p>
+            <p class="ask-a"><i aria-hidden="true">&#10003;</i><b>Actually Sleeping</b>130 video reviews on this page, plus reviews independently verified by Feefo.</p></li>
+      </ol>
+      <p class="meter-end">Five for five. That's why we can guarantee it.</p>
+    </div>
+  </section>
+"""
+
+WAKE_METER = """  <!-- ===== WAKE-UP METER (sleep training) ===== -->
+  <section class="meter" id="asMeter" data-meter="wake">
+    <div class="wrap">
+      <div class="sec-kicker">What Doing It Alone Is Costing You</div>
+      <h2>Every night you try to fix this alone is <em>another night of this.</em></h2>
+      <p class="meter-copy">Run your own numbers. How long has your baby been waking, and how many times a night?</p>
+      <div class="meter-box">
+        <div class="meter-q" id="asMeterMonthsLabel">Waking at night for</div>
+        <div class="meter-opts" role="group" aria-labelledby="asMeterMonthsLabel">
+          <button type="button" class="meter-opt" data-months="1" aria-pressed="false">1 month</button>
+          <button type="button" class="meter-opt" data-months="3" aria-pressed="false">3 months</button>
+          <button type="button" class="meter-opt" data-months="6" aria-pressed="true">6 months</button>
+          <button type="button" class="meter-opt" data-months="12" aria-pressed="false">A year</button>
+        </div>
+        <div class="meter-q" id="asMeterWakesLabel">Wake-ups a night</div>
+        <div class="meter-opts" role="group" aria-labelledby="asMeterWakesLabel">
+          <button type="button" class="meter-opt" data-wakes="2" aria-pressed="false">2</button>
+          <button type="button" class="meter-opt" data-wakes="3" aria-pressed="true">3</button>
+          <button type="button" class="meter-opt" data-wakes="5" aria-pressed="false">5 or more</button>
+        </div>
+        <div class="meter-total" id="asMeterTotal" aria-live="polite">540</div>
+        <div class="meter-sub">times you've gotten out of bed so far. <span id="asMeterNights">90</span> more this month if nothing changes.</div>
+        <p class="meter-note">Simple math: wake-ups a night &times; 30 nights a month.</p>
+      </div>
+      <ul class="meter-pains">
+        <li><strong>The method isn't the problem</strong><span>Books, courses and the internet all say something different. Doing it alone, exhausted, at 3 AM is where it falls apart.</span></li>
+        <li><strong>One hard night and you start over</strong><span>With nobody to tell you what to do in the moment, you give in. Then the next attempt is harder.</span></li>
+        <li><strong>Nobody adjusts the plan</strong><span>A book can't see what happened in your house last night. A team can, and changes the plan the next morning.</span></li>
+      </ul>
+      <p class="meter-end">Or have a team run it with you. Sleeping through the night in 14 days, or you don't pay.</p>
+    </div>
+  </section>
+"""
+
+NURSE_METER = """  <!-- ===== NIGHT NURSE COST METER ===== -->
+  <section class="meter" id="asMeter" data-meter="nurse">
     <div class="wrap">
       <div class="sec-kicker">The Real Cost of a Night Nurse</div>
       <h2>A night nurse is a bill <em>every single night.</em> And your baby still wakes up.</h2>
