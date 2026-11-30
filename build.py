@@ -618,6 +618,8 @@ def build(slug, p):
         h = h.replace(old, "(function(){var b=document.getElementById('asVslBlock');if(b){var y=b.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:'smooth'});}})();")
     if p.get("sy"):
         h = sub_once(h, '      <p class="meter-end">', p["sy"] + '      <p class="meter-end">', "sy block")
+    if p.get("nogate"):
+        h = sub_once(h, "  if(!overlay)return;\n  function openModal(url){", "  if(!overlay||true)return; /* gate off on this page (test) */\n  function openModal(url){", "nogate")
     # 5. 'Why it works' headline.
     h = sub_once(h, '<h2 class="sec-title">Not a course. Not an app. A world-class team on your baby.</h2>',
                  f'<h2 class="sec-title">{p["why_title"]}</h2>', "why")
@@ -636,9 +638,10 @@ def build(slug, p):
 if __name__ == "__main__":
     # Meta ads copies: same page, own URL, own source tag, Meta pixel instead of the Google Ads tag.
     # Night nurse split-test page (B): same page with the bassinet-page structure. The original stays untouched.
+    # nogate: test from Nov 30: survey buttons on B go straight to the survey (no "did you watch the training?" pop-up).
     PAGES["night-nurse-b"] = dict(PAGES["night-nurse"], source="g-nightnurse-b", hook="wmpwr8jxkf",
-                                  hook_marker="  <!-- ===== NIGHT NURSE COST METER", sy=NURSE_SY)
-    PAGES["m/night-nurse"] = dict(PAGES["night-nurse-b"], source="fb-nightnurse", net="meta")
+                                  hook_marker="  <!-- ===== NIGHT NURSE COST METER", sy=NURSE_SY, nogate=True)
+    PAGES["m/night-nurse"] = dict(PAGES["night-nurse-b"], source="fb-nightnurse", net="meta", nogate=False)
     PAGES["m/smart-bassinet"] = dict(PAGES["smart-bassinet"], source="fb-bassinet", net="meta")
     for slug, p in PAGES.items():
         build(slug, p)
