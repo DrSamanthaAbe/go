@@ -2597,7 +2597,7 @@ hyrosHead.appendChild(hyrosScript);
   var overlay=document.getElementById('asWatchOverlay');
   var yesBtn=document.getElementById('asWcYes');
   var noBtn=document.getElementById('asWcNo');
-  if(!overlay)return;
+  if(!overlay||true)return; /* gate off on this page (test) */
   function openModal(url){
     yesBtn.setAttribute('href',url);
     (function(){var b=document.getElementById('asVslBlock');if(b){var y=b.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:'smooth'});}})();
