@@ -641,7 +641,7 @@ if __name__ == "__main__":
     # nogate: test from Nov 30: survey buttons on B go straight to the survey (no "did you watch the training?" pop-up).
     PAGES["night-nurse-b"] = dict(PAGES["night-nurse"], source="g-nightnurse-b", hook="pjhayg0olw",
                                   hook_marker="  <!-- ===== NIGHT NURSE COST METER", sy=NURSE_SY, nogate=True)
-    PAGES["m/night-nurse"] = dict(PAGES["night-nurse-b"], source="fb-nightnurse", net="meta", nogate=False, hook="wmpwr8jxkf")
+    PAGES["m/night-nurse"] = dict(PAGES["night-nurse-b"], source="fb-nightnurse", net="meta", nogate=False)
     PAGES["m/smart-bassinet"] = dict(PAGES["smart-bassinet"], source="fb-bassinet", net="meta")
     for slug, p in PAGES.items():
         build(slug, p)
