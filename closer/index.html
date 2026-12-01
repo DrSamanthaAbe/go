@@ -136,8 +136,9 @@ function e164(p){if(!p)return '';p=String(p).trim();var plus=p.charAt(0)==='+';v
 
 function renderClosers(){
   var box=$('closers');box.textContent='';
-  var names={};calls.forEach(function(c){if(c.closer)names[c.closer]=1});
-  var list=Object.keys(names).sort();
+  var roster=['Dante Luke','Lindsay Shane','Liz Cole','Krystal Packard','Sine Hansen','Kelsey Berdon','Katie Reinbold','Mishka Erhardt','Sammi Hollamby','Carley Perlman'];
+  var list=roster.slice();
+  calls.forEach(function(c){if(c.closer&&list.indexOf(c.closer)<0)list.push(c.closer)});
   if(state.who&&list.indexOf(state.who)<0&&state.who!=='Everyone')list.push(state.who);
   list.push('Everyone');
   list.forEach(function(n){var b=el('button','chip',n);b.type='button';b.setAttribute('aria-pressed',String(state.who===n));
