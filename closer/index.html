@@ -90,7 +90,7 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
   <div class="in">
     <p id="sum">Pick a lead and a product.</p>
         <div class="chips" id="proc" style="margin:0 0 8px" hidden></div>
-    <p class="note err" id="procnote" style="margin:0 0 8px" hidden>PayFunnels link: use ONLY when the client needs Affirm. The email is not filled in or locked on this link, so tell them to use the same email they booked with.</p>
+    <p class="note err" id="procnote" style="margin:0 0 8px" hidden>Stripe link: use ONLY when the client needs Affirm. Their email is filled in and locked.</p>
     <div id="link" hidden></div>
     <div class="acts">
       <button class="primary" id="copy" disabled>Copy link</button>
@@ -220,7 +220,7 @@ function buildLink(){
   var L=currentLead();if(!L||!state.prod)return '';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(L.email))return '';
   var ph=e164(L.phone);
-  if(state.affirm&&state.prod.pf)return 'https://pfnl.co/'+state.prod.pf;
+  if(state.affirm&&state.prod.st)return 'https://buy.stripe.com/'+state.prod.st+'?locked_prefilled_email='+encodeURIComponent(L.email);
   if(state.kind==='ours'){
     return 'https://go.actuallysleeping.com/pay/#p='+state.prod.id+'&e='+encodeURIComponent(L.email)+(ph?'&ph='+encodeURIComponent(ph):'')+(state.prod.ins?'&w=i':'');
   }
@@ -230,9 +230,9 @@ function buildLink(){
 }
 function renderBar(){
   var pb=$('proc');pb.textContent='';
-  var hasPf=!!(state.prod&&state.prod.pf);
+  var hasPf=!!(state.prod&&state.prod.st);
   pb.hidden=!hasPf;if(!hasPf)state.affirm=false;
-  if(hasPf){[[false,'Whop (default)'],[true,'AFFIRM ONLY: PayFunnels']].forEach(function(o){
+  if(hasPf){[[false,'Whop (default)'],[true,'AFFIRM ONLY: Stripe']].forEach(function(o){
     var b=el('button','chip',o[1]);b.type='button';b.setAttribute('aria-pressed',String(!!state.affirm===o[0]));
     b.onclick=function(){state.affirm=o[0];renderBar()};pb.appendChild(b)})}
   $('procnote').hidden=!(hasPf&&state.affirm);
