@@ -104,6 +104,7 @@ if (!okPlan || !okEmail || !window.WhopElements) {
       plan: d.p,
       returnUrl: done,
       attribution: { source: 'closer-link' },
+      metadata: { lead_email: d.e, link_source: 'closer-link' },
       onComplete: (c) => { if (c && (c.result === 'payment' || c.result === 'setup')) { window.location.href = done; } },
     });
     const opts = { buyerEmail: d.e, lockBuyerEmail: true,
