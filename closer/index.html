@@ -244,8 +244,8 @@ function buildLink(){
   var L=currentLead();if(!L||!state.prod)return '';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(L.email))return '';
   var ph=e164(L.phone);
-  if(state.prod.url)return state.prod.url+'?locked_prefilled_email='+encodeURIComponent(L.email);
-  if(state.affirm&&state.prod.st)return 'https://buy.stripe.com/'+state.prod.st+'?locked_prefilled_email='+encodeURIComponent(L.email);
+  if(state.prod.url)return 'https://go.actuallysleeping.com/affirm/#s='+state.prod.url.split('/').pop()+'&e='+encodeURIComponent(L.email);
+  if(state.affirm&&state.prod.st)return 'https://go.actuallysleeping.com/affirm/#s='+state.prod.st+'&e='+encodeURIComponent(L.email);
   if(state.kind==='ours'){
     return 'https://go.actuallysleeping.com/pay/#p='+state.prod.id+'&e='+encodeURIComponent(L.email)+(ph?'&ph='+encodeURIComponent(ph):'')+(state.prod.ins?'&w=i':'');
   }

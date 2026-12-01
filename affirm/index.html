@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Actually Sleeping</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Actually Sleeping">
+<meta property="og:title" content="Actually Sleeping">
+<meta property="og:description" content="Secure checkout. Rated 5.0 on Feefo.">
+<meta property="og:url" content="https://go.actuallysleeping.com/affirm/">
+<meta property="og:image" content="https://go.actuallysleeping.com/pay/preview2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://go.actuallysleeping.com/pay/preview2.png">
+<meta name="description" content="Secure checkout. Rated 5.0 on Feefo.">
+<link rel="icon" href="//www.actuallysleeping.com/hosted/images/65/a53d37c45a481786cd5da2aaf4a8d5/new-logo-AS-1.png">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fbf7f1;color:#3a3226;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}</style>
+</head>
+<body>
+<p id="m">Taking you to secure checkout…</p>
+<script>
+/* The link carries the Stripe link id and the buyer's email after the # sign.
+   This page only exists so the link shows our preview image when texted, then it hands off to Stripe
+   with the email filled in and locked. Only a plain Stripe link id is accepted. */
+(function(){
+  var h=(location.hash||'').replace(/^#/,''),o={};
+  h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0){try{o[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))}catch(e){}}});
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  var ok=/^[A-Za-z0-9]{10,60}$/.test(o.s||''),email=(o.e||'').trim();
+  if(!ok){document.getElementById('m').textContent='This link is not complete. Please ask for a new one.';return}
+  var dest='https://buy.stripe.com/'+o.s+(email?'?locked_prefilled_email='+encodeURIComponent(email):'');
+  var gone=false;function go(){if(gone)return;gone=true;location.replace(dest)}
+  if(email){
+    /* Tie this visit to the lead in Hyros, the same way the checkout page does. */
+    try{
+      var u='https://go.actuallysleeping.com/affirm/?email='+encodeURIComponent(email);
+      var s=document.createElement('script');s.type='text/javascript';
+      s.src='https://224699.t.hyros.com/v1/lst/universal-script?ph=52b0ccf9192fd07c6af0069c3e3cf7ee1ea2d9d7bde7fc9c8e3d5153bfc8aedf&tag=!clicked&ref_url='+encodeURIComponent(u);
+      s.onload=function(){setTimeout(go,900)};s.onerror=go;document.head.appendChild(s);
+    }catch(e){}
+    setTimeout(go,2500);
+  }else go();
+})();
+</script>
+</body>
+</html>
