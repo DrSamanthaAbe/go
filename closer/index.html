@@ -183,7 +183,7 @@ function renderFound(){
 }
 function renderKind(){
   var box=$('kind');box.textContent='';
-  [['whop','Whop link'],['ours','Our page (testing)']].forEach(function(p){
+  [['whop','Whop link'],['ours','Our page']].forEach(function(p){
     var b=el('button','chip',p[1]);b.type='button';b.setAttribute('aria-pressed',String(state.kind===p[0]));
     b.onclick=function(){state.kind=p[0];ls('as_closer_kind',p[0]);renderBar()};box.appendChild(b)});
 }
