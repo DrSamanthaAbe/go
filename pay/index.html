@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <title>Actually Sleeping | Secure checkout</title>
+<link rel="icon" href="//www.actuallysleeping.com/hosted/images/65/a53d37c45a481786cd5da2aaf4a8d5/new-logo-AS-1.png">
 <script>
-/* Read the checkout details from the part of the link after #, then remove them from the address bar
-   before any tracking script loads, so the email never appears in a tracked URL. */
+/* The link carries the plan, email and phone after the # sign. Read them, then clean the address bar. */
 (function(){
   var h=(location.hash||'').replace(/^#/,''),o={};
   h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0){try{o[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))}catch(e){}}});
@@ -17,35 +17,90 @@
 })();
 </script>
 <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
+<script type="text/javascript" src="https://api.feefo.com/api/javascript/actually-sleeping" async></script>
 <style>
-:root{--ink:#14213d;--muted:#5b6478;--line:#d9dee8;--bg:#f6f7fa}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Outfit:wght@400;500;600;700&display=swap');
+:root{--cream:#faf7f1;--warm:#f3ede2;--paper:#fff;--ink:#14110d;--soft:#4a443a;--muted:#8a8274;--gold:#c9a24b;--gold-deep:#a8842f;--line:rgba(201,162,75,.35)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-header{padding:18px 16px 6px;text-align:center}
-header strong{font-size:20px;letter-spacing:.01em}
-header p{margin:4px 0 0;color:var(--muted);font-size:14px}
-main{max-width:560px;margin:10px auto 0;padding:0 12px 40px}
-#checkout{background:#fff;border:1px solid var(--line);border-radius:14px;min-height:420px;padding:6px;overflow:hidden}
-#msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
-#msg h1{font-size:18px;margin:0 0 6px}
-#msg p{margin:0;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 30px}
+html,body{margin:0}
+body{background:radial-gradient(120% 60% at 50% 0%,#fff 0%,var(--cream) 55%,var(--warm) 100%) fixed;color:var(--ink);font-family:Outfit,system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:1080px;margin:0 auto;padding:22px 16px 40px;display:grid;gap:22px;grid-template-columns:1fr}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:46px;height:auto;display:block}
+.brand span{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.005em}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(28px,6.6vw,44px);line-height:1.1;letter-spacing:-.01em;margin:18px 0 10px}
+h1 em{font-style:italic;color:var(--gold-deep)}
+.lede{color:var(--soft);margin:0;max-width:30em}
+.sig{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--gold-deep);margin:10px 0 0}
+.secure{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px;margin:0 0 10px}
+.secure svg{flex:none}
+.pay{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 18px 40px -24px rgba(20,17,13,.35)}
+#checkout{min-height:440px}
+#msg{padding:26px 18px;text-align:center}
+#msg h2{font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 6px}
+#msg p{margin:0;color:var(--soft)}
+.assure{list-style:none;margin:14px 2px 0;padding:0;color:var(--soft);font-size:14.5px}
+.assure li{padding:7px 0 7px 26px;position:relative;border-top:1px solid rgba(20,17,13,.07)}
+.assure li:first-child{border-top:0}
+.assure li::before{content:"";position:absolute;left:4px;top:13px;width:9px;height:5px;border-left:2px solid var(--gold-deep);border-bottom:2px solid var(--gold-deep);transform:rotate(-45deg)}
+.proof{text-align:center}
+.count{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(46px,11vw,64px);line-height:1;color:var(--gold-deep)}
+.count-label{color:var(--soft);font-weight:500;margin-top:4px}
+.stars{color:var(--gold);letter-spacing:3px;font-size:19px;margin-top:12px}
+.proof p{color:var(--soft);max-width:28em;margin:6px auto 0;font-size:16px}
+.feefo{margin:16px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;overflow:hidden}
+.feefo feefo-service-carousel{display:block}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px}
 [hidden]{display:none!important}
+@media (min-width:920px){
+  .page{grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:44px;padding:38px 28px 56px;align-items:start}
+  .intro{grid-column:1;grid-row:1}
+  .proof{grid-column:1;grid-row:2;text-align:left}
+  .proof p{margin-left:0}
+  .side{grid-column:2;grid-row:1 / span 2;position:sticky;top:24px}
+}
 </style>
 </head>
 <body>
-<header>
-  <strong>Actually Sleeping</strong>
-  <p>Secure checkout</p>
-</header>
-<main>
-  <div id="checkout"></div>
-  <div id="msg" hidden>
-    <h1 id="msgh">This link is not complete</h1>
-    <p id="msgp">Ask your consultant to send it again.</p>
+<div class="page">
+  <div class="intro">
+    <div class="brand">
+      <img src="//www.actuallysleeping.com/hosted/images/65/a53d37c45a481786cd5da2aaf4a8d5/new-logo-AS-1.png" alt="Actually Sleeping logo">
+      <span>Actually Sleeping</span>
+    </div>
+    <h1>Let's get your baby <em>sleeping.</em></h1>
+    <p class="lede">Finish below and your consultant takes it from here, on the same consultation you're on right now.</p>
+    <p class="sig">Dr. Sam and her team</p>
   </div>
-</main>
-<footer>Actually Sleeping LLC</footer>
+
+  <div class="side">
+    <p class="secure">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Secure checkout. Your email is already filled in for you.
+    </p>
+    <div class="pay">
+      <div id="checkout"></div>
+      <div id="msg" hidden>
+        <h2 id="msgh">This link is not complete</h2>
+        <p id="msgp">Ask your consultant to send it again.</p>
+      </div>
+    </div>
+    <ul class="assure">
+      <li>Payment runs through our payment processor's secure checkout.</li>
+      <li>Your consultant is with you right now if you have a question.</li>
+      <li>You'll be taken to your welcome page as soon as it goes through.</li>
+    </ul>
+  </div>
+
+  <div class="proof">
+    <div class="count">700+</div>
+    <div class="count-label">babies sleeping, and counting</div>
+    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+    <p>Rated 5 out of 5 on Feefo by families who were exactly where you are right now.</p>
+    <div class="feefo"><feefo-service-carousel></feefo-service-carousel></div>
+  </div>
+</div>
+<footer>© Actually Sleeping LLC</footer>
 
 <script type="module">
 const d = window.AS_PAY || {};
@@ -74,13 +129,26 @@ if (!okPlan || !okEmail || !window.WhopElements) {
 }
 </script>
 
-<!-- Hyros universal script -->
+<!-- Hyros universal script. The buyer's email is handed to Hyros the same way the booking thank-you page does it
+     (an email= value on the page address), so this visit and this device are tied to the lead in Hyros. -->
 <script>
-var head = document.head; var script = document.createElement('script'); script.type = 'text/javascript';
-script.src = "https://224699.t.hyros.com/v1/lst/universal-script?ph=52b0ccf9192fd07c6af0069c3e3cf7ee1ea2d9d7bde7fc9c8e3d5153bfc8aedf&tag=!clicked&ref_url=" + encodeURIComponent(document.URL);
-head.appendChild(script);
+(function(){
+  var d = window.AS_PAY || {}, url = 'https://go.actuallysleeping.com/pay/';
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.e || '')) url += '?email=' + encodeURIComponent(d.e);
+  var s = document.createElement('script'); s.type = 'text/javascript';
+  s.src = "https://224699.t.hyros.com/v1/lst/universal-script?ph=52b0ccf9192fd07c6af0069c3e3cf7ee1ea2d9d7bde7fc9c8e3d5153bfc8aedf&tag=!clicked&ref_url=" + encodeURIComponent(url);
+  document.head.appendChild(s);
+})();
 </script>
-<!-- Meta pixel: page view only -->
+<!-- Google tag (base only) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18599035563"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-18599035563');
+</script>
+<!-- Meta pixel: page view only. The purchase itself is reported by Hyros, so it is not counted twice. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','922216413839617');fbq('track','PageView');
