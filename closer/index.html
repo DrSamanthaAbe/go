@@ -89,8 +89,7 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
 <div id="bar" hidden>
   <div class="in">
     <p id="sum">Pick a lead and a product.</p>
-    <div class="chips" id="kind" style="margin:0 0 8px"></div>
-    <div id="link" hidden></div>
+        <div id="link" hidden></div>
     <div class="acts">
       <button class="primary" id="copy" disabled>Copy link</button>
       <button class="ghost" id="share" hidden>Share</button>
@@ -106,7 +105,7 @@ var $=function(id){return document.getElementById(id)};
 function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return b64d(s)}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var priv=null, products=[], calls=[], leads=[], state={who:ls(LS_WHO)||'',day:'today',lead:null,prod:null,kind:ls('as_closer_kind')||'whop'};
+var priv=null, products=[], calls=[], leads=[], state={who:ls(LS_WHO)||'',day:'today',lead:null,prod:null,kind:'ours'};
 
 function keyFromText(t){var m=(t||'').match(/[#&?]k=([A-Za-z0-9_-]{40,})/);if(m)return m[1];t=(t||'').trim();return /^[A-Za-z0-9_-]{40,}$/.test(t)?t:null}
 
@@ -228,7 +227,6 @@ function buildLink(){
   return u+'&email.disabled=1';
 }
 function renderBar(){
-  renderKind();
   var L=currentLead(),u=buildLink();
   $('sum').textContent=u?(L.name+' · '+state.prod.n+' '+state.prod.s):(!L?'Pick a lead.':(!state.prod?'Now pick a product.':'That email does not look right.'));
   $('link').hidden=!u;$('link').textContent=u;
