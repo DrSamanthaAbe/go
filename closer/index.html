@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px 14px 210px}
+main{max-width:640px;margin:0 auto;padding:16px 14px 290px}
 h1{font-size:20px;margin:6px 0 2px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
@@ -89,7 +89,9 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
 <div id="bar" hidden>
   <div class="in">
     <p id="sum">Pick a lead and a product.</p>
-        <div id="link" hidden></div>
+        <div class="chips" id="proc" style="margin:0 0 8px" hidden></div>
+    <p class="note err" id="procnote" style="margin:0 0 8px" hidden>PayFunnels link: use ONLY when the client needs Affirm. The email is not filled in or locked on this link, so tell them to use the same email they booked with.</p>
+    <div id="link" hidden></div>
     <div class="acts">
       <button class="primary" id="copy" disabled>Copy link</button>
       <button class="ghost" id="share" hidden>Share</button>
@@ -192,21 +194,19 @@ function renderProducts(){
   function match(p){if(!q)return true;var h=(p.n+' '+p.s+' '+p.g).toLowerCase().replace(/[$,]/g,'');return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
   function row(p){var b=el('button','row');b.type='button';b.appendChild(el('span','when',p.s));b.appendChild(el('b',null,p.n));
     b.setAttribute('aria-pressed',String(state.prod&&state.prod.id===p.id));
-    b.onclick=function(){state.prod=p;render()};return b}
-  var top=products.filter(function(p){return p.u>0}).sort(function(a,b){return b.u-a.u}).slice(0,10);
-  var groups=[['Most used',top]];
-  ['Programs','Custom amount','Sleep Insurance','Older links'].forEach(function(g){
-    var items=products.filter(function(p){return p.g===g});
-    if(g==='Sleep Insurance')items.sort(function(a,b){return a.a-b.a||a.t-b.t});
-    else if(g==='Custom amount')items.sort(function(a,b){return a.a-b.a});
-    else items.sort(function(a,b){return a.n.localeCompare(b.n)||a.a-b.a});
-    groups.push([g,items])});
+    b.onclick=function(){state.prod=p;state.affirm=false;render()};return b}
   var any=false;
-  groups.forEach(function(g,i){
-    var items=g[1].filter(match);if(!items.length)return;any=true;
-    if(q||i===0){box.appendChild(el('div','grp',g[0]));items.forEach(function(p){box.appendChild(row(p))})}
-    else{var d=el('details');d.appendChild(el('summary',null,g[0]+' ('+items.length+')'));
-      if(state.prod&&items.some(function(p){return p.id===state.prod.id})&&!top.some(function(p){return p.id===state.prod.id}))d.open=true;
+  var cur=products.filter(function(p){return p.g==='Current offers'&&match(p)}).sort(function(a,b){return a.o-b.o});
+  var lastSec=null;
+  cur.forEach(function(p){any=true;if(p.sec!==lastSec){box.appendChild(el('div','grp',p.sec));lastSec=p.sec}box.appendChild(row(p))});
+  ['Custom amount','Other program links','Other Sleep Insurance links'].forEach(function(g){
+    var items=products.filter(function(p){return p.g===g&&match(p)});
+    if(!items.length)return;any=true;
+    if(g==='Other program links')items.sort(function(a,b){return a.n.localeCompare(b.n)||a.a-b.a});
+    else items.sort(function(a,b){return a.a-b.a||a.t-b.t});
+    if(q){box.appendChild(el('div','grp',g));items.forEach(function(p){box.appendChild(row(p))})}
+    else{var d=el('details');d.appendChild(el('summary',null,g+' ('+items.length+')'));
+      if(state.prod&&items.some(function(p){return p.id===state.prod.id}))d.open=true;
       items.forEach(function(p){d.appendChild(row(p))});box.appendChild(d)}});
   if(!any)box.appendChild(el('p','empty','Nothing matches that search.'));
 }
@@ -219,14 +219,22 @@ function buildLink(){
   var L=currentLead();if(!L||!state.prod)return '';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(L.email))return '';
   var ph=e164(L.phone);
+  if(state.affirm&&state.prod.pf)return 'https://pfnl.co/'+state.prod.pf;
   if(state.kind==='ours'){
-    return 'https://go.actuallysleeping.com/pay/#p='+state.prod.id+'&e='+encodeURIComponent(L.email)+(ph?'&ph='+encodeURIComponent(ph):'')+(state.prod.g==='Sleep Insurance'?'&w=i':'');
+    return 'https://go.actuallysleeping.com/pay/#p='+state.prod.id+'&e='+encodeURIComponent(L.email)+(ph?'&ph='+encodeURIComponent(ph):'')+(state.prod.ins?'&w=i':'');
   }
   var u='https://whop.com/checkout/'+state.prod.id+'?email='+encodeURIComponent(L.email);
   if(ph)u+='&phone='+encodeURIComponent(ph);
   return u+'&email.disabled=1';
 }
 function renderBar(){
+  var pb=$('proc');pb.textContent='';
+  var hasPf=!!(state.prod&&state.prod.pf);
+  pb.hidden=!hasPf;if(!hasPf)state.affirm=false;
+  if(hasPf){[[false,'Whop (default)'],[true,'AFFIRM ONLY: PayFunnels']].forEach(function(o){
+    var b=el('button','chip',o[1]);b.type='button';b.setAttribute('aria-pressed',String(!!state.affirm===o[0]));
+    b.onclick=function(){state.affirm=o[0];renderBar()};pb.appendChild(b)})}
+  $('procnote').hidden=!(hasPf&&state.affirm);
   var L=currentLead(),u=buildLink();
   $('sum').textContent=u?(L.name+' · '+state.prod.n+' '+state.prod.s):(!L?'Pick a lead.':(!state.prod?'Now pick a product.':'That email does not look right.'));
   $('link').hidden=!u;$('link').textContent=u;
