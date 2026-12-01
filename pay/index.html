@@ -66,12 +66,17 @@ h1 em{font-style:italic;color:var(--gold-deep)}
 .proof p{color:var(--soft);max-width:28em;margin:6px auto 0;font-size:16px}
 .feefo{margin:16px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;overflow:hidden}
 .feefo feefo-service-carousel{display:block}
+.sam{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0;text-align:left}
+.sam img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--warm)}
+.sam strong{display:block;font-family:'Playfair Display',Georgia,serif;font-size:19px}
+.sam span{display:block;color:var(--soft);font-size:14.5px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px}
 [hidden]{display:none!important}
 @media (min-width:920px){
   .page{grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:26px 44px;padding:38px 28px 56px;align-items:start}
   .proof{grid-column:1;grid-row:1;text-align:left}
   .proof p{margin-left:0}
+  .sam{justify-content:flex-start}
   .side{grid-column:2;grid-row:1;position:sticky;top:24px}
 }
 </style>
@@ -99,6 +104,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
     <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
     <p>Rated 5 out of 5 on Feefo by families who were exactly where you are right now.</p>
     <div class="feefo"><feefo-service-carousel></feefo-service-carousel></div>
+    <div class="sam">
+      <img src="https://samanthaabrahamson.com/samantha-abrahamson.jpg" alt="Dr. Samantha Abrahamson" width="64" height="64" decoding="async">
+      <div><strong>Dr. Samantha Abrahamson</strong><span>Founder, Actually Sleeping</span></div>
+    </div>
   </div>
 </div>
 <footer>Actually Healthy is the parent company of Actually Sleeping LLC.<br>You are covered by our No Stress Guarantee.</footer>
