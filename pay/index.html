@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Actually Sleeping | Secure checkout</title>
+<script>
+/* Read the checkout details from the part of the link after #, then remove them from the address bar
+   before any tracking script loads, so the email never appears in a tracked URL. */
+(function(){
+  var h=(location.hash||'').replace(/^#/,''),o={};
+  h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0){try{o[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))}catch(e){}}});
+  window.AS_PAY=o;
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+})();
+</script>
+<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
+<style>
+:root{--ink:#14213d;--muted:#5b6478;--line:#d9dee8;--bg:#f6f7fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{padding:18px 16px 6px;text-align:center}
+header strong{font-size:20px;letter-spacing:.01em}
+header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+main{max-width:560px;margin:10px auto 0;padding:0 12px 40px}
+#checkout{background:#fff;border:1px solid var(--line);border-radius:14px;min-height:420px;padding:6px;overflow:hidden}
+#msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+#msg h1{font-size:18px;margin:0 0 6px}
+#msg p{margin:0;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 30px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <strong>Actually Sleeping</strong>
+  <p>Secure checkout</p>
+</header>
+<main>
+  <div id="checkout"></div>
+  <div id="msg" hidden>
+    <h1 id="msgh">This link is not complete</h1>
+    <p id="msgp">Ask your consultant to send it again.</p>
+  </div>
+</main>
+<footer>Actually Sleeping LLC</footer>
+
+<script type="module">
+const d = window.AS_PAY || {};
+const show = (h, p) => { document.getElementById('checkout').hidden = true; document.getElementById('msg').hidden = false;
+  document.getElementById('msgh').textContent = h; document.getElementById('msgp').textContent = p; };
+const okPlan = /^plan_[A-Za-z0-9]+$/.test(d.p || '');
+const okEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.e || '');
+const done = 'https://go.actuallysleeping.com/' + (d.w === 'i' ? 'welcome-insurance/' : 'welcome/');
+if (!okPlan || !okEmail || !window.WhopElements) {
+  show('This link is not complete', 'Ask your consultant to send it again.');
+} else {
+  try {
+    const checkout = window.WhopElements().checkout.create({
+      plan: d.p,
+      returnUrl: done,
+      attribution: { source: 'closer-link' },
+      onComplete: (c) => { if (c && (c.result === 'payment' || c.result === 'setup')) { window.location.href = done; } },
+    });
+    const opts = { buyerEmail: d.e, lockBuyerEmail: true,
+      onError: () => show('The checkout did not load', 'Refresh the page, or ask your consultant to send the link again.') };
+    if (/^\+\d{8,15}$/.test(d.ph || '')) opts.defaultValues = { phone: d.ph };
+    checkout.create('checkout', opts).mount('#checkout');
+  } catch (e) {
+    show('The checkout did not load', 'Refresh the page, or ask your consultant to send the link again.');
+  }
+}
+</script>
+
+<!-- Hyros universal script -->
+<script>
+var head = document.head; var script = document.createElement('script'); script.type = 'text/javascript';
+script.src = "https://224699.t.hyros.com/v1/lst/universal-script?ph=52b0ccf9192fd07c6af0069c3e3cf7ee1ea2d9d7bde7fc9c8e3d5153bfc8aedf&tag=!clicked&ref_url=" + encodeURIComponent(document.URL);
+head.appendChild(script);
+</script>
+<!-- Meta pixel: page view only -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','922216413839617');fbq('track','PageView');
+</script>
+</body>
+</html>

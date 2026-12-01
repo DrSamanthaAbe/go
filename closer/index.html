@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px 14px 150px}
+main{max-width:640px;margin:0 auto;padding:16px 14px 210px}
 h1{font-size:20px;margin:6px 0 2px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
@@ -67,6 +67,8 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
       <h2>2. Which lead?</h2>
       <div class="chips" id="days" style="margin-bottom:10px"></div>
       <div id="calls"></div>
+      <input type="search" id="lq" placeholder="Or search any recent lead by name or email" autocomplete="off" style="margin-top:6px">
+      <div id="found"></div>
       <details id="manual">
         <summary>Lead not listed? Enter their email</summary>
         <label for="memail">Email, exactly as it is in Close</label>
@@ -87,6 +89,7 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
 <div id="bar" hidden>
   <div class="in">
     <p id="sum">Pick a lead and a product.</p>
+    <div class="chips" id="kind" style="margin:0 0 8px"></div>
     <div id="link" hidden></div>
     <div class="acts">
       <button class="primary" id="copy" disabled>Copy link</button>
@@ -103,7 +106,7 @@ var $=function(id){return document.getElementById(id)};
 function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return b64d(s)}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var priv=null, products=[], calls=[], state={who:ls(LS_WHO)||'',day:'today',lead:null,prod:null};
+var priv=null, products=[], calls=[], leads=[], state={who:ls(LS_WHO)||'',day:'today',lead:null,prod:null,kind:ls('as_closer_kind')||'whop'};
 
 function keyFromText(t){var m=(t||'').match(/[#&?]k=([A-Za-z0-9_-]{40,})/);if(m)return m[1];t=(t||'').trim();return /^[A-Za-z0-9_-]{40,}$/.test(t)?t:null}
 
@@ -164,6 +167,26 @@ function renderCalls(){
     b.onclick=function(){state.lead={key:c.key,name:c.lead,email:c.email,phone:c.phone};$('memail').value='';$('mphone').value='';render()};
     box.appendChild(b)});
 }
+function renderFound(){
+  var box=$('found');box.textContent='';
+  var q=$('lq').value.trim().toLowerCase();if(q.length<2)return;
+  var seen={},list=[];
+  calls.map(function(c){return {name:c.lead,email:c.email,phone:c.phone}}).concat(leads).forEach(function(l){
+    if(!l.email)return;var k=l.email.toLowerCase();if(seen[k])return;
+    if(((l.name||'')+' '+l.email).toLowerCase().indexOf(q)<0)return;seen[k]=1;list.push(l)});
+  if(!list.length){box.appendChild(el('p','empty','No recent lead matches. Use the email box below.'));return}
+  list.slice(0,12).forEach(function(l){
+    var b=el('button','row');b.type='button';b.appendChild(el('b',null,l.name||'(no name)'));b.appendChild(el('small',null,l.email));
+    var key='s|'+l.email;b.setAttribute('aria-pressed',String(state.lead&&state.lead.key===key));
+    b.onclick=function(){state.lead={key:key,name:l.name||l.email,email:l.email,phone:l.phone};$('memail').value='';$('mphone').value='';render()};
+    box.appendChild(b)});
+}
+function renderKind(){
+  var box=$('kind');box.textContent='';
+  [['whop','Whop link'],['ours','Our page (testing)']].forEach(function(p){
+    var b=el('button','chip',p[1]);b.type='button';b.setAttribute('aria-pressed',String(state.kind===p[0]));
+    b.onclick=function(){state.kind=p[0];ls('as_closer_kind',p[0]);renderBar()};box.appendChild(b)});
+}
 function renderProducts(){
   var box=$('products');box.textContent='';
   var q=$('q').value.trim().toLowerCase().replace(/[$,]/g,'');
@@ -196,20 +219,26 @@ function currentLead(){
 function buildLink(){
   var L=currentLead();if(!L||!state.prod)return '';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(L.email))return '';
+  var ph=e164(L.phone);
+  if(state.kind==='ours'){
+    return 'https://go.actuallysleeping.com/pay/#p='+state.prod.id+'&e='+encodeURIComponent(L.email)+(ph?'&ph='+encodeURIComponent(ph):'')+(state.prod.g==='Sleep Insurance'?'&w=i':'');
+  }
   var u='https://whop.com/checkout/'+state.prod.id+'?email='+encodeURIComponent(L.email);
-  var ph=e164(L.phone);if(ph)u+='&phone='+encodeURIComponent(ph);
+  if(ph)u+='&phone='+encodeURIComponent(ph);
   return u+'&email.disabled=1';
 }
 function renderBar(){
+  renderKind();
   var L=currentLead(),u=buildLink();
   $('sum').textContent=u?(L.name+' · '+state.prod.n+' '+state.prod.s):(!L?'Pick a lead.':(!state.prod?'Now pick a product.':'That email does not look right.'));
   $('link').hidden=!u;$('link').textContent=u;
   $('copy').disabled=!u;$('copy').textContent='Copy link';
   $('share').hidden=!(u&&navigator.share);
 }
-function render(){renderClosers();renderDays();renderCalls();renderProducts();renderBar()}
+function render(){renderClosers();renderDays();renderCalls();renderFound();renderProducts();renderBar()}
 
 $('q').oninput=function(){renderProducts()};
+$('lq').oninput=function(){renderFound()};
 $('memail').oninput=function(){if(this.value.trim())state.lead=null;renderCalls();renderBar()};
 $('mphone').oninput=renderBar;
 $('copy').onclick=async function(){
@@ -226,6 +255,7 @@ async function start(k){
   $('gate').hidden=true;
   var res=await Promise.all([getBox('products.json'),getBox('data.json')]);
   products=res[0];
+  leads=res[1].leads||[];
   calls=(res[1].calls||[]).map(function(c,i){c.key=i+'|'+c.t+'|'+c.email;return c}).sort(function(a,b){return a.t<b.t?-1:1});
   if(res[1].updated){$('fresh').textContent='Call list from Close, updated '+fmtDay(new Date(res[1].updated))+' '+fmtTime(new Date(res[1].updated))+'. Refreshes about once an hour.'}
   $('app').hidden=false;$('bar').hidden=false;render();
