@@ -31,10 +31,7 @@ label{font-size:13px;color:var(--muted);display:block;margin:0 0 4px}
 .note{font-size:13px;color:var(--muted);margin:8px 0 0}
 .empty{color:var(--muted);font-size:14px;padding:6px 0}
 details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 0}
-#custom{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;margin:0 0 8px}
-#custom[open]{padding-bottom:14px}
-#custom summary{font-size:16px;font-weight:700;color:var(--ink,#14213d);padding:15px 0}
-#custom summary small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+#custom{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;margin:0 0 8px}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(20,33,61,.08)}
 #bar .in{max-width:640px;margin:0 auto}
 #sum{font-size:13px;color:var(--muted);margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -86,10 +83,10 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
       <h2>3. Which product?</h2>
       <input type="search" id="q" placeholder="Search products or a price" autocomplete="off">
       <div id="products"></div>
-      <div class="grp">Custom price (last resort)</div>
-      <details id="custom">
-        <summary>Set a custom price<small>Only when no link above fits</small></summary>
-        <p class="note" style="margin:0 0 8px">Pick the lead first. This makes a private link at the price you type.</p>
+      <div class="grp">Custom price</div>
+      <button class="row" id="copen" type="button" aria-pressed="false" aria-expanded="false"><span class="when">You set the price</span><b>Custom price (last resort)</b></button>
+      <div id="custom" hidden>
+        <p class="note" style="margin:0 0 8px">Only when no link above fits. Pick the lead first. This makes a private link at the price you type.</p>
         <label for="cprog">Program</label>
         <select id="cprog" style="width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 8px">
           <option>The Actually Sleeping Program</option><option>The 14-Day Sprint</option><option>The 30-Day Lock-In</option><option>Sleep Certified Mom</option><option>Sleep Certified Family</option>
@@ -101,7 +98,7 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
         <div class="chips" id="cproc" style="margin:0 0 8px"></div>
         <button class="ghost" id="cgo" type="button" style="width:100%">Create custom link</button>
         <p class="note" id="cmsg"></p>
-      </details>
+      </div>
     </section>
   </div>
 </main>
@@ -206,7 +203,8 @@ function renderFound(){
 }
 (function(){var pr=$('cprog'),ti=$('ctitle'),names=[].map.call(pr.options,function(o){return o.value});
   function fill(){if(!ti.value.trim()||names.indexOf(ti.value.trim())>=0)ti.value=pr.value}
-  pr.addEventListener('change',fill);fill()})();
+  pr.addEventListener('change',fill);fill();
+  var ob=$('copen');ob.onclick=function(){var c=$('custom');c.hidden=!c.hidden;ob.setAttribute('aria-pressed',String(!c.hidden));ob.setAttribute('aria-expanded',String(!c.hidden));if(!c.hidden){fill();c.scrollIntoView({block:'nearest'})}};})();
 function renderKind(){
   var box=$('kind');box.textContent='';
   [['whop','Whop link'],['ours','Our page']].forEach(function(p){
