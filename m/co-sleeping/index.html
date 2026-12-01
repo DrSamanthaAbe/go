@@ -382,4 +382,14 @@ hyrosHead.appendChild(hyrosScript);
 })();
 </script>
 
+<!-- as-embed-survey -->
+<script>
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented) return;
+  var a=e.target.closest?e.target.closest('a[href*="typeform.com/to/tNALmTdl"]'):null;
+  if(!a) return;
+  var m=(a.getAttribute('href')||'').match(/page_source=([^&#]*)/);
+  a.href='https://go.actuallysleeping.com/survey/?page_source='+(m&&m[1]?m[1]:'go-page');
+},false);
+</script>
 </body></html>
