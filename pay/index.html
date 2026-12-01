@@ -45,7 +45,7 @@ h1 em{font-style:italic;color:var(--gold-deep)}
 .sig{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--gold-deep);margin:10px 0 0}
 .secure{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px;margin:0 0 10px}
 .secure svg{flex:none}
-.strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 9px;margin:0 0 10px;color:var(--soft);font-size:13.5px}
+.strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 9px;margin:0 0 10px;color:var(--soft);font-size:14.5px;font-weight:500}
 .strip svg{flex:none}
 .strip b{color:var(--gold);font-weight:400;letter-spacing:1px}
 .strip i{width:3px;height:3px;border-radius:50%;background:var(--muted);display:block}
@@ -78,10 +78,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
 <body>
 <div class="page">
   <div class="side">
-    <p class="strip">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      <span>Secure checkout</span><i></i><span><b>★★★★★</b> 5.0 on Feefo</span>
-    </p>
+    <p class="strip"><span>700+ babies sleeping</span><i id="gdot"></i><span id="gtxt">14-day money-back guarantee</span></p>
     <div class="pay">
       <div id="checkout"></div>
       <div id="msg" hidden>
@@ -99,10 +96,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
     <div class="feefo"><feefo-service-carousel></feefo-service-carousel></div>
   </div>
 </div>
-<footer>© Actually Sleeping LLC</footer>
+<footer>Actually Healthy is the parent company of Actually Sleeping LLC.<br>You are covered by our No Stress Guarantee.</footer>
 
 <script type="module">
 const d = window.AS_PAY || {};
+if (d.w === 'i') { document.getElementById('gdot').hidden = true; document.getElementById('gtxt').hidden = true; }
 const show = (h, p) => { document.getElementById('checkout').hidden = true; document.getElementById('msg').hidden = false;
   document.getElementById('msgh').textContent = h; document.getElementById('msgp').textContent = p; };
 const okPlan = /^plan_[A-Za-z0-9]+$/.test(d.p || '');
