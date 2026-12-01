@@ -639,7 +639,7 @@ if __name__ == "__main__":
     # Meta ads copies: same page, own URL, own source tag, Meta pixel instead of the Google Ads tag.
     # Night nurse split-test page (B): same page with the bassinet-page structure. The original stays untouched.
     # nogate: test from Nov 30: survey buttons on B go straight to the survey (no "did you watch the training?" pop-up).
-    PAGES["night-nurse-b"] = dict(PAGES["night-nurse"], source="g-nightnurse-b", hook="pjhayg0olw",
+    PAGES["night-nurse-b"] = dict(PAGES["night-nurse"], source="g-nightnurse-b", hook="eiexdabosj",
                                   hook_marker="  <!-- ===== NIGHT NURSE COST METER", sy=NURSE_SY)
     PAGES["m/night-nurse"] = dict(PAGES["night-nurse-b"], source="fb-nightnurse", net="meta")
     PAGES["m/smart-bassinet"] = dict(PAGES["smart-bassinet"], source="fb-bassinet", net="meta")
