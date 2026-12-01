@@ -82,6 +82,21 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
       <h2>3. Which product?</h2>
       <input type="search" id="q" placeholder="Search products or a price" autocomplete="off">
       <div id="products"></div>
+      <details id="custom">
+        <summary>Custom price (last resort)</summary>
+        <p class="note" style="margin:0 0 8px">Only when no link above fits. Pick the lead first. This makes a private link at the price you type.</p>
+        <label for="cprog">Program</label>
+        <select id="cprog" style="width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 8px">
+          <option>The Actually Sleeping Program</option><option>The 14-Day Sprint</option><option>The 30-Day Lock-In</option><option>Sleep Certified Mom</option><option>Sleep Certified Family</option>
+        </select>
+        <label for="ctitle">Title the customer sees</label>
+        <input type="text" id="ctitle" maxlength="80" autocomplete="off">
+        <label for="cprice">Price in dollars</label>
+        <input type="text" id="cprice" inputmode="decimal" autocomplete="off" placeholder="2500">
+        <div class="chips" id="cproc" style="margin:0 0 8px"></div>
+        <button class="ghost" id="cgo" type="button" style="width:100%">Create custom link</button>
+        <p class="note" id="cmsg"></p>
+      </details>
     </section>
   </div>
 </main>
@@ -103,6 +118,7 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
 (function(){
 var WRAPPED = {"iv": "6uyD1fWl3dav4yg1", "ct": "v+kL2pdPgxg61mdp2PBVl+/U9sdHV0KcfdbGMI5oA6pfmDtmfk8DkVE/hO1v+2kE76SjhVFUH188CFA8HoqlzlxHUePKb8eAvwJU06shRzvk57CTS44po7ePrl/aAdlEHluhh0btRXjRmP/fq4LmVhHpJBnbtt90yT3lu0zM58/rBCaYs5cAvN0tyb0XXfMGj+kzaqxG/lXYMw=="};
 var LS_KEY='as_closer_key', LS_WHO='as_closer_who';
+var API='https://thekaleshowinbox--a21ce706edc211f1a9f71607ee4eb77e.web.val.run', apiKey='', cstripe=false;
 var $=function(id){return document.getElementById(id)};
 function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return b64d(s)}
@@ -220,6 +236,7 @@ function buildLink(){
   var L=currentLead();if(!L||!state.prod)return '';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(L.email))return '';
   var ph=e164(L.phone);
+  if(state.prod.url)return state.prod.url+'?locked_prefilled_email='+encodeURIComponent(L.email);
   if(state.affirm&&state.prod.st)return 'https://buy.stripe.com/'+state.prod.st+'?locked_prefilled_email='+encodeURIComponent(L.email);
   if(state.kind==='ours'){
     return 'https://go.actuallysleeping.com/pay/#p='+state.prod.id+'&e='+encodeURIComponent(L.email)+(ph?'&ph='+encodeURIComponent(ph):'')+(state.prod.ins?'&w=i':'');
@@ -245,6 +262,34 @@ function renderBar(){
 function render(){renderClosers();renderDays();renderCalls();renderFound();renderProducts();renderBar()}
 
 $('q').oninput=function(){renderProducts()};
+function renderCproc(){var box=$('cproc');box.textContent='';
+  [[false,'Whop (default)'],[true,'AFFIRM ONLY: Stripe']].forEach(function(o){var b=el('button','chip',o[1]);b.type='button';b.setAttribute('aria-pressed',String(cstripe===o[0]));
+    b.onclick=function(){cstripe=o[0];renderCproc()};box.appendChild(b)})}
+renderCproc();
+$('cgo').onclick=async function(){
+  var L=currentLead(),msg=$('cmsg');msg.className='note';
+  var title=$('ctitle').value.trim()||$('cprog').value;
+  var price=Number($('cprice').value.replace(/[$,\s]/g,''));
+  if(!L||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(L.email)){msg.className='note err';msg.textContent='Pick the lead first.';return}
+  if(!isFinite(price)||price<100||price>15000){msg.className='note err';msg.textContent='Price must be between $100 and $15,000.';return}
+  if(!confirmPrice(price))return;
+  this.disabled=true;msg.textContent='Creating the link...';
+  try{
+    var r=await fetch(API+'/custom',{method:'POST',headers:{'content-type':'application/json','x-as-key':apiKey},
+      body:JSON.stringify({title:title,price:price,processor:cstripe?'stripe':'whop',product:$('cprog').value,closer:state.who,lead_email:L.email})});
+    var d=await r.json();
+    if(!r.ok||d.error){msg.className='note err';msg.textContent=(d&&d.error)||'Could not create the link.';}
+    else{
+      var shown='$'+Number(d.price).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+      state.prod=d.processor==='stripe'?{id:'custom',url:d.url,n:d.title,s:shown+' · custom · Stripe',ins:0}:{id:d.plan,n:d.title,s:shown+' · custom',ins:0};
+      state.affirm=false;msg.textContent='Custom link ready: '+d.title+' '+shown+'. Copy it below.';render();
+    }
+  }catch(e){msg.className='note err';msg.textContent='Could not reach the link service. Try again.';}
+  this.disabled=false;
+};
+var lastConfirm=null;
+function confirmPrice(p){var k=String(p);if(lastConfirm===k){lastConfirm=null;return true}lastConfirm=k;
+  var m=$('cmsg');m.className='note err';m.textContent='Check the price: $'+p.toLocaleString('en-US')+'. Tap Create custom link again to confirm.';return false}
 $('lq').oninput=function(){renderFound()};
 $('memail').oninput=function(){if(this.value.trim())state.lead=null;renderCalls();renderBar()};
 $('mphone').oninput=renderBar;
@@ -258,6 +303,7 @@ $('share').onclick=function(){var u=buildLink();if(u&&navigator.share)navigator.
 
 async function start(k){
   await unlock(k);
+  try{var hb=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));apiKey=Array.from(new Uint8Array(hb)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){}
   ls(LS_KEY,k);
   $('gate').hidden=true;
   var res=await Promise.all([getBox('products.json'),getBox('data.json')]);
