@@ -645,3 +645,6 @@ if __name__ == "__main__":
     PAGES["m/smart-bassinet"] = dict(PAGES["smart-bassinet"], source="fb-bassinet", net="meta")
     for slug, p in PAGES.items():
         build(slug, p)
+    # Survey buttons open the embedded survey on our own domain (see embed_patch.py)
+    import subprocess
+    subprocess.run([sys.executable, str(HERE / "embed_patch.py"), str(OUT)], check=True)
