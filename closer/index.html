@@ -71,7 +71,7 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
       <h2>2. Which lead?</h2>
       <div class="chips" id="days" style="margin-bottom:10px"></div>
       <div id="calls"></div>
-      <input type="search" id="lq" placeholder="Or search any recent lead by name or email" autocomplete="off" style="margin-top:6px">
+      <input type="search" id="lq" placeholder="Or search any lead by name or email" autocomplete="off" style="margin-top:6px">
       <div id="found"></div>
       <details id="manual">
         <summary>Lead not listed? Enter their email</summary>
@@ -196,6 +196,7 @@ function renderCalls(){
     b.onclick=function(){state.lead={key:c.key,name:c.lead,email:c.email,phone:c.phone};$('memail').value='';$('mphone').value='';render()};
     box.appendChild(b)});
 }
+var findT=null,findSeq=0,remote={q:'',list:[],busy:false};
 function renderFound(){
   var box=$('found');box.textContent='';
   var q=$('lq').value.trim().toLowerCase();if(q.length<2)return;
@@ -203,12 +204,23 @@ function renderFound(){
   calls.map(function(c){return {name:c.lead,email:c.email,phone:c.phone}}).concat(leads).forEach(function(l){
     if(!l.email)return;var k=l.email.toLowerCase();if(seen[k])return;
     if(((l.name||'')+' '+l.email).toLowerCase().indexOf(q)<0)return;seen[k]=1;list.push(l)});
-  if(!list.length){box.appendChild(el('p','empty','No recent lead matches. Use the email box below.'));return}
+  if(remote.q===q)remote.list.forEach(function(l){var k=String(l.email).toLowerCase();if(!seen[k]){seen[k]=1;list.push(l)}});
   list.slice(0,12).forEach(function(l){
     var b=el('button','row');b.type='button';b.appendChild(el('b',null,l.name||'(no name)'));b.appendChild(el('small',null,l.email));
     var key='s|'+l.email;b.setAttribute('aria-pressed',String(state.lead&&state.lead.key===key));
     b.onclick=function(){state.lead={key:key,name:l.name||l.email,email:l.email,phone:l.phone};$('memail').value='';$('mphone').value='';render()};
     box.appendChild(b)});
+  var searching=q.length>=3&&apiKey&&(remote.q!==q||remote.busy);
+  if(searching)box.appendChild(el('p','empty','Searching all of Close...'));
+  else if(!list.length)box.appendChild(el('p','empty','No lead in Close matches. Check the spelling, or use the email box below.'));
+  if(q.length>=3&&apiKey&&remote.q!==q){clearTimeout(findT);findT=setTimeout(function(){findAll(q)},350)}
+}
+async function findAll(q){
+  var my=++findSeq;remote={q:q,list:[],busy:true};
+  try{var r=await fetch(API+'/find',{method:'POST',headers:{'content-type':'application/json','x-as-key':apiKey},body:JSON.stringify({q:q})});
+    var d=r.ok?await r.json():{};if(my!==findSeq)return;remote={q:q,list:Array.isArray(d.leads)?d.leads:[],busy:false}
+  }catch(e){if(my!==findSeq)return;remote={q:q,list:[],busy:false}}
+  if($('lq').value.trim().toLowerCase()===q)renderFound();
 }
 (function(){var pr=$('cprog'),ti=$('ctitle'),names=[].map.call(pr.options,function(o){return o.value});
   function fill(){if(!ti.value.trim()||names.indexOf(ti.value.trim())>=0)ti.value=pr.value}
