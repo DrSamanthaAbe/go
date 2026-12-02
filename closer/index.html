@@ -80,9 +80,13 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
     </section>
 
     <section>
-      <h2>3. Which product?</h2>
+      <h2>3. What do you need a link for?</h2>
+      <div class="chips" id="cat" style="margin-bottom:10px"></div>
+      <p class="note" id="cathint" style="margin:0 0 8px">Pick one to see the links.</p>
+      <div id="prodwrap" hidden>
       <input type="search" id="q" placeholder="Search products or a price" autocomplete="off">
       <div id="products"></div>
+      <div id="customwrap">
       <div class="grp">Custom price</div>
       <button class="row" id="copen" type="button" aria-pressed="false" aria-expanded="false"><span class="when">You set the price</span><b>Custom price (last resort)</b></button>
       <div id="custom" hidden>
@@ -98,6 +102,8 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
         <div class="chips" id="cproc" style="margin:0 0 8px"></div>
         <button class="ghost" id="cgo" type="button" style="width:100%">Create custom link</button>
         <p class="note" id="cmsg"></p>
+      </div>
+      </div>
       </div>
     </section>
   </div>
@@ -125,7 +131,7 @@ var $=function(id){return document.getElementById(id)};
 function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return b64d(s)}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var priv=null, products=[], calls=[], leads=[], state={who:ls(LS_WHO)||'',day:'today',lead:null,prod:null,kind:'ours'};
+var priv=null, products=[], calls=[], leads=[], state={who:ls(LS_WHO)||'',day:'today',lead:null,prod:null,kind:'ours',cat:null};
 
 function keyFromText(t){var m=(t||'').match(/[#&?]k=([A-Za-z0-9_-]{40,})/);if(m)return m[1];t=(t||'').trim();return /^[A-Za-z0-9_-]{40,}$/.test(t)?t:null}
 
@@ -211,8 +217,19 @@ function renderKind(){
     var b=el('button','chip',p[1]);b.type='button';b.setAttribute('aria-pressed',String(state.kind===p[0]));
     b.onclick=function(){state.kind=p[0];ls('as_closer_kind',p[0]);renderBar()};box.appendChild(b)});
 }
+function isIns(p){return p.sec==='Sleep Insurance'||p.g==='Other Sleep Insurance links'||!!p.ins}
+function renderCat(){var box=$('cat');box.textContent='';
+  [['prog','MAIN PROGRAM'],['ins','SLEEP INSURANCE']].forEach(function(o){var b=el('button','chip',o[1]);b.type='button';b.style.fontWeight='700';
+    b.setAttribute('aria-pressed',String(state.cat===o[0]));
+    b.onclick=function(){if(state.cat!==o[0]){state.cat=o[0];state.prod=null;state.affirm=false;$('q').value='';$('custom').hidden=true;$('copen').setAttribute('aria-pressed','false')}render()};box.appendChild(b)});
+  $('prodwrap').hidden=!state.cat;$('cathint').hidden=!!state.cat;$('customwrap').hidden=state.cat!=='prog'}
 function renderProducts(){
-  var box=$('products');box.textContent='';
+  renderCat();
+  var box=$('products');box.textContent='';if(!state.cat)return;
+  var all=products;products=all.filter(function(p){return isIns(p)===(state.cat==='ins')});
+  try{renderProductsInner(box)}finally{products=all}
+}
+function renderProductsInner(box){
   var q=$('q').value.trim().toLowerCase().replace(/[$,]/g,'');
   function match(p){if(!q)return true;var h=(p.n+' '+p.s+' '+p.g).toLowerCase().replace(/[$,]/g,'');return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
   function row(p){var b=el('button','row');b.type='button';b.appendChild(el('span','when',p.s));b.appendChild(el('b',null,p.n));
