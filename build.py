@@ -363,6 +363,15 @@ FOOT_SCRIPT = """
 """
 
 
+NOTE_NURSE = dict(kicker="Looking for a night nurse?",
+                  title="A night nurse covers tonight. <em>We fix the sleep for good.</em>",
+                  copy="A night nurse gets you through the night, and you need her again tomorrow. Dr. Sam and her team teach your baby to sleep 8&ndash;12 hours through the night on their own, so your nights are yours again.",
+                  vid="eiexdabosj")
+NOTE_BASSINET = dict(kicker="Shopping for a Snoo or a smart bassinet?",
+                     title="A bassinet rocks your baby back to sleep. <em>We teach your baby to sleep.</em>",
+                     copy="A smart bassinet helps until your baby outgrows it. Dr. Sam and her team get your baby sleeping 8&ndash;12 hours through the night in their own crib, with or without one.",
+                     vid="oe5gbfx3bn")
+
 def sub_once(text, old, new, label):
     if text.count(old) != 1:
         raise SystemExit(f"[{label}] expected exactly 1 match, found {text.count(old)}")
@@ -568,6 +577,8 @@ NURSE_METER = """  <!-- ===== NIGHT NURSE COST METER ===== -->
 
 def build(slug, p):
     h = BASE
+    plain = p.get("plain")
+    hook = p.get("hook") and not plain  # plain pages keep the homepage layout: no hook video up top
     # 1. Drop structured data meant for the indexed homepage.
     h, n = re.subn(r'<script type="application/ld\+json">.*?</script>\s*', "", h, flags=re.S)
     # 2. Remove nav links that leave the page.
@@ -582,7 +593,7 @@ def build(slug, p):
         h, n = re.subn(r'<p class="lede">.*?</p>', lambda m: f'<p class="lede">\n        {p["lede"]}\n      </p>', h, count=1, flags=re.S)
         assert n == 1, "lede"
     # 3b. Hook video autoplays at the top; the full training moves further down the page.
-    if p.get("hook"):
+    if hook:
         m = re.search(r'      <!-- ===== VSL ===== -->\n(      <div class="vsl-zone" id="asVslBlock">.*?\n      </div>\n)(?=      <div class="cta-row">)', h, flags=re.S)
         assert m, "vsl block"
         vsl = m.group(1)
@@ -600,9 +611,9 @@ def build(slug, p):
     # 4. Comparison section right after the hero.
     if not p.get("plain"):
         h = sub_once(h, "  <!-- ===== WHO IT'S FOR ===== -->", vs_section(p) + "  <!-- ===== WHO IT'S FOR ===== -->", "vs")
-    if p.get("hook"):
+    if hook:
         h = sub_once(h, "  <!-- ===== WHO IT'S FOR ===== -->", late + "  <!-- ===== WHO IT'S FOR ===== -->", "late vsl")
-    if p.get("hook"):
+    if hook:
         # Social proof up top: counter + Feefo badge + Feefo carousel right under the hero, reviews right after the pain section.
         def cut(h, start, end):
             a = h.index(start); z = h.index(end)
@@ -615,12 +626,12 @@ def build(slug, p):
         h = sub_once(h, mk, counter + mk, "counter up")
         h = sub_once(h, "  <!-- ===== COMPARISON", reviews + "  <!-- ===== COMPARISON", "reviews up")
         h = sub_once(h, '<p class="lede">', '<div class="hook-proof"><span class="hp-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5/5 on Feefo <i>&middot;</i> 130 video reviews <i>&middot;</i> 700+ babies sleeping</div>\n      <p class="lede">', "hook proof")
-    if p.get("hook"):
+    if hook:
         # The training video is no longer at the top: the watch-first gate must scroll to it.
         old = "window.scrollTo({top:0,behavior:'smooth'});"
         assert h.count(old) == 2, "gate scroll"
         h = h.replace(old, "(function(){var b=document.getElementById('asVslBlock');if(b){var y=b.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo({top:y,behavior:'smooth'});}})();")
-    if p.get("sy"):
+    if p.get("sy") and not plain:
         h = sub_once(h, '      <p class="meter-end">', p["sy"] + '      <p class="meter-end">', "sy block")
     if p.get("nogate"):
         h = sub_once(h, "  if(!overlay)return;\n  function openModal(url){", "  if(!overlay||true)return; /* gate off on this page (test) */\n  function openModal(url){", "nogate")
@@ -628,6 +639,16 @@ def build(slug, p):
     if not p.get("plain"):
         h = sub_once(h, '<h2 class="sec-title">Not a course. Not an app. A world-class team on your baby.</h2>',
                      f'<h2 class="sec-title">{p["why_title"]}</h2>', "why")
+    if plain and p.get("note"):
+        # One short section tied to what they searched, right under the homepage hero. Headline and training stay as the homepage has them.
+        n = p["note"]
+        vid = ""
+        if n.get("vid"):
+            vid = ('      <div class="hook-vid"><wistia-player media-id="%s" aspect="0.5625" player-color="c9a24b"></wistia-player></div>\n'
+                   '      <script src="https://fast.wistia.com/player.js" async></script>\n') % n["vid"]
+        note = ('  <!-- ===== SEARCH NOTE ===== -->\n  <section class="meter">\n    <div class="wrap">\n'
+                '      <div class="sec-kicker">%s</div>\n      <h2>%s</h2>\n      <p class="meter-copy">%s</p>\n%s    </div>\n  </section>\n') % (n["kicker"], n["title"], n["copy"], vid)
+        h = sub_once(h, "  <!-- ===== WHO IT'S FOR ===== -->", note + "  <!-- ===== WHO IT'S FOR ===== -->", "note")
     if p.get("autoplay"):
         # Training starts by itself when the page opens (muted if the browser blocks sound; Wistia shows a tap-for-sound button).
         h = sub_once(h, "&playerColor=c9a24b&autoPlay=true\"", "&playerColor=c9a24b&autoPlay=true&silentAutoPlay=allow\"", "autoplay src")
@@ -649,10 +670,14 @@ if __name__ == "__main__":
     # Meta ads copies: same page, own URL, own source tag, Meta pixel instead of the Google Ads tag.
     # Night nurse split-test page (B): same page with the bassinet-page structure. The original stays untouched.
     # nogate: test from Nov 30: survey buttons on B go straight to the survey (no "did you watch the training?" pop-up).
+    # Dec 1 (Kale): every Google page goes back to the homepage layout; one short note section per search theme.
+    PAGES["night-nurse"].update(plain=True, autoplay=True, note=NOTE_NURSE)
+    PAGES["smart-bassinet"].update(plain=True, autoplay=True, note=NOTE_BASSINET)
+    META_KEEP = dict(plain=False, autoplay=False, note=None)  # Meta copies are not ours to change
     PAGES["night-nurse-b"] = dict(PAGES["night-nurse"], source="g-nightnurse-b", hook="eiexdabosj",
                                   hook_marker="  <!-- ===== NIGHT NURSE COST METER", sy=NURSE_SY)
-    PAGES["m/night-nurse"] = dict(PAGES["night-nurse-b"], source="fb-nightnurse", net="meta")
-    PAGES["m/smart-bassinet"] = dict(PAGES["smart-bassinet"], source="fb-bassinet", net="meta")
+    PAGES["m/night-nurse"] = dict(PAGES["night-nurse-b"], source="fb-nightnurse", net="meta", **META_KEEP)
+    PAGES["m/smart-bassinet"] = dict(PAGES["smart-bassinet"], source="fb-bassinet", net="meta", **META_KEEP)
     for slug, p in PAGES.items():
         build(slug, p)
     # Survey buttons open the embedded survey on our own domain (see embed_patch.py)
