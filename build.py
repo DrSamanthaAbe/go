@@ -15,7 +15,7 @@ SURVEY = "https://27uox5zmhva.typeform.com/to/tNALmTdl"
 
 PAGES = {
     "sleep-consultant": dict(
-        plain=True, autoplay=True,  # Dec 1: Kale: use the normal homepage for these searches
+        plain=True, autoplay=True, scrollplay=True,  # Dec 1: Kale: use the normal homepage for these searches
         source="g-consultant",
         pain="ask",
         title="Baby Sleep Consultant With a Guarantee | Actually Sleeping",
@@ -36,7 +36,7 @@ PAGES = {
         why_title="Not a course. Not a PDF. A world-class team on your baby.",
     ),
     "sleep-training": dict(
-        plain=True, autoplay=True,
+        plain=True, autoplay=True, scrollplay=True,
         source="g-trainer",
         pain="wake",
         title="Baby Sleep Trainer: Sleep Training Done With You | Actually Sleeping",
@@ -372,6 +372,58 @@ NOTE_BASSINET = dict(kicker="Shopping for a Snoo or a smart bassinet?",
                      copy="A smart bassinet helps until your baby outgrows it. Dr. Sam and her team get your baby sleeping 8&ndash;12 hours through the night in their own crib, with or without one.",
                      vid="oe5gbfx3bn")
 
+SCROLLPLAY = """<!-- ===== Videos play (muted) when scrolled into view; tap still opens them with sound ===== -->
+<script>
+(function(){
+  try{
+    if(!('IntersectionObserver' in window))return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(navigator.connection&&navigator.connection.saveData)return;
+    var tiles=[].slice.call(document.querySelectorAll('#as-home .rvid-video[data-src], #as-home .faqvid-video[data-src]'));
+    var ratio=new Map(),cur=null,timer=null;
+    function stop(){if(cur){var f=cur.querySelector('iframe.as-inview');if(f)f.parentNode.removeChild(f);cur=null;}}
+    function start(t){
+      if(cur===t)return;stop();
+      var lb=document.getElementById('asVideoLightbox');if(lb&&lb.classList.contains('open'))return;
+      var f=document.createElement('iframe');f.className='as-inview';
+      f.src=t.getAttribute('data-src')+'&muted=true&silentAutoPlay=true&playbar=false&playButton=false&smallPlayButton=false&volumeControl=false&fullscreenButton=false&settingsControl=false&controlsVisibleOnLoad=false&endVideoBehavior=loop';
+      f.setAttribute('allow','autoplay');f.setAttribute('frameborder','0');f.setAttribute('scrolling','no');f.setAttribute('tabindex','-1');f.setAttribute('aria-hidden','true');
+      f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;z-index:2;pointer-events:none';
+      t.appendChild(f);cur=t;
+    }
+    function pick(){
+      var best=null,bd=1e9,mid=window.innerHeight/2,midx=window.innerWidth/2;
+      tiles.forEach(function(t){
+        if((ratio.get(t)||0)<0.8)return;
+        var r=t.getBoundingClientRect();var d=Math.abs((r.top+r.bottom)/2-mid)+Math.abs((r.left+r.right)/2-midx);
+        if(d<bd){bd=d;best=t;}
+      });
+      if(best)start(best);else stop();
+    }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ratio.set(e.target,e.intersectionRatio);});
+      clearTimeout(timer);timer=setTimeout(pick,350);
+    },{threshold:[0,0.5,0.8,1]});
+    tiles.forEach(function(t){io.observe(t);t.addEventListener('click',stop,true);});
+    // Sam's short video in the note section: same behaviour.
+    var wp=document.querySelector('#as-home section.meter .hook-vid wistia-player');
+    if(wp){
+      var touched=false;wp.addEventListener('click',function(){touched=true;},true);
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(touched)return;
+          try{
+            if(e.intersectionRatio>=0.8){wp.muted=true;var r=wp.play&&wp.play();if(r&&r.catch)r.catch(function(){});}
+            else if(wp.pause){wp.pause();}
+          }catch(_){}
+        });
+      },{threshold:[0,0.8]}).observe(wp);
+    }
+  }catch(e){}
+})();
+</script>
+"""
+
 def sub_once(text, old, new, label):
     if text.count(old) != 1:
         raise SystemExit(f"[{label}] expected exactly 1 match, found {text.count(old)}")
@@ -654,6 +706,8 @@ def build(slug, p):
         h = sub_once(h, "&playerColor=c9a24b&autoPlay=true\"", "&playerColor=c9a24b&autoPlay=true&silentAutoPlay=allow\"", "autoplay src")
         h = sub_once(h, "      try{f.focus();}catch(e){}\n    });\n", "      try{f.focus();}catch(e){}\n    });\n    setTimeout(function(){try{poster.click();}catch(e){}},300);\n", "autoplay start")
         h = sub_once(h, "Tap to watch with Dr. Sam &middot; sound on", "Starting&hellip; tap for sound", "autoplay note")
+    if p.get("scrollplay"):
+        h = sub_once(h, "<!-- ===== FEEFO WIDGET SCRIPT ===== -->", SCROLLPLAY + "<!-- ===== FEEFO WIDGET SCRIPT ===== -->", "scrollplay")
     # 6. Survey links carry this page's source.
     h = h.replace(SURVEY + "#page_source=homepage", SURVEY + "#page_source=" + p["source"])
     assert "page_source=homepage" not in h
@@ -671,9 +725,9 @@ if __name__ == "__main__":
     # Night nurse split-test page (B): same page with the bassinet-page structure. The original stays untouched.
     # nogate: test from Nov 30: survey buttons on B go straight to the survey (no "did you watch the training?" pop-up).
     # Dec 1 (Kale): every Google page goes back to the homepage layout; one short note section per search theme.
-    PAGES["night-nurse"].update(plain=True, autoplay=True, note=NOTE_NURSE)
-    PAGES["smart-bassinet"].update(plain=True, autoplay=True, note=NOTE_BASSINET)
-    META_KEEP = dict(plain=False, autoplay=False, note=None)  # Meta copies are not ours to change
+    PAGES["night-nurse"].update(plain=True, autoplay=True, scrollplay=True, note=NOTE_NURSE)
+    PAGES["smart-bassinet"].update(plain=True, autoplay=True, scrollplay=True, note=NOTE_BASSINET)
+    META_KEEP = dict(plain=False, autoplay=False, scrollplay=False, note=None)  # Meta copies are not ours to change
     PAGES["night-nurse-b"] = dict(PAGES["night-nurse"], source="g-nightnurse-b", hook="eiexdabosj",
                                   hook_marker="  <!-- ===== NIGHT NURSE COST METER", sy=NURSE_SY)
     PAGES["m/night-nurse"] = dict(PAGES["night-nurse-b"], source="fb-nightnurse", net="meta", **META_KEEP)
