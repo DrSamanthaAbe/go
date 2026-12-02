@@ -15,6 +15,7 @@ SURVEY = "https://27uox5zmhva.typeform.com/to/tNALmTdl"
 
 PAGES = {
     "sleep-consultant": dict(
+        plain=True, autoplay=True,  # Dec 1: Kale: use the normal homepage for these searches
         source="g-consultant",
         pain="ask",
         title="Baby Sleep Consultant With a Guarantee | Actually Sleeping",
@@ -35,6 +36,7 @@ PAGES = {
         why_title="Not a course. Not a PDF. A world-class team on your baby.",
     ),
     "sleep-training": dict(
+        plain=True, autoplay=True,
         source="g-trainer",
         pain="wake",
         title="Baby Sleep Trainer: Sleep Training Done With You | Actually Sleeping",
@@ -572,12 +574,13 @@ def build(slug, p):
     h, n = re.subn(r'\s*<nav class="navlinks">.*?</nav>', "", h, count=1, flags=re.S)
     assert n == 1, "navlinks"
     # 3. Hero copy matched to the search.
-    h = sub_once(h, '<div class="eyebrow">For Parents Who Can\'t Afford Bad Sleep</div>',
-                 f'<div class="eyebrow">{p["eyebrow"]}</div>', "eyebrow")
-    h, n = re.subn(r"<h1>.*?</h1>", lambda m: f"<h1>{p['h1']}</h1>", h, count=1, flags=re.S)
-    assert n == 1, "h1"
-    h, n = re.subn(r'<p class="lede">.*?</p>', lambda m: f'<p class="lede">\n        {p["lede"]}\n      </p>', h, count=1, flags=re.S)
-    assert n == 1, "lede"
+    if not p.get("plain"):
+        h = sub_once(h, '<div class="eyebrow">For Parents Who Can\'t Afford Bad Sleep</div>',
+                     f'<div class="eyebrow">{p["eyebrow"]}</div>', "eyebrow")
+        h, n = re.subn(r"<h1>.*?</h1>", lambda m: f"<h1>{p['h1']}</h1>", h, count=1, flags=re.S)
+        assert n == 1, "h1"
+        h, n = re.subn(r'<p class="lede">.*?</p>', lambda m: f'<p class="lede">\n        {p["lede"]}\n      </p>', h, count=1, flags=re.S)
+        assert n == 1, "lede"
     # 3b. Hook video autoplays at the top; the full training moves further down the page.
     if p.get("hook"):
         m = re.search(r'      <!-- ===== VSL ===== -->\n(      <div class="vsl-zone" id="asVslBlock">.*?\n      </div>\n)(?=      <div class="cta-row">)', h, flags=re.S)
@@ -595,7 +598,8 @@ def build(slug, p):
                 '      <p class="meter-copy">Dr. Sam walks through exactly how we get babies sleeping through the night.</p>\n'
                 + vsl.replace('Step 1 &mdash; Watch Sam\'s Training', 'Sam\'s Free Training') + '    </div>\n  </section>\n')
     # 4. Comparison section right after the hero.
-    h = sub_once(h, "  <!-- ===== WHO IT'S FOR ===== -->", vs_section(p) + "  <!-- ===== WHO IT'S FOR ===== -->", "vs")
+    if not p.get("plain"):
+        h = sub_once(h, "  <!-- ===== WHO IT'S FOR ===== -->", vs_section(p) + "  <!-- ===== WHO IT'S FOR ===== -->", "vs")
     if p.get("hook"):
         h = sub_once(h, "  <!-- ===== WHO IT'S FOR ===== -->", late + "  <!-- ===== WHO IT'S FOR ===== -->", "late vsl")
     if p.get("hook"):
@@ -621,8 +625,14 @@ def build(slug, p):
     if p.get("nogate"):
         h = sub_once(h, "  if(!overlay)return;\n  function openModal(url){", "  if(!overlay||true)return; /* gate off on this page (test) */\n  function openModal(url){", "nogate")
     # 5. 'Why it works' headline.
-    h = sub_once(h, '<h2 class="sec-title">Not a course. Not an app. A world-class team on your baby.</h2>',
-                 f'<h2 class="sec-title">{p["why_title"]}</h2>', "why")
+    if not p.get("plain"):
+        h = sub_once(h, '<h2 class="sec-title">Not a course. Not an app. A world-class team on your baby.</h2>',
+                     f'<h2 class="sec-title">{p["why_title"]}</h2>', "why")
+    if p.get("autoplay"):
+        # Training starts by itself when the page opens (muted if the browser blocks sound; Wistia shows a tap-for-sound button).
+        h = sub_once(h, "&playerColor=c9a24b&autoPlay=true\"", "&playerColor=c9a24b&autoPlay=true&silentAutoPlay=allow\"", "autoplay src")
+        h = sub_once(h, "      try{f.focus();}catch(e){}\n    });\n", "      try{f.focus();}catch(e){}\n    });\n    setTimeout(function(){try{poster.click();}catch(e){}},300);\n", "autoplay start")
+        h = sub_once(h, "Tap to watch with Dr. Sam &middot; sound on", "Starting&hellip; tap for sound", "autoplay note")
     # 6. Survey links carry this page's source.
     h = h.replace(SURVEY + "#page_source=homepage", SURVEY + "#page_source=" + p["source"])
     assert "page_source=homepage" not in h
