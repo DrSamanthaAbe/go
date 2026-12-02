@@ -331,10 +331,23 @@ async function start(k){
   $('gate').hidden=true;
   var res=await Promise.all([getBox('products.json'),getBox('data.json')]);
   products=res[0];
-  leads=res[1].leads||[];
-  calls=(res[1].calls||[]).map(function(c,i){c.key=i+'|'+c.t+'|'+c.email;return c}).sort(function(a,b){return a.t<b.t?-1:1});
-  if(res[1].updated){$('fresh').textContent='Call list from Close, updated '+fmtDay(new Date(res[1].updated))+' '+fmtTime(new Date(res[1].updated))+'. Refreshes about once an hour.'}
+  setData(res[1],false);
   $('app').hidden=false;$('bar').hidden=false;render();
+  goLive();setInterval(goLive,120000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)goLive()});
+}
+function setData(d,live){
+  leads=d.leads||[];
+  calls=(d.calls||[]).map(function(c){c.key=new Date(c.t).getTime()+'|'+c.email;return c}).sort(function(a,b){return a.t<b.t?-1:1});
+  if(d.updated){var u=new Date(d.updated);$('fresh').textContent=live?'Live from Close, updated '+fmtTime(u)+'. Refreshes on its own every couple of minutes.':'Call list from Close, saved '+fmtDay(u)+' '+fmtTime(u)+'. Loading the live list.'}
+}
+var liveBusy=false;
+async function goLive(){
+  if(liveBusy||!apiKey)return;liveBusy=true;
+  try{var r=await fetch(API+'/leads',{headers:{'x-as-key':apiKey},cache:'no-store'});
+    if(r.ok){var d=await r.json();if(d&&Array.isArray(d.calls)&&Array.isArray(d.leads)&&d.leads.length){setData(d,true);renderClosers();renderCalls();renderFound()}}
+  }catch(e){}
+  liveBusy=false;
 }
 function showGate(msg){$('gate').hidden=false;$('gateerr').textContent=msg||''}
 $('keygo').onclick=function(){var k=keyFromText($('keyin').value);if(!k){showGate('That does not look like the team link.');return}
