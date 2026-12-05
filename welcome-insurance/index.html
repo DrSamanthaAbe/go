@@ -25,11 +25,19 @@ gtag('js', new Date());
 gtag('config', 'AW-18599035563');
 </script>
 
-<!-- Meta Pixel: page view only. Purchase events are left to the checkout's own integration so sales are not counted twice. -->
+<!-- Meta Pixel: page view, plus a Purchase when the buyer arrives from our checkout page and it was not already reported there. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','922216413839617');
 fbq('track','PageView');
+/* If the buyer arrived here from our checkout page and the purchase was not reported there (for example they
+   finished through a payment provider and were sent back), report it to the Meta pixel now. Once only. */
+(function(){try{
+  var raw=sessionStorage.getItem('as_purchase'); if(!raw||sessionStorage.getItem('as_purchase_sent'))return;
+  var rec=JSON.parse(raw); sessionStorage.setItem('as_purchase_sent','1');
+  var data=(rec&&rec.v)?{value:rec.v,currency:'USD'}:{currency:'USD'};
+  fbq('track','Purchase',data,{eventID:rec&&rec.id});
+}catch(e){}})();
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=922216413839617&ev=PageView&noscript=1"></noscript>
 

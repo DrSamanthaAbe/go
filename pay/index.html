@@ -129,7 +129,11 @@ if (!okPlan || !okEmail || !window.WhopElements) {
       returnUrl: done,
       attribution: { source: 'closer-link' },
       metadata: { lead_email: d.e, link_source: 'closer-link' },
-      onComplete: (c) => { if (c && (c.result === 'payment' || c.result === 'setup')) { window.location.href = done; } },
+      onComplete: (c) => { if (c && (c.result === 'payment' || c.result === 'setup')) {
+        /* Tell the Meta pixel about the purchase before leaving, then go to the welcome page. */
+        try { window.asPurchase && window.asPurchase(); } catch (e) {}
+        setTimeout(() => { window.location.href = done; }, 900);
+      } },
     });
     const opts = { buyerEmail: d.e, lockBuyerEmail: true,
       onError: () => show('The checkout did not load', 'Refresh the page, or ask your consultant to send the link again.') };
@@ -160,10 +164,23 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'AW-18599035563');
 </script>
-<!-- Meta pixel: page view only. The purchase itself is reported by Hyros, so it is not counted twice. -->
+<!-- Meta pixel: page view here, and a Purchase when the payment completes. Hyros reports the same sale to its own
+     pixel; the two pixels are separate, so nothing is counted twice on either one. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','922216413839617');fbq('track','PageView');
+/* The link may carry the sale amount as v. Remember the pending purchase so the welcome page can report it
+   if the buyer comes back through the payment provider instead of finishing on this page. */
+(function(){
+  var d=window.AS_PAY||{}, v=Number(d.v), has=isFinite(v)&&v>0;
+  var rec={id:'as-'+(d.p||'')+'-'+Date.now(), v:has?v:null};
+  try{sessionStorage.setItem('as_purchase',JSON.stringify(rec));sessionStorage.removeItem('as_purchase_sent')}catch(e){}
+  window.asPurchase=function(){
+    try{if(sessionStorage.getItem('as_purchase_sent'))return;sessionStorage.setItem('as_purchase_sent','1')}catch(e){}
+    var data=has?{value:v,currency:'USD'}:{currency:'USD'};
+    fbq('track','Purchase',data,{eventID:rec.id});
+  };
+})();
 </script>
 </body>
 </html>
