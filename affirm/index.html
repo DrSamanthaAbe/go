@@ -39,7 +39,7 @@
     try{
       var u='https://go.actuallysleeping.com/affirm/?email='+encodeURIComponent(email);
       var s=document.createElement('script');s.type='text/javascript';
-      s.src='https://224699.t.hyros.com/v1/lst/universal-script?ph=52b0ccf9192fd07c6af0069c3e3cf7ee1ea2d9d7bde7fc9c8e3d5153bfc8aedf&tag=!clicked&ref_url='+encodeURIComponent(u);
+      s.src='https://t.actuallysleeping.com/v1/52b0ccf9192fd07c6af0069c3e3cf7ee1ea2d9d7bde7fc9c8e3d5153bfc8aedf?tag=!clicked&ref_url='+encodeURIComponent(u);
       s.onload=function(){setTimeout(go,900)};s.onerror=go;document.head.appendChild(s);
     }catch(e){}
     setTimeout(go,2500);
