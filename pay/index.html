@@ -118,21 +118,10 @@ if (d.w === 'i') { document.getElementById('gdot').hidden = true; document.getEl
 const show = (h, p) => { document.getElementById('checkout').hidden = true; document.getElementById('msg').hidden = false;
   document.getElementById('msgh').textContent = h; document.getElementById('msgp').textContent = p; };
 const okPlan = /^plan_[A-Za-z0-9]+$/.test(d.p || '');
-/* If Whop's embedded checkout fails to load, send the buyer to Whop's own checkout page for the same plan. */
-let left = false;
-const t0 = Date.now();
-const fallback = () => { if (left) return;
-  /* Only in the first 30 seconds: a later error means the form did load, so leave the buyer where they are. */
-  if (Date.now() - t0 > 30000) { show('The checkout did not load', 'Refresh the page, or ask your consultant to send the link again.'); return; }
-  left = true;
-  show('One moment', 'Taking you to our secure checkout.');
-  window.location.replace('https://whop.com/checkout/' + d.p); };
 const okEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.e || '');
 const done = 'https://go.actuallysleeping.com/' + (d.w === 'i' ? 'welcome-insurance/' : 'welcome/');
-if (!okPlan || !okEmail) {
+if (!okPlan || !okEmail || !window.WhopElements) {
   show('This link is not complete', 'Ask your consultant to send it again.');
-} else if (!window.WhopElements) {
-  fallback();
 } else {
   try {
     const checkout = window.WhopElements().checkout.create({
@@ -147,11 +136,11 @@ if (!okPlan || !okEmail) {
       } },
     });
     const opts = { buyerEmail: d.e, lockBuyerEmail: true,
-      onError: fallback };
+      onError: () => show('The checkout did not load', 'Refresh the page, or ask your consultant to send the link again.') };
     if (/^\+\d{8,15}$/.test(d.ph || '')) opts.defaultValues = { phone: d.ph };
     checkout.create('checkout', opts).mount('#checkout');
   } catch (e) {
-    fallback();
+    show('The checkout did not load', 'Refresh the page, or ask your consultant to send the link again.');
   }
 }
 </script>
