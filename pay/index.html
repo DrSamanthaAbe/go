@@ -177,8 +177,9 @@ fbq('init','922216413839617');fbq('track','PageView');
   try{sessionStorage.setItem('as_purchase',JSON.stringify(rec));sessionStorage.removeItem('as_purchase_sent')}catch(e){}
   window.asPurchase=function(){
     try{if(sessionStorage.getItem('as_purchase_sent'))return;sessionStorage.setItem('as_purchase_sent','1')}catch(e){}
-    var data=has?{value:v,currency:'USD'}:{currency:'USD'};
-    fbq('track','Purchase',data,{eventID:rec.id});
+    /* Only program sales go to Meta: nothing under $900 and nothing without an amount. */
+    if(!has||v<900)return;
+    fbq('track','Purchase',{value:v,currency:'USD'},{eventID:rec.id});
   };
 })();
 </script>

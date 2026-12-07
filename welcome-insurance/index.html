@@ -35,8 +35,9 @@ fbq('track','PageView');
 (function(){try{
   var raw=sessionStorage.getItem('as_purchase'); if(!raw||sessionStorage.getItem('as_purchase_sent'))return;
   var rec=JSON.parse(raw); sessionStorage.setItem('as_purchase_sent','1');
-  var data=(rec&&rec.v)?{value:rec.v,currency:'USD'}:{currency:'USD'};
-  fbq('track','Purchase',data,{eventID:rec&&rec.id});
+  /* Only program sales go to Meta: nothing under $900 and nothing without an amount. */
+  if(!rec||!(Number(rec.v)>=900))return;
+  fbq('track','Purchase',{value:Number(rec.v),currency:'USD'},{eventID:rec.id});
 }catch(e){}})();
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=922216413839617&ev=PageView&noscript=1"></noscript>
