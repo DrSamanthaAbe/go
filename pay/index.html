@@ -178,6 +178,9 @@ fbq('init','922216413839617');fbq('track','PageView');
   window.asPurchase=function(){
     try{if(sessionStorage.getItem('as_purchase_sent'))return;sessionStorage.setItem('as_purchase_sent','1')}catch(e){}
     /* Only program sales go to Meta: nothing under $900 and nothing without an amount. */
+    /* Off: Hyros is the one sender of purchases to Meta. Sending from here too would count the same sale twice,
+       because the two cannot share an event ID. Set to true to turn this back on. */
+    var SEND_PURCHASE_FROM_PAGE=false; if(!SEND_PURCHASE_FROM_PAGE)return;
     if(!has||v<900)return;
     fbq('track','Purchase',{value:v,currency:'USD'},{eventID:rec.id});
   };
