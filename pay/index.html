@@ -19,10 +19,23 @@
 <meta name="description" content="Secure checkout. Rated 5.0 on Feefo.">
 <link rel="icon" href="//www.actuallysleeping.com/hosted/images/65/a53d37c45a481786cd5da2aaf4a8d5/new-logo-AS-1.png">
 <script>
-/* The link carries the plan, email and phone after the # sign. Read them, then clean the address bar. */
+/* The link carries the plan, email and phone after the # sign. Read them, then clean the address bar.
+   The details are also remembered on this device for a few hours, so the checkout still loads if the page
+   refreshes or the buyer comes back from a payment or financing approval step. Without that, a refresh
+   showed "This link is not complete" in the middle of a sale. */
 (function(){
-  var h=(location.hash||'').replace(/^#/,''),o={};
+  var h=(location.hash||'').replace(/^#/,''),o={},K='as_pay_link',TTL=4*60*60*1000;
   h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0){try{o[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))}catch(e){}}});
+  if(o.p){
+    var rec=JSON.stringify({t:Date.now(),o:o});
+    try{sessionStorage.setItem(K,rec)}catch(e){}
+    try{localStorage.setItem(K,rec)}catch(e){}
+  }else{
+    var raw=null;
+    try{raw=sessionStorage.getItem(K)}catch(e){}
+    if(!raw){try{raw=localStorage.getItem(K)}catch(e){}}
+    try{var s=raw&&JSON.parse(raw);if(s&&s.o&&s.o.p&&Date.now()-s.t<TTL)o=s.o}catch(e){}
+  }
   window.AS_PAY=o;
   try{history.replaceState(null,'',location.pathname)}catch(e){}
 })();
