@@ -96,7 +96,7 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
         <p class="note" style="margin:0 0 8px">Only when no link above fits. Pick the lead first. This makes a private link at the price you type.</p>
         <label for="cprog">Program</label>
         <select id="cprog" style="width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 8px">
-          <option>The Actually Sleeping Program</option><option>The 14-Day Sprint</option><option>The 30-Day Lock-In</option><option>Sleep Certified Mom</option><option>Sleep Certified Family</option>
+          <option>The Actually Sleeping Program</option><option>Sleep Mastery</option><option>The 14-Day Sprint</option><option>The 30-Day Lock-In</option><option>Sleep Certified Mom</option><option>Sleep Certified Family</option>
         </select>
         <label for="ctitle">Title the customer sees</label>
         <input type="text" id="ctitle" maxlength="80" autocomplete="off">
@@ -129,6 +129,10 @@ details summary{cursor:pointer;color:var(--pickline);font-size:14px;padding:6px 
 (function(){
 var WRAPPED = {"iv": "6uyD1fWl3dav4yg1", "ct": "v+kL2pdPgxg61mdp2PBVl+/U9sdHV0KcfdbGMI5oA6pfmDtmfk8DkVE/hO1v+2kE76SjhVFUH188CFA8HoqlzlxHUePKb8eAvwJU06shRzvk57CTS44po7ePrl/aAdlEHluhh0btRXjRmP/fq4LmVhHpJBnbtt90yT3lu0zM58/rBCaYs5cAvN0tyb0XXfMGj+kzaqxG/lXYMw=="};
 var LS_KEY='as_closer_key', LS_WHO='as_closer_who';
+/* The link backend only knows five programs and can no longer be edited (Val Town went read-only on Dec 10, 2026).
+   Sleep Mastery is sent under The Actually Sleeping Program in Whop; the customer still sees the Sleep Mastery title.
+   Remove this once the backend is moved and knows Sleep Mastery itself. */
+function backendProgram(p){return p==='Sleep Mastery'?'The Actually Sleeping Program':p}
 var API='https://thekaleshowinbox--a21ce706edc211f1a9f71607ee4eb77e.web.val.run', apiKey='', cstripe=false;
 var $=function(id){return document.getElementById(id)};
 function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -327,7 +331,7 @@ $('cgo').onclick=async function(){
   this.disabled=true;msg.textContent='Creating the link...';
   try{
     var r=await fetch(API+'/custom',{method:'POST',headers:{'content-type':'application/json','x-as-key':apiKey},
-      body:JSON.stringify({title:title,price:price,processor:cstripe?'stripe':'whop',product:$('cprog').value,closer:state.who,lead_email:L.email})});
+      body:JSON.stringify({title:title,price:price,processor:cstripe?'stripe':'whop',product:backendProgram($('cprog').value),closer:state.who,lead_email:L.email})});
     var d=await r.json();
     if(!r.ok||d.error){msg.className='note err';msg.textContent=(d&&d.error)||'Could not create the link.';}
     else{
