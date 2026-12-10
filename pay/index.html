@@ -37,6 +37,8 @@
     try{var s=raw&&JSON.parse(raw);if(s&&s.o&&s.o.p&&Date.now()-s.t<TTL)o=s.o}catch(e){}
   }
   window.AS_PAY=o;
+  /* retry is set when the welcome page sent the buyer back here after a payment step that did not finish. */
+  try{window.AS_RETRY=new URLSearchParams(location.search).get('retry')||''}catch(e){window.AS_RETRY=''}
   try{history.replaceState(null,'',location.pathname)}catch(e){}
 })();
 </script>
@@ -65,6 +67,7 @@ h1 em{font-style:italic;color:var(--gold-deep)}
 .strip i{width:3px;height:3px;border-radius:50%;background:var(--muted);display:block}
 .pay{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 18px 40px -24px rgba(20,17,13,.35)}
 #checkout{min-height:440px}
+#retry{margin:4px 4px 10px;padding:12px 14px;border-radius:12px;background:#fdf3dc;border:1px solid var(--line);color:var(--ink);font-size:15px;line-height:1.4}
 #msg{padding:26px 18px;text-align:center}
 #msg h2{font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 6px}
 #msg p{margin:0;color:var(--soft)}
@@ -103,6 +106,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
     </p>
     <p class="strip two"><span>700+ babies sleeping</span><i id="gdot"></i><span id="gtxt">14-day money-back guarantee</span></p>
     <div class="pay">
+      <div id="retry" hidden><strong>That payment was not completed.</strong> Nothing went through. Choose how you would like to pay below to finish.</div>
       <div id="checkout"></div>
       <div id="msg" hidden>
         <h2 id="msgh">This link is not complete</h2>
@@ -152,6 +156,7 @@ if (!okPlan || !okEmail || !window.WhopElements) {
       onError: () => show('The checkout did not load', 'Refresh the page, or ask your consultant to send the link again.') };
     if (/^\+\d{8,15}$/.test(d.ph || '')) opts.defaultValues = { phone: d.ph };
     checkout.create('checkout', opts).mount('#checkout');
+    if (window.AS_RETRY) document.getElementById('retry').hidden = false;
   } catch (e) {
     show('The checkout did not load', 'Refresh the page, or ask your consultant to send the link again.');
   }

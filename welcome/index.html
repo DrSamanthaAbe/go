@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* A buyer who comes back from a payment or financing step that did not finish (declined, canceled, timed out)
+   must not see this page. Send them straight back to the checkout so they can finish or pay another way. */
+(function(){try{var s=new URLSearchParams(location.search).get('status');
+  if(s==='failed'||s==='canceled'||s==='cancelled'||s==='error'){location.replace('https://go.actuallysleeping.com/pay/?retry='+encodeURIComponent(s))}
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Welcome to the Actually Sleeping family</title>
