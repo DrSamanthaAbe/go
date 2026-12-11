@@ -133,7 +133,7 @@ var LS_KEY='as_closer_key', LS_WHO='as_closer_who';
    Sleep Mastery is sent under The Actually Sleeping Program in Whop; the customer still sees the Sleep Mastery title.
    Remove this once the backend is moved and knows Sleep Mastery itself. */
 function backendProgram(p){return p==='Sleep Mastery'?'The Actually Sleeping Program':p}
-var API='https://thekaleshowinbox--a21ce706edc211f1a9f71607ee4eb77e.web.val.run', apiKey='', cstripe=false;
+var API='https://closer-links-b2dcuvfr7v.sam-783.workers.dev', apiKey='', cstripe=false;
 var $=function(id){return document.getElementById(id)};
 function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return b64d(s)}
