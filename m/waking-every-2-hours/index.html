@@ -226,8 +226,9 @@ hyrosHead.appendChild(hyrosScript);
 .adv-swipe .adv-result{flex:0 0 84%;max-width:340px;scroll-snap-align:start;margin:0;}
 .adv-swipe .adv-result-quote{font-size:14.5px;line-height:1.6;}
 .adv-swipe-hint{font-size:12.5px;font-weight:700;color:#8a6500;text-align:right;margin:0 0 18px;}
-.feefo-top{overflow:hidden;margin:4px 0 10px;}
-.feefo-top feefo-service-carousel{display:block}
+.feefo-peek{position:relative;max-height:440px;overflow:hidden;margin:4px 0 10px;border-radius:16px;}
+.feefo-peek:after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none;}
+#feefo-service-review-widgetId{width:100%;}
 .feefo-all{display:inline-block;margin:0 0 8px;font-size:13px;font-weight:800;color:#8a6500;text-decoration:underline;text-underline-offset:3px}
 /* ── Time / myth labels ── */
 .adv-tag{display:inline-block;margin:34px 0 0;padding:5px 13px;border-radius:999px;background:#111;color:#fff;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
@@ -421,7 +422,7 @@ hyrosHead.appendChild(hyrosScript);
   </div>
   </div>
   <p class="adv-swipe-hint">Swipe for more &rarr;</p>
-  <div class="feefo-top"><feefo-service-carousel></feefo-service-carousel></div>
+  <div class="feefo-peek"><div id="feefo-service-review-widgetId" class="feefo-review-widget-service"></div></div>
   <a class="feefo-all" href="https://www.feefo.com/en-US/reviews/actually-sleeping" target="_blank" rel="noopener">Read all verified reviews on Feefo &#8599;</a>
   <div class="adv-hr"></div>
   <h2>What to Do Next</h2>
