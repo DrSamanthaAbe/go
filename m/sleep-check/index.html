@@ -213,55 +213,36 @@ hyrosHead.appendChild(hyrosScript);
   .adv-cta-btn{font-size:15px;padding:14px 28px;}
 }
 
-/* ── Feefo verified reviews ── */
-.adv-count{text-align:center;margin:6px 0 18px;}
-.adv-count b{display:block;font-family:'Playfair Display',serif;font-size:52px;line-height:1;color:#111;}
-.adv-count span{display:block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a6500;}
-.adv-count small{display:block;max-width:460px;margin:10px auto 0;font-size:14px;line-height:1.55;color:#666;}
-.feefo-proof{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin:0 auto 26px;padding:12px 15px;background:#fff;border:1px solid rgba(201,162,75,.45);border-radius:16px;box-shadow:0 4px 16px rgba(20,17,13,.06);max-width:560px;}
-.feefo-proof-copy{display:flex;align-items:center;gap:10px;min-width:0;text-align:left}
-.feefo-check{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;border-radius:50%;background:#fff3bf;color:#8a6500;font-size:16px;font-weight:900}
-.feefo-proof-copy strong{display:block;color:#14110d;font-size:13.5px;line-height:1.2}
-.feefo-proof-copy small{display:block;margin-top:2px;color:#777;font-size:10.5px;line-height:1.25}
-.feefo-rating{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-left:14px;border-left:1px solid rgba(20,17,13,.1);white-space:nowrap}
-.feefo-wordmark{display:flex;align-items:center;color:#363231;font-family:Arial,sans-serif;font-size:20px;font-weight:900;letter-spacing:-1.25px;line-height:1}
+
+/* ── Reviews: swipe row + Feefo carousel (no scroll traps) ── */
+.feefo-proof{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 16px;padding:10px 14px;background:#fff;border:1px solid rgba(201,162,75,.45);border-radius:14px;}
+.feefo-proof strong{font-size:13.5px;color:#14110d;}
+.feefo-wordmark{display:flex;align-items:center;color:#363231;font-family:Arial,sans-serif;font-size:19px;font-weight:900;letter-spacing:-1.25px;line-height:1}
 .feefo-loops{display:flex;gap:1px;margin-left:3px}
-.feefo-loops i{width:11px;height:8px;display:block;border:2px solid #ffd000;border-radius:50%}
-.feefo-stars{color:#ffc400;font-size:17px;letter-spacing:-1px;line-height:1}
-.feefo-score{color:#14110d;font-size:14px;font-weight:900;line-height:1.05}
-.feefo-score small{display:block;margin-top:3px;color:#777;font-size:8px;font-weight:900;letter-spacing:.65px}
-.feefo-block{margin:30px 0 8px;text-align:center}
-.feefo-block h3{font-size:22px;margin:0 0 6px;}
-.feefo-block .sub{font-size:14px;color:#666;margin:0 0 16px;}
-.feefo-widget-shell{width:100%;padding:12px;background:#fff;border:1px solid rgba(201,162,75,.35);border-radius:20px;box-shadow:0 8px 28px rgba(20,17,13,.08);text-align:left;overflow:hidden}
-#feefo-service-review-widgetId{width:100%;min-height:140px}
-.feefo-cap{position:relative}
-.feefo-cap .feefo-widget-shell{max-height:1020px;scrollbar-width:thin;scrollbar-color:#c9a24b transparent;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.feefo-cap:after{content:'\2193\00a0\00a0 Scroll inside this box for more verified reviews';position:absolute;left:1px;right:1px;bottom:1px;padding:54px 12px 14px;border-radius:0 0 19px 19px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.94) 55%,#fff 100%);text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#8a6500;pointer-events:none;transition:opacity .25s}
-.feefo-cap.scrolled:after{opacity:0}
-.feefo-all{display:inline-block;margin-top:14px;font-size:13px;font-weight:800;letter-spacing:.02em;color:#8a6500;text-decoration:underline;text-underline-offset:3px}
-@media(min-width:700px){.feefo-cap .feefo-widget-shell{max-height:900px}}
-@media(max-width:520px){
-  .feefo-proof{grid-template-columns:1fr;gap:10px;padding:12px 14px}
-  .feefo-proof-copy{justify-content:center}
-  .feefo-rating{justify-content:center;padding:10px 0 0;border-left:0;border-top:1px solid rgba(20,17,13,.1)}
-  .feefo-widget-shell{padding:7px}
-}
-/* ── Section tag (time / myth labels) ── */
-.adv-tag{display:inline-block;margin:38px 0 0;padding:5px 13px;border-radius:999px;background:#111;color:#fff;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
-.adv .adv-tag + h2{margin-top:12px;}
-.adv-said{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;line-height:1.45;color:#444;border-left:3px solid #c9a24b;padding:2px 0 2px 16px;margin:14px 0 20px;}
+.feefo-loops i{width:10px;height:7px;display:block;border:2px solid #ffd000;border-radius:50%}
+.feefo-stars{color:#ffc400;font-size:16px;letter-spacing:-1px}
+.feefo-score{font-size:13px;font-weight:900;color:#14110d}
+.adv-swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 12px;margin:0 0 6px;overscroll-behavior-x:contain;touch-action:pan-x pan-y;}
+.adv-swipe .adv-result{flex:0 0 84%;max-width:340px;scroll-snap-align:start;margin:0;}
+.adv-swipe .adv-result-quote{font-size:14.5px;line-height:1.6;}
+.adv-swipe-hint{font-size:12.5px;font-weight:700;color:#8a6500;text-align:right;margin:0 0 18px;}
+.feefo-top{overflow:hidden;margin:4px 0 10px;}
+.feefo-top feefo-service-carousel{display:block}
+.feefo-all{display:inline-block;margin:0 0 8px;font-size:13px;font-weight:800;color:#8a6500;text-decoration:underline;text-underline-offset:3px}
+/* ── Time / myth labels ── */
+.adv-tag{display:inline-block;margin:34px 0 0;padding:5px 13px;border-radius:999px;background:#111;color:#fff;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
+.adv .adv-tag + h2{margin-top:10px;}
+.adv-said{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;line-height:1.45;color:#444;border-left:3px solid #c9a24b;padding:2px 0 2px 16px;margin:14px 0 20px;}
 </style>
 <div class="adv">
-  <!-- ── PUBLICATION HEADER ── -->
   <div class="adv-pub">
     <div class="adv-pub-name">Actually Sleeping</div>
-    <div class="adv-pub-date">Updated December 2026 · 12 min read</div>
+    <div class="adv-pub-date">Updated December 2026 · 6 min read</div>
   </div>
   <div class="adv-cat">Pediatric Sleep Research</div>
   <h1>It's 7:00 PM and Your Baby Just Fell Asleep. Here's What Happens Over the Next 11 Hours — and the Pediatrician-Approved Method That <em>Ends the Wake-Ups in Under 7 Days</em></h1>
   <div class="adv-deck">
-    A Doctor of Pharmacy walks through one ordinary night, hour by hour, to show the three hidden reasons your baby keeps waking — and why almost nothing you do at 2 AM can fix them.
+    A Doctor of Pharmacy walks through one ordinary night, hour by hour, to show the three hidden reasons your baby keeps waking, and why almost nothing you do at 2 AM can fix them.
   </div>
   <div class="adv-byline">
     <img src="/m/img/sam-portrait.jpg" alt="Dr. Samantha Abrahamson, PharmD" width="240" height="300">
@@ -270,117 +251,66 @@ hyrosHead.appendChild(hyrosScript);
       <div class="cred">Doctor of Pharmacy · Certified Pediatric Sleep Consultant · Founder, Actually Sleeping</div>
     </div>
   </div>
-  <p>I'm going to describe a night to you. Tell me if it sounds familiar.</p>
-  <p>I've heard some version of it from more than 700 families, and the details barely change. Different babies, different homes, the same eleven hours.</p>
-  <p>I'm walking you through it slowly for a reason. When you're living it, the night feels like chaos — random wake-ups, random screaming, no pattern. But when you slow it down and look at each moment, <strong>there are only three things going wrong. The same three, every time.</strong></p>
-  <p>By the end of this page you'll be able to point to the exact minute each one happens in your own house.</p>
-  <p>Let's start a little before bedtime.</p>
+  <p>I've heard some version of this night from more than 700 families. When you're living it, it feels like chaos. Slow it down, and <strong>there are only three things going wrong. The same three, every time.</strong></p>
 
   <div class="adv-tag">6:40 PM</div>
   <h2>The Bedtime Fight</h2>
-  <p>You start the routine. Bath, pajamas, feed, the same book. And your baby loses it.</p>
-  <p>Some nights they scream the second you walk toward the bedroom. Other nights they're wide-eyed and wired, rolling around like it's the middle of the afternoon. You can't tell which baby you're going to get.</p>
-  <p>Most parents chalk this up to personality. It isn't. It's the first clue of the night, and it's about something that happened hours ago.</p>
-  <p><strong>Your baby is either overtired or undertired</strong> — and from the outside they look almost the same.</p>
+  <p>Bath, pajamas, feed, the same book, and your baby loses it. Some nights they scream the second you head to the bedroom. Other nights they're wired, rolling around like it's noon. That isn't personality. <strong>Your baby is either overtired or undertired</strong>, and from the outside they look the same.</p>
   <div class="adv-pull">
-    <p><strong>If your baby is undertired:</strong> their sleep pressure — the body's built-up need for sleep — isn't high enough yet. They physically cannot fall asleep. It's not that they won't.</p>
-    <p><strong>If your baby is overtired:</strong> their cortisol and adrenaline spike. They're exhausted and wired at the same time, and those stress hormones are about to follow them into the night.</p>
+    <p><strong>Overtired:</strong> cortisol and adrenaline spike, so they wake fully between every sleep cycle and scream going down for naps.</p>
+    <p><strong>Undertired:</strong> sleep pressure isn't high enough, so they physically can't fall asleep and fight it.</p>
   </div>
-  <p>Hold on to that second one. It comes back at midnight.</p>
 
   <div class="adv-tag">7:00 PM</div>
   <h2>Finally Asleep</h2>
-  <p>You get them down. And I want you to notice <em>how</em>, because this is the most important minute of the whole night and nobody pays attention to it.</p>
-  <p>Maybe you nursed them until their eyes closed. Maybe you rocked them, or bounced, or held the pacifier in, or lay beside them until their breathing changed. Then you did the slow-motion transfer into the crib and backed out of the room like you were leaving a crime scene.</p>
-  <p>Whatever got them over the line has a name. It's a sleep prop. <strong>Anything your baby depends on to fall asleep is a sleep prop.</strong> And I mean anything.</p>
+  <p>Notice <em>how</em> they fell asleep. Nursing, rocking, bouncing, the pacifier, you lying beside them. Then the slow-motion transfer to the crib. <strong>Anything your baby depends on to fall asleep is a sleep prop.</strong></p>
   <div class="adv-props">
     <div class="adv-prop">Pacifier</div>
     <div class="adv-prop">Nursing to sleep</div>
-    <div class="adv-prop">Rocking chair</div>
+    <div class="adv-prop">Rocking</div>
     <div class="adv-prop">Being held</div>
     <div class="adv-prop">Co-sleeping</div>
     <div class="adv-prop">Smart bassinet</div>
     <div class="adv-prop">Bottle to sleep</div>
     <div class="adv-prop">Contact naps</div>
-    <div class="adv-prop">Driving in the car</div>
-    <div class="adv-prop">Swinging arms</div>
-    <div class="adv-prop">Parent staying in room</div>
-    <div class="adv-prop">Comfort sucking</div>
-    <div class="adv-prop">iPad / screens</div>
-    <div class="adv-prop">Specific music</div>
-    <div class="adv-prop">Special pajamas</div>
-    <div class="adv-prop">Mom's shirt</div>
+    <div class="adv-prop">Car rides</div>
+    <div class="adv-prop">You in the room</div>
   </div>
-  <p>You're probably thinking: <em>"But Sam, it works. They go to sleep just fine. It's the wake-ups that are killing me."</em></p>
-  <p>Right. Watch what happens next.</p>
 
   <div class="adv-tag">7:50 PM</div>
   <h2>The First Wake-Up</h2>
-  <p>You've just sat down. Maybe you've had four bites of dinner. And the monitor lights up.</p>
-  <p>It hasn't even been an hour. How can they possibly be awake?</p>
-  <p>Here's how. All humans — babies included — cycle between deep and light sleep every 45 minutes to an hour. At the end of each cycle, your baby comes up into light sleep and slightly wakes. That part is completely normal. You do it too, and you don't remember it.</p>
-  <p>But your baby fell asleep in your arms, with milk, in motion. And they've surfaced in a still, dark crib with none of it. From their point of view, something is wrong. So they call for you to put it back.</p>
+  <p>You've had four bites of dinner and the monitor lights up. Every human cycles between deep and light sleep every 45 minutes to an hour. Your baby surfaces in a still, dark crib, and the arms, milk and motion are gone. So they call for you to put them back.</p>
   <div class="adv-highlight">
     <div class="label">The Rule</div>
-    <p><strong>When your baby wakes in the middle of the night, they will need — without exception — whatever prop put them to sleep in the first place.</strong></p>
-    <p>If that prop has anything to do with you (nursing, rocking, holding, your presence), then you are getting up every single sleep cycle. Every 45 minutes to an hour. All night long.</p>
+    <p><strong>When your baby wakes in the night, they need whatever put them to sleep in the first place.</strong> If that's you (nursing, rocking, holding), you're getting up every sleep cycle. All night long.</p>
   </div>
-  <p>That's <strong>Fire #1</strong>. It isn't hunger and it isn't a bad sleeper. It's a baby asking for the only way they know how to fall asleep.</p>
-  <p>You go in. You rock, or feed, or replace the pacifier. It works. And without meaning to, you've just reset the clock for the next cycle.</p>
 
   <div class="adv-tag">11:30 PM · 12:40 AM · 1:50 AM</div>
-  <h2>Again. And Again. And Again.</h2>
-  <p>Now the wake-ups start stacking. This is the stretch that breaks people.</p>
-  <p>You've probably wondered why some nights it's twice and other nights it's five times. Remember the overtired baby from 6:40 PM? This is where that bill comes due.</p>
-  <p>When a baby is overtired, the cortisol and adrenaline in their system cause them to <strong>more fully wake up between every single sleep cycle</strong> — instead of briefly surfacing and drifting back down. A well-rested baby might slide through a few of those light-sleep moments on their own. An overtired one hits every one of them like a speed bump.</p>
-  <p>That's <strong>Fire #2</strong>, and it's why your nights feel random. They're not random. They're a reflection of the day your baby just had: the wake windows, the nap that ran short, the bedtime that was twenty minutes off.</p>
-  <p>And look at how the two fires feed the same wake-up. Fire #2 makes your baby wake up fully. Fire #1 means that once they're awake, they need you to get back to sleep. Either one alone is hard. Together, you're up every cycle.</p>
-  <p>This is exactly why a wake window chart from Google lets you down. It doesn't know that your baby shows sleepy cues ten minutes earlier than average, or that their third nap is creating too much daytime sleep and tanking their nighttime pressure.</p>
+  <h2>Again. And Again.</h2>
+  <p>Remember the overtired baby from 6:40? This is where that bill comes due. Stress hormones make them <strong>wake up fully between every sleep cycle</strong>, and because they fell asleep with a prop, they need you every single time. Two fires, one wake-up, all night long.</p>
 
   <div class="adv-tag">3:00 AM</div>
   <h2>The Moment You Decide to Fix It</h2>
-  <p>Somewhere around the fourth wake-up, something in you snaps. You remember the course you bought, or the thing your sister-in-law said, and you decide: <em>tonight we're doing it. I'm not picking them up.</em></p>
-  <p>So you stand in the hallway while your baby screams. It pierces your heart. You can't think. Ten minutes feels like an hour. Your partner comes out and asks what you're doing, and now you're arguing in whispers at 3 AM.</p>
-  <p>Eventually you go in, because of course you do. You're a good parent. And you come away with two conclusions: sleep training is cruel, and it doesn't work for your baby.</p>
-  <p>Neither is true. What's true is that you picked the hardest possible moment to teach your baby anything. They're overtired, they're expecting their prop, and nothing about the day set them up to succeed.</p>
-  <p>That's <strong>Fire #3: fighting battles you can't win.</strong> Not all times of day are created equal.</p>
+  <p>Around the fourth wake-up you decide: <em>tonight we're not picking them up.</em> You stand in the hallway while they scream, your partner asks what you're doing, and eventually you go in. You conclude sleep training is cruel and doesn't work for your baby.</p>
+  <p>It wasn't your baby. You picked the hardest possible moment to teach anything. <strong>Not all times of day are created equal.</strong></p>
   <div class="adv-highlight">
     <div class="label">The Battle Plan Approach</div>
-    <p>Instead of trying to "sleep train" all day every day (which causes maximum crying and minimum results), the method I use gives you <strong>two specific daily moments</strong> where you give your baby a chance to fall asleep independently.</p>
-    <p>The rest of the day? You relax. You snuggle. You enjoy your baby. That's how it should be.</p>
-    <p>When you go into these two moments, your baby is already set up for success — wake windows are nailed, feeding is timed, sleep pressure is right. <strong>The result: minimal tears, maximum learning.</strong></p>
+    <p>Instead of "sleep training" all day, the method I use gives you <strong>two specific moments a day</strong> to let your baby practice falling asleep on their own. The rest of the day, you snuggle and enjoy your baby.</p>
+    <p>Because wake windows, feeds and sleep pressure are already set up, the result is <strong>minimal tears, maximum learning.</strong></p>
   </div>
-  <p>When it's done that way, it lasts a couple of days. It's brief. And every single parent I've worked with says the same thing afterward: their baby is happier — and their relationship with their baby is stronger — on the other side.</p>
 
   <div class="adv-tag">6:00 AM</div>
-  <h2>Morning — and What You Just Watched</h2>
-  <p>Your baby is up for the day. You've slept in pieces. Today's naps will be whatever they turn out to be, which sets up tonight's bedtime, which sets up tonight's wake-ups. The loop starts over.</p>
-  <p>Now rewind the night with me, because you just watched all three fires burn:</p>
+  <h2>What You Just Watched</h2>
   <div class="adv-highlight">
     <div class="label">One night, three fires</div>
-    <p><strong>6:40 PM — Fire #2.</strong> An overtired or undertired baby fights bedtime, and carries stress hormones into the night.</p>
-    <p><strong>7:00 PM — Fire #1.</strong> They fall asleep with a prop that involves you, so they need you again at the end of every sleep cycle.</p>
-    <p><strong>3:00 AM — Fire #3.</strong> You try to fix it at the one moment your baby can't possibly learn, and everyone ends up in tears.</p>
+    <p><strong>6:40 PM — Fire #2:</strong> overtired or undertired at bedtime.</p>
+    <p><strong>7:00 PM — Fire #1:</strong> a sleep prop they'll need again every cycle.</p>
+    <p><strong>3:00 AM — Fire #3:</strong> trying to teach sleep at the one moment they can't learn.</p>
   </div>
-  <p>Did you notice what's missing from that list? Everything you did between 7:50 PM and 6:00 AM. The rocking, the extra feeds, the pacifier runs — that was you surviving, and you did what any loving parent would do. <strong>But the causes were all in place before your baby's head touched the mattress.</strong></p>
-  <p>That's why nothing you try in the middle of the night sticks. And it's why the fix isn't a product, or a trick, or more willpower at 3 AM.</p>
-  <p>Put out all three fires, and your baby sleeps through the night. Miss even one, and nothing else matters — they'll keep waking up.</p>
-  <div class="adv-hr"></div>
-  <!-- ══════════════════════════════════════ -->
-  <!-- SECTION 3: THE SOLUTION CATEGORY       -->
-  <!-- ══════════════════════════════════════ -->
+  <p>Everything you did between 7:50 PM and 6:00 AM was survival. <strong>The causes were all in place before your baby's head touched the mattress.</strong> That's why nothing you try at 2 AM sticks.</p>
   <h2>So How Do You Actually Fix All Three?</h2>
-  <p>Pediatric sleep specialists recommend a comprehensive approach: remove unsustainable sleep props, regulate your baby's circadian rhythm and sleep pressure, and implement a structured method for teaching independent sleep — all simultaneously.</p>
-  <p>When all three fires are addressed together, results happen fast. Most babies see dramatic improvement within the first week.</p>
-  <p>The problem? This traditionally requires hiring a pediatric sleep consultant for weekly sessions at $150–$300/hour over 4–8 weeks — a total cost of $2,000–$5,000. And most consultants hand you a generic plan based on your baby's age range, not your baby specifically.</p>
-  <p>That's why most parents try the free or cheap route first: a $30 book, a $200 online course, TikTok advice, or asking ChatGPT. And that's understandable.</p>
-  <p>But there's a reason those approaches don't guarantee results. They give you an abundance of information — which isn't incorrect, it's just ineffective. Because not every action is created equal. You could be trying incredibly hard and still not move the needle because you're not focusing on the specific 1% of actions that matter for your baby.</p>
-  <div class="adv-pull">
-    <p>"Sleep training is not hard. But you need to know <strong>which actions actually move the needle forward</strong> to get your baby to sleep. The others may be giving decent information, but it's just ineffective — and that's why they can't guarantee results."</p>
-  </div>
-  <!-- ══════════════════════════════════════ -->
-  <!-- SECTION 4: INTRODUCE SAM + METHOD      -->
-  <!-- ══════════════════════════════════════ -->
+  <p>You put out all three fires at the same time. When you do, results come fast. Most babies improve dramatically within the first week.</p>
+  <p>Books, courses, TikTok and ChatGPT give you plenty of information. It isn't wrong. It just isn't about your baby, and not every action is created equal. That's why none of them can guarantee a result.</p>
   <h2>A Different Approach: Actually Sleeping</h2>
   <div class="adv-author-card">
     <img src="/m/img/sam-portrait.jpg" alt="Dr. Samantha Abrahamson, PharmD" width="240" height="300" loading="lazy">
@@ -390,12 +320,8 @@ hyrosHead.appendChild(hyrosScript);
       <p>Mom to Abe, who has slept 12 hours straight through the night every single night since week 10.</p>
     </div>
   </div>
-  <img src="/m/img/sam.jpg" alt="Dr. Samantha Abrahamson, PharmD, founder of Actually Sleeping" width="800" height="800" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin:4px 0 28px;">
-  <p>I built Actually Sleeping because I've been exactly where you are.</p>
-  <p>At week six, my husband and I were fighting daily. My baby would not sleep. So my husband hired a sleep consultant — a woman with five kids who all slept through the night by week eight. She knew something I didn't.</p>
-  <p>Within one week, my son went from waking every single hour to doing 8-hour stretches. The next week, 10 hours. By week three, 12 hours straight — every single night, like clockwork. It changed everything. My mood. My marriage. My ability to enjoy being a mom.</p>
-  <p>I believed in the method so deeply that I went and got certified in the same pediatric sleep consulting program. I wanted to bring it to as many families as possible — but done differently than anyone else.</p>
-  <p>Here's how Actually Sleeping works:</p>
+    <p>I built Actually Sleeping because I've been exactly where you are. At week six my son woke every single hour and my husband and I were fighting daily. We hired a sleep consultant. Within a week he was doing 8-hour stretches. By week three, 12 hours straight, every night.</p>
+  <p>I believed in the method so much that I got certified in the same pediatric sleep program. Here's how we do it differently:</p>
   <div class="adv-compare">
     <div class="adv-compare-row adv-compare-header">
       <div class="adv-compare-label"></div>
@@ -438,29 +364,15 @@ hyrosHead.appendChild(hyrosScript);
       <div class="adv-compare-yes">Limited number of families</div>
     </div>
   </div>
-  <p>We only work with a limited number of families at a time. Because I work directly with every family — evaluating their baby, building a custom plan (never more than 3 steps), and coaching them through every day until their baby sleeps.</p>
-  <p>We don't give you 20 hours of video content and wish you luck. We give you the 1% of actions that actually matter for your specific baby, and we walk beside you until it's done.</p>
-  <p><strong>The guarantee:</strong> Your baby will be sleeping through the night within 7–14 days. 95% of families see full sleep-throughs within the first week. If your baby isn't sleeping within 60 days, you get every penny back. We literally make zero money if we don't get you the result.</p>
-  <!-- ══════════════════════════════════════ -->
-  <!-- SECTION 5: SOCIAL PROOF                -->
-  <!-- ══════════════════════════════════════ -->
+  <p><strong>The guarantee:</strong> your baby sleeps through the night within 7–14 days. 95% of families see full sleep-throughs in the first week. If your baby isn't sleeping within 60 days, you get every penny back. We only take a limited number of families at a time, because I work with every one of them directly.</p>
   <h2>What Parents Are Saying</h2>
-  <div class="adv-count">
-    <b>700+</b>
-    <span>Babies sleeping &amp; counting</span>
-    <small>And not just one good night. We don't count a baby unless they've slept through 14+ nights straight, naps and all.</small>
+  <div class="feefo-proof" aria-label="Independently verified Feefo reviews, 5 out of 5">
+    <strong>700+ babies sleeping</strong>
+    <span class="feefo-wordmark">feefo<span class="feefo-loops"><i></i><i></i></span></span>
+    <span class="feefo-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+    <span class="feefo-score">5/5 Exceptional</span>
   </div>
-  <div class="feefo-proof" aria-label="Independently verified Feefo reviews with a 5 out of 5 service rating">
-    <div class="feefo-proof-copy">
-      <span class="feefo-check" aria-hidden="true">&#10003;</span>
-      <span><strong>Independently verified reviews</strong><small>Collected and verified by Feefo</small></span>
-    </div>
-    <div class="feefo-rating" aria-hidden="true">
-      <span class="feefo-wordmark">feefo<span class="feefo-loops"><i></i><i></i></span></span>
-      <span class="feefo-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-      <span class="feefo-score">5/5<small>EXCEPTIONAL</small></span>
-    </div>
-  </div>
+  <div class="adv-swipe" aria-label="Parent results, swipe sideways for more">
   <div class="adv-result">
     <div class="adv-result-head">
       <div><div class="adv-result-name">Alex G. &amp; Jade</div><div class="adv-result-meta">15 months · nursing to sleep every time for 14 months</div></div>
@@ -517,35 +429,18 @@ hyrosHead.appendChild(hyrosScript);
     </div>
     <div class="adv-result-quote">"After speaking with them one time and implementing what they taught me — <strong>we went from waking 3–5 times a night to not waking up at all.</strong> I never thought I would see the day. You will thank me later."</div>
   </div>
-  <div class="feefo-block">
-    <h3>Don't take our word for it</h3>
-    <p class="sub">Every review below was collected and verified by Feefo, an independent review company. We can't edit them or remove them.</p>
-    <div class="feefo-cap">
-      <div class="feefo-widget-shell">
-        <div id="feefo-service-review-widgetId" class="feefo-review-widget-service"></div>
-      </div>
-    </div>
-    <a class="feefo-all" href="https://www.feefo.com/en-US/reviews/actually-sleeping" target="_blank" rel="noopener">Read all verified reviews on Feefo &#8599;</a>
   </div>
+  <p class="adv-swipe-hint">Swipe for more &rarr;</p>
+  <div class="feefo-top"><feefo-service-carousel></feefo-service-carousel></div>
+  <a class="feefo-all" href="https://www.feefo.com/en-US/reviews/actually-sleeping" target="_blank" rel="noopener">Read all verified reviews on Feefo &#8599;</a>
   <div class="adv-hr"></div>
-  <!-- ══════════════════════════════════════ -->
-  <!-- SECTION 6: SOFT CTA                    -->
-  <!-- ══════════════════════════════════════ -->
   <h2>What to Do Next</h2>
-  <p>If your baby isn't sleeping through the night and you've tried other solutions that haven't worked long-term, it might be worth having a conversation.</p>
-  <p>We offer a free Sleep Game Plan consult — a real consultation (not a sales pitch) where we diagnose exactly what's keeping your baby awake and map out the fastest path to fix it.</p>
-  <p>On the consult, we'll evaluate your specific situation: your baby's age, current wake windows, bedtime routine, nap schedule, feeding patterns, and what you've already tried. Then we'll tell you exactly which of the three fires are burning and what to do about them.</p>
-  <p>If we have a spot open and it's a perfect fit, we'll show you what working with us looks like. If it's not a fit, that's completely fine — you'll still leave the consult understanding your baby's sleep better than 99% of parents.</p>
+  <p>If your baby isn't sleeping through the night and nothing has stuck, book a free Sleep Game Plan consult. It's a real consultation, not a sales pitch. We'll look at your baby's age, wake windows, bedtime, naps and feeds, and tell you exactly which fires are burning and what to do about them.</p>
   <div class="adv-partner">
     <div class="emoji">👫</div>
-    <h4>Important: Bring Your Partner to the Consult</h4>
-    <p>Two parents running the same playbook = faster results and fewer late-night arguments. Even if they're skeptical — <em>especially</em> if they're skeptical — have them read this article and join the consult. <strong>Babies sleep faster when both parents are aligned.</strong></p>
-    <div class="note">Single parents — you're good. No changes needed.</div>
-  </div>
-  <p>Here's the reality: you're going to spend time and energy trying to fix this problem anyway. You'll either keep trying free advice that treats symptoms, eventually pay thousands for professional help, or have one conversation that gives you clarity and a real path forward.</p>
-  <div class="adv-highlight">
-    <p><strong>Worst case:</strong> You have a free conversation and walk away with more understanding of your baby's sleep than months of Googling gave you.</p>
-    <p><strong>Best case:</strong> This is the consult that changes everything — your baby sleeps through the night within days, and your whole family is happier on the other side.</p>
+    <h4>Bring Your Partner to the Consult</h4>
+    <p>Two parents running the same playbook means faster results and fewer 3 AM arguments. <strong>Babies sleep faster when both parents are aligned.</strong></p>
+    <div class="note">Single parents, you're good. No changes needed.</div>
   </div>
   <div class="adv-cta-box">
     <h3>Book Your Free Sleep Game Plan Consult</h3>
@@ -553,7 +448,6 @@ hyrosHead.appendChild(hyrosScript);
     <a href="https://27uox5zmhva.typeform.com/to/tNALmTdl#page_source=quiz-3-fires" class="adv-cta-btn">BOOK YOUR FREE CONSULT →</a>
     <div class="adv-cta-note">Free · No pressure · <strong>Both parents should join</strong></div>
   </div>
-  <p style="text-align:center;font-size:14px;color:#999;margin-top:20px;">You don't need to scroll anymore. You don't need to Google anymore. You don't need to ask ChatGPT. You just need to book the consult.</p>
   <!-- ── FOOTER ── -->
   <div class="adv-footer">
     <img src="https://www.actuallysleeping.com/hosted/images/65/a53d37c45a481786cd5da2aaf4a8d5/new-logo-AS-1.png" alt="Actually Sleeping" style="max-width:160px;margin:0 auto 14px;display:block;">
@@ -562,7 +456,6 @@ hyrosHead.appendChild(hyrosScript);
 </div>
 
 <script type="text/javascript" src="https://api.feefo.com/api/javascript/actually-sleeping" async></script>
-<script>(function(){try{var c=document.querySelector('.feefo-cap');if(!c)return;var sh=c.querySelector('.feefo-widget-shell');if(!sh)return;sh.addEventListener('scroll',function(){c.classList.toggle('scrolled',sh.scrollTop>60);},{passive:true});}catch(e){}})();</script>
 <!-- as-embed-survey -->
 <script>
 document.addEventListener('click',function(e){
