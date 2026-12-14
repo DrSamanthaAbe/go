@@ -230,6 +230,25 @@ hyrosHead.appendChild(hyrosScript);
 .feefo-peek:after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none;}
 #feefo-service-review-widgetId{width:100%;}
 .feefo-all{display:inline-block;margin:0 0 8px;font-size:13px;font-weight:800;color:#8a6500;text-decoration:underline;text-underline-offset:3px}
+/* ── Verified reviews (Feefo data, our own slider) ── */
+.fv-head{background:#fffbea;border:1px solid rgba(201,162,75,.45);border-radius:16px;padding:16px 16px 14px;text-align:center;margin:0 0 14px;}
+.fv-big{font-size:17px;color:#14110d;}
+.fv-big b{font-size:28px;font-family:'Playfair Display',serif;margin:0 2px;}
+.fv-stars{color:#f5b800;letter-spacing:1px;}
+.fv-count{font-size:15px;color:#333;margin-top:2px;}
+.fv-count b{font-size:17px;color:#111;}
+.fv-brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:10px;font-size:12px;line-height:1.4;color:#666;text-align:left;}
+.fv-brand .feefo-wordmark{flex:0 0 auto;}
+.fv-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 12px;overscroll-behavior-x:contain;}
+.fv-card{flex:0 0 82%;max-width:330px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #e8e3d6;border-radius:14px;padding:16px;text-decoration:none;color:#333;box-shadow:0 3px 12px rgba(20,17,13,.05);}
+.fv-title{font-weight:800;font-size:15.5px;line-height:1.3;color:#111;}
+.fv-text{font-size:14.5px;line-height:1.55;color:#444;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;}
+.fv-card.open .fv-text{display:block;-webkit-line-clamp:unset;}
+.fv-text:after{content:'';}
+.fv-more{font-size:12.5px;font-weight:800;color:#8a6500;}
+.fv-card.open .fv-more{display:none;}
+.fv-who{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:700;color:#111;}
+.fv-ver{font-size:11.5px;font-weight:700;color:#1d6b46;}
 /* ── Time / myth labels ── */
 .adv-tag{display:inline-block;margin:34px 0 0;padding:5px 13px;border-radius:999px;background:#111;color:#fff;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
 .adv .adv-tag + h2{margin-top:10px;}
@@ -357,73 +376,143 @@ hyrosHead.appendChild(hyrosScript);
   </div>
   <p><strong>The guarantee:</strong> your baby sleeps through the night within 7–14 days. 95% of families see full sleep-throughs in the first week. If your baby isn't sleeping within 60 days, you get every penny back. We only take a limited number of families at a time, because I work with every one of them directly.</p>
   <h2>What Parents Are Saying</h2>
-  <div class="feefo-proof" aria-label="Independently verified Feefo reviews, 5 out of 5">
-    <strong>700+ babies sleeping</strong>
-    <span class="feefo-wordmark">feefo<span class="feefo-loops"><i></i><i></i></span></span>
-    <span class="feefo-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-    <span class="feefo-score">5/5 Exceptional</span>
+  <div class="fv-head">
+    <div class="fv-big"><span class="fv-stars">★★★★★</span> <b>5.0</b> out of 5</div>
+    <div class="fv-count">from <b id="fvCount">73</b> independently verified reviews</div>
+    <div class="fv-brand"><span class="feefo-wordmark">feefo<span class="feefo-loops"><i></i><i></i></span></span><span>Feefo is an independent review company. Only real, paying families can leave a review, and we can't edit or delete them.</span></div>
   </div>
-  <div class="adv-swipe" aria-label="Parent results, swipe sideways for more">
-  <div class="adv-result">
-    <div class="adv-result-head">
-      <div><div class="adv-result-name">Alex G. &amp; Jade</div><div class="adv-result-meta">15 months · nursing to sleep every time for 14 months</div></div>
-      <div class="adv-result-chip">1 Night</div>
+  <div class="fv-row" id="fvRow" aria-label="Verified reviews, swipe sideways for more">
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6abbc108e4b0e78590396158/customer-review-you-wont-regret-this-i-promise">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">You won&#x27;t regret this! I promise.</div>
+      <div class="fv-text">Caleb slept through on the very first night of starting this program. Before that, I was so over not being able to sleep, eat, shower, go to the shops, or even just get some washing done without my baby crying hysterically. I thought I was just a horrible mother who couldn&#x27;t satisfy my baby or help him regulate, because I couldn&#x27;t regulate myself on no sleep and a poor diet. This was the only course that guaranteed to get my baby sleeping within a few nights, regardless of his age. They promised to actually be there to help me in real time, not just hand me a generic plan with no check-ins. They offered real people to support real problems. Life now is amazing, and it has returned to normal. Not only can I do everything around the house and get out to the shops, but I can get back to my hobbies like baking, gardening, and going to the gym. Little Caleb loves every bit of it just as much as I do, no crying, just lots of smiles and giggles. Life is good and I&#x27;m loving motherhood for the first time, watching my little man grow and develop. I would recommend Actually Sleeping 100%. I want every parent to enjoy their baby as much as I do now, and to have enough sleep and time to themselves once bub goes to bed for the night.</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Marly · AUS</span><span class="fv-ver">✓ Verified by Feefo · Oct 2026</span></div>
     </div>
-    <div class="adv-result-quote">"By the second night she fell asleep on her own within minutes. <strong>She's been sleeping through the night ever since.</strong> My relationship has been better, our moods have been better — when everyone's getting proper sleep, LIFE is better. I would recommend to any new parent."</div>
-  </div>
-  <div class="adv-result">
-    <div class="adv-result-head">
-      <div><div class="adv-result-name">Abbey V. &amp; Jaxson</div><div class="adv-result-meta">6 months · constant night waking</div></div>
-      <div class="adv-result-chip">2 Days</div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6a6a3bc4e4b0a7b3a3325f06/customer-review-truly-changed-our-lives">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">Truly Changed Our Lives!</div>
+      <div class="fv-text">We were sleeping through the night by the fourth or fifth night! Before that, we needed serious help. Our entire house was falling apart because our little one wasn&#x27;t sleeping. We tried reading all the books, asking ChatGPT, anything we thought would help, and when we finally hit our breaking point we knew we needed professionals. Life is so beautiful now that we have the skills to help our baby sleep, and we have so much more energy to enjoy being first time parents. 1000 percent would recommend Actually Sleeping, it truly changed our lives</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Vanessa</span><span class="fv-ver">✓ Verified by Feefo · Jul 2026</span></div>
     </div>
-    <div class="adv-result-quote">"You didn't say you <em>hope</em> this would work — you said <strong>GUARANTEE</strong>. And no one else can promise that and deliver. Jaxson sleeps through the night now and I am also able to have time to myself at night and feel more like myself — it's lovely."</div>
-  </div>
-  <div class="adv-result">
-    <div class="adv-result-head">
-      <div><div class="adv-result-name">Mel H. &amp; Matteo</div><div class="adv-result-meta">18 months · lost hope in sleep training</div></div>
-      <div class="adv-result-chip">3 Nights</div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6ae09e40e4b0708c8b9bf50b/customer-review-he-was-sleeping-through-the-night-after-the-first-night">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">He was sleeping through the night after the first night!</div>
+      <div class="fv-text">He was sleeping through the night after the first night! I signed up to finally get consistent sleep for our baby and for us as parents. I found Actually Sleeping through an extensive search and exploring reviews, and I loved the confidence that Samantha had for my son to be completely sleep trained in less than 2 weeks. It’s been bliss! My son is such a different baby after really getting a good night’s sleep with consistent naps. I have already recommended Actually Sleeping to a few friends who have a newborn and are struggling with sleep.</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Taylor · USA</span><span class="fv-ver">✓ Verified by Feefo · Oct 2026</span></div>
     </div>
-    <div class="adv-result-quote">"I had lost hope because no other methods worked for my toddler. <strong>It only took three nights for him to go to bed by himself, no crying, awake.</strong> It was easy to follow and I didn't have to leave my baby crying for a crazy amount of time. Life is so much easier and happier now."</div>
-  </div>
-  <div class="adv-result">
-    <div class="adv-result-head">
-      <div><div class="adv-result-name">Annie</div><div class="adv-result-meta">Baby #4 · waking every 90 min for 6 months</div></div>
-      <div class="adv-result-chip">1 Day</div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6a67981de4b0afc5b026304f/customer-review-i-have-2-sleeping-children">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">I have 2 sleeping children!</div>
+      <div class="fv-text">He slept through the night on night 2! I had tried before with an online program and the process was awful, so this time I wanted someone fully involved in the whole experience. What sold me was the guarantee, the time frame, and the method with the least overall tears possible, especially after doing a DIY sleep plan and course before that was just awful. Life now is amazing. I have two sleeping children, 2 years and 5 months, I&#x27;m back in my own bed with my hubby sleeping full nights. He&#x27;s so much happier, I&#x27;m happier, and I&#x27;m able to show up fully for our family in a much better way. Would I recommend it? Already have.</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Kate · USA</span><span class="fv-ver">✓ Verified by Feefo · Jul 2026</span></div>
     </div>
-    <div class="adv-result-quote">"I got my first three kids sleeping by 8 weeks — thought I was an expert. <strong>Baby #4 destroyed me.</strong> One day with Actually Sleeping and the constant wakings were gone. Now she sleeps 11–12 hours straight. I was wrong about everything I thought I knew."</div>
-  </div>
-  <div class="adv-result">
-    <div class="adv-result-head">
-      <div><div class="adv-result-name">Jenna</div><div class="adv-result-meta">Started at 4 weeks old</div></div>
-      <div class="adv-result-chip">Week 8</div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6a7c80bae4b089126501328e/customer-review-no-more-struggles">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">No more struggles!</div>
+      <div class="fv-text">It took 3 nights! We came in wanting to get her sleeping in her crib  and through the night, and we found you through a recommendation. Sleep is priceless. No more struggles getting her into her crib for a nap or at night. Would I recommend it? Absolutely. Actually sleeping is guarantee.</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Ariella</span><span class="fv-ver">✓ Verified by Feefo · Aug 2026</span></div>
     </div>
-    <div class="adv-result-quote">"Our daughter has slept 11–12 hours straight every night since 8 weeks old. We started laying the foundation at just 4 weeks. <strong>Best decision we ever made.</strong> We have a perfectly sleeping baby and one very happy, high-functioning mama."</div>
-  </div>
-  <div class="adv-result">
-    <div class="adv-result-head">
-      <div><div class="adv-result-name">Andrea &amp; Claire</div><div class="adv-result-meta">17 months · waking every 45 min to 2 hrs</div></div>
-      <div class="adv-result-chip">6 Days</div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6ac66d45e4b0910ab3f32335/customer-review-life-is-so-much-better">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">Life is so much better!</div>
+      <div class="fv-text">It took about three to four days for my baby to sleep through the night. I came to Actually Sleeping to help her sleep through without needing to be rocked or fed to sleep. I had tried other options, ChatGPT and even a friend who&#x27;s a sleep consultant, but the suggestions just weren&#x27;t working and I was getting frustrated. Life now is so much better. We&#x27;re both getting much better sleep and we&#x27;re much happier. I would absolutely recommend Actually Sleeping. Sam has the knowledge and the encouragement to get your baby sleeping and to motivate you through the rough patches.</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Ashley · USA</span><span class="fv-ver">✓ Verified by Feefo · Oct 2026</span></div>
     </div>
-    <div class="adv-result-quote">"10–11 months of waking every 45 minutes. Night 1 was a 2-hour protest — but I could see her learning. Nights 4–6, zero protest. <strong>Claire now sleeps 8 PM to 6:30 AM straight through.</strong> If you want to restore peace to your home — it is worth every penny. They will help you."</div>
-  </div>
-  <div class="adv-result">
-    <div class="adv-result-head">
-      <div><div class="adv-result-name">Dorothy</div><div class="adv-result-meta">Single mom · baby never slept since birth</div></div>
-      <div class="adv-result-chip">Days</div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6ac66ba9e4b0f471c2cf4150/customer-review-more-than-a-sleep-plan-customized-support-every-step-of-the-way">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">More than a sleep plan - Customized support every step of the way!!</div>
+      <div class="fv-text">Our son was 20 months old when we started the Actually Sleeping program. Before then, we walked and rocked him to sleep, and it was becoming more and more difficult. Once he finally fell asleep, he often woke up several times during the night and needed us to help him fall asleep again. Sometimes he would become so upset and nothing seemed to calm him down.  On those nights, one of us would end up sleeping with him on the couch for a couple of hours before transferring him back to his crib.
+
+After doing this for about a year and a half, we were exhausted and had tried everything we could think of. There were days when I even had to call out of work because I was so tired that I didn’t feel safe driving. I had tried other sleep courses and videos, which helped us prepare his room, but we needed more guidance to help him learn to fall asleep independently.
+
+When I came across Actually Sleeping on Instagram, we decided to give it a try. It was a significant financial commitment for us, but we needed help.
+Samantha is incredibly knowledgeable, and she created a plan specifically for our son. I’m not going to sugarcoat it: the training was HARD! We learned just how strong-willed our son is and how much he relied on our presence to fall asleep. He would stand for hours, waiting for us to come in and place a hand on him so he could lie down. As soon as we left, he would stand up and cry again.
+
+For three difficult nights, we followed Samantha’s guidance. Each night taught us something new about our son, and she adjusted our approach based on what happened. After those first few nights, we felt lost—but Samantha still had a plan. She suggested taking three nights off to rest: rock him to sleep, do contact naps, and help everyone get some sleep before restarting on Monday. We felt so relieved, and that break meant a lot to us.
+
+My husband and I were nervous to start again, but we felt prepared and knew what to do. The first night still took hours for our son to lay down on his own, but he finally did it and fell asleep on his own. The next night, he lay down and fell asleep within 30 minutes. The night after that, it took just eight minutes! We were amazed by his ability to learn so quickly once he realized he could lay down on his own.  Although our sleep training journey took hard work from all of us, we felt fully supported by Samantha throughout the process. She always had a customized plan based on what our son showed us the night before. When he graduated from the program, it felt like a huge accomplishment—for him and for our whole family!
+
+Samantha has continued to be a wonderful support during the maintenance phase, helping us fine-tune his sleep, navigate illness, and adjust naps when we’re away from home. Knowing we can also reach out for guidance as we prepare for holiday travel is such a comfort.
+
+We are so grateful that I came across the Actually Sleeping Instagram ad and that we had the opportunity to work with Samantha. The process was challenging, but her knowledge, flexibility, and steady support made such a difference. We can&#x27;t thank her enough!!!</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Nadeene · USA</span><span class="fv-ver">✓ Verified by Feefo · Oct 2026</span></div>
     </div>
-    <div class="adv-result-quote">"She had never really slept since she was born. <strong>Within a couple days, she was sleeping 6–7 hour stretches.</strong> I'm a single mom — doing everything alone was getting really hard. Now we're regulated, in a routine, and life is finally fun as a mom."</div>
-  </div>
-  <div class="adv-result">
-    <div class="adv-result-head">
-      <div><div class="adv-result-name">Jenny</div><div class="adv-result-meta">30 · Charleston</div></div>
-      <div class="adv-result-chip">1 Consult</div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6ae09f2ce4b090a64ba7e063/customer-review-if-you-want-to-enjoy-your-baby-and-your-life-again-this-is-the-only-way">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">If you want to enjoy your baby and your life again - this is the only way.</div>
+      <div class="fv-text">After the first night she started sleeping through the night basically. Before this, we were still waking one hour after bedtime and every 2-4 hours throughout the night. I watched so many of your videos and testimonials that I was positive you were the right fit for us. It’s been amazing! I have my life back with my husband and couldn’t have asked for anything else. I would recommend Actually Sleeping one million times over. Being sleep deprived as a full-time working mom is miserable. If you want to enjoy your baby and your life again - this is the only way!</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Alyssa · USA</span><span class="fv-ver">✓ Verified by Feefo · Oct 2026</span></div>
     </div>
-    <div class="adv-result-quote">"After speaking with them one time and implementing what they taught me — <strong>we went from waking 3–5 times a night to not waking up at all.</strong> I never thought I would see the day. You will thank me later."</div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6adb59e9e4b0e19bd6320009/customer-review-im-a-better-mom-for-my-son">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">I’m a better mom for my son</div>
+      <div class="fv-text">I joined Actually Sleeping because I had no balance. My days were not planned. My son was on me 24/7, because he didn’t know how to sleep or be on his own. I needed help. I tried ChatGPT, but I also know it’s AI. I couldn’t fully trust its advice when it comes to my son. It took until the 4th night to see results. I’m able to show up in a different way for my son, and I can get tasks around the house done more easily. I would recommend Actually Sleeping to a friend, because I’m a better mom for my son.</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Abreal · USA</span><span class="fv-ver">✓ Verified by Feefo · Oct 2026</span></div>
+    </div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6ae0a000e4b0c26b162f4aaf/customer-review-i-would-recommend-actually-sleeping-because-it-works-and-it-works-quickly">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">I would recommend Actually Sleeping because it works and it works quickly!</div>
+      <div class="fv-text">I was getting 3 hours of broken sleep a night and that was with my husband’s help. Baby was waking every hour and would only sleep if he was being held. My husband was about to leave for a 4 week work trip and I was terrified. After trying different sleep sacks, pacifiers, lotions, and all the other fads, I was desperate for something that would work quickly. I had seen the ads on Facebook multiple times and saw the 100% guarantee and other client reviews and knew it was our next step. I am actually getting 8 hours of sleep a night now, something that hasn’t happened since my first trimester of my pregnancy! I have time for myself at the end of the day and can reset my home and mind! Yes, I would recommend Actually Sleeping, and I already have, because it works and it works quickly! Plus, I really like the support we get from Sam and how she walks us through every scenario.</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Alyssa · USA</span><span class="fv-ver">✓ Verified by Feefo · Oct 2026</span></div>
+    </div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6a175d93e4b0ee0b7e9ec66a/customer-review-now-i-can-actually-plan-my-morning">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">Now I Can Actually Plan My Morning!</div>
+      <div class="fv-text">My baby was having a hard time sleeping through the night.
+Something about it spoke to both my husband and I. 
+It was amazing!!! I can actually plan my mornings now!</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Liza Cornejo · USA</span><span class="fv-ver">✓ Verified by Feefo · May 2026</span></div>
+    </div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6a1f13d5e4b071de48d3e1db/customer-review-we-got-our-lives-back">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">We Got Our Lives Back!</div>
+      <div class="fv-text">We joined Actually Sleeping because our newborn son was not sleeping (day or night!)! It was impacting his overall quality of life because he was so unhappy to be so overtired.
+
+The money-back guarantee from Actually Sleeping was key because it makes it so the team is really invested in helping you. 
+
+Our lives now? Truly a night and day difference... after just 2-3 nights! We have our lives back as parents and Myles can enjoy being part of our world with us!
+
+I would 100% recommend Actually Sleeping. Samantha and the team were invaluable to helping us get on track with our newborn. We’re all sleeping and overall so much happier. Samantha was really there to help us work through any issues or questions we had throughout our time working with her.</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Elena M</span><span class="fv-ver">✓ Verified by Feefo · Jun 2026</span></div>
+    </div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6a1f2af1e4b04af37de8ce2b/customer-review-i-dont-know-what-to-do-with-my-extra-time">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">I don’t know what to do with my extra time!</div>
+      <div class="fv-text">Why did you join Actually Sleeping?: I couldn’t break the cycle of co-sleeping on my own and I knew it wasn’t something that we wanted to do long-term.
+Why did you choose us?: The testimonies speak for themselves. I just knew that this method will work for us.
+How long until baby slept through the night?: Night 1!!!!!
+How is life now?: Amazing! I don’t know what to do with my extra time.</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Amber · USA</span><span class="fv-ver">✓ Verified by Feefo · Jun 2026</span></div>
+    </div>
+    <div class="fv-card" data-u="https://www.feefo.com/en-US/reviews/actually-sleeping/6a1f3473e4b0aac68f5c36ef/customer-review-it-is-truly-life-changing">
+      <div class="fv-stars">★★★★★</div>
+      <div class="fv-title">It is truly life changing</div>
+      <div class="fv-text">Why did you choose us?: Tried the book, chat and I were not getting along 😂 those things weren’t helpful in the middle of the night because they weren’t tailored to us. They didn’t give me the tools and confidence I needed to know what to do in the moment.
+
+How long until baby slept through the night?: Around a week minus a few little wakings from sickness
+
+How is life now?: Amazing!! It is truly life changing. We’re on a schedule which allows us to have a life and we are ALL happier since we started sleeping.
+
+Would you recommend Actually Sleeping?: Yes. To every friend every time. Sleep is priceless and so important! No new mom should have to struggle alone.</div>
+      <div class="fv-more">Tap to read more</div>
+      <div class="fv-who"><span>Kayleigh · USA</span><span class="fv-ver">✓ Verified by Feefo · Jun 2026</span></div>
+    </div>
   </div>
-  </div>
-  <p class="adv-swipe-hint">Swipe for more &rarr;</p>
-  <div class="feefo-peek"><div id="feefo-service-review-widgetId" class="feefo-review-widget-service"></div></div>
-  <a class="feefo-all" href="https://www.feefo.com/en-US/reviews/actually-sleeping" target="_blank" rel="noopener">Read all verified reviews on Feefo &#8599;</a>
+  <p class="adv-swipe-hint">Swipe for more reviews &rarr;</p>
+  <a class="feefo-all" href="https://www.feefo.com/en-US/reviews/actually-sleeping" target="_blank" rel="noopener">See all <span id="fvCount2">73</span> reviews on Feefo &#8599;</a>
   <div class="adv-hr"></div>
   <h2>What to Do Next</h2>
   <p>If your baby isn't sleeping through the night and nothing has stuck, book a free Sleep Game Plan consult. It's a real consultation, not a sales pitch. We'll look at your baby's age, wake windows, bedtime, naps and feeds, and tell you exactly which fires are burning and what to do about them.</p>
@@ -446,7 +535,24 @@ hyrosHead.appendChild(hyrosScript);
   </div>
 </div>
 
-<script type="text/javascript" src="https://api.feefo.com/api/javascript/actually-sleeping" async></script>
+<script>
+(function(){
+  var row=document.getElementById('fvRow'); if(!row||!window.fetch) return;
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+  fetch('https://api.feefo.com/api/10/reviews/service?merchant_identifier=actually-sleeping&page_size=100&sort=-updated_date')
+  .then(function(r){return r.json();}).then(function(j){
+    var n=j&&j.summary&&j.summary.meta&&j.summary.meta.count; if(n){document.getElementById('fvCount').textContent=n;document.getElementById('fvCount2').textContent=n;}
+    var shown={}; [].forEach.call(row.querySelectorAll('.fv-card'),function(a){shown[a.getAttribute('data-u')]=1;});
+    var add=(j.reviews||[]).filter(function(x){var s=x.service||{};return !shown[x.url]&&s.review&&s.review.length>80&&s.rating&&s.rating.rating===5;});
+    add.forEach(function(x){var s=x.service,c=x.customer||{},d=(s.created_at||'').slice(0,10).split('-');
+      var a=document.createElement('div');a.className='fv-card';a.setAttribute('data-u',x.url);
+      a.innerHTML='<div class="fv-stars">★★★★★</div><div class="fv-title">'+esc(s.title)+'</div><div class="fv-text">'+esc(s.review)+'</div><div class="fv-more">Tap to read more</div><div class="fv-who"><span>'+esc(c.display_name||'Verified customer')+(c.display_location?' · '+esc(c.display_location):'')+'</span><span class="fv-ver">✓ Verified by Feefo'+(d[1]?' · '+M[+d[1]-1]+' '+d[0]:'')+'</span></div>';
+      row.appendChild(a);});
+  }).catch(function(){});
+  row.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.fv-card');if(c)c.classList.toggle('open');});
+})();
+</script>
 <!-- as-embed-survey -->
 <script>
 document.addEventListener('click',function(e){
