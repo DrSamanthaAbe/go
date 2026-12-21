@@ -189,8 +189,8 @@ try {
     const box = document.getElementById('incl'), mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
     const by = mk('p', 'by', 'Actually Sleeping');
     box.appendChild(by); box.appendChild(mk('h2', null, pk.n)); box.appendChild(mk('p', 'tag', pk.t));
-    pk.g.forEach(([head, items]) => { box.appendChild(mk('h3', null, head)); const ul = mk('ul'); items.forEach(i => ul.appendChild(mk('li', null, i))); box.appendChild(ul); });
-    (pk.f || []).forEach(t => box.appendChild(mk('p', 'fine', t)));
+    /* One plain list of features. No section headings and no notes, so the card never names another program. */
+    const ul = mk('ul'); pk.g.forEach(([head, items]) => items.forEach(i => ul.appendChild(mk('li', null, i)))); box.appendChild(ul);
     box.hidden = false; document.getElementById('page').classList.add('has-incl');
   }
 } catch (e) {}
