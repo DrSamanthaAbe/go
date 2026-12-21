@@ -75,6 +75,16 @@ h1 em{font-style:italic;color:var(--gold-deep)}
 .assure li{padding:7px 0 7px 26px;position:relative;border-top:1px solid rgba(20,17,13,.07)}
 .assure li:first-child{border-top:0}
 .assure li::before{content:"";position:absolute;left:4px;top:13px;width:9px;height:5px;border-left:2px solid var(--gold-deep);border-bottom:2px solid var(--gold-deep);transform:rotate(-45deg)}
+.incl{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 20px 16px;box-shadow:0 18px 40px -24px rgba(20,17,13,.35);text-align:left}
+.incl .by{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;font-weight:500;margin:0 0 8px}
+.incl h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(23px,5.6vw,29px);line-height:1.15;margin:0 0 4px}
+.incl .tag{color:var(--soft);margin:0 0 12px;font-size:15.5px}
+.incl h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;font-size:14px;color:var(--gold-deep);margin:12px 0 2px}
+.incl ul{list-style:none;margin:0;padding:0;font-size:15.5px;color:var(--ink)}
+.incl li{padding:6px 0 6px 26px;position:relative;border-top:1px solid rgba(20,17,13,.07)}
+.incl ul li:first-child{border-top:0}
+.incl li::before{content:"";position:absolute;left:4px;top:12px;width:9px;height:5px;border-left:2px solid var(--gold-deep);border-bottom:2px solid var(--gold-deep);transform:rotate(-45deg)}
+.incl .fine{color:var(--soft);font-size:13.5px;margin:10px 0 0}
 .proof{text-align:center}
 .count{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(46px,11vw,64px);line-height:1;color:var(--gold-deep)}
 .count-label{color:var(--soft);font-weight:500;margin-top:4px}
@@ -91,6 +101,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
 @media (min-width:920px){
   .page{grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:26px 44px;padding:38px 28px 56px;align-items:start}
   .proof{grid-column:1;grid-row:1;text-align:left}
+  .page.has-incl{grid-template-rows:auto 1fr}
+  .has-incl .incl{grid-column:1;grid-row:1}
+  .has-incl .proof{grid-row:2}
+  .has-incl .side{grid-row:1 / span 2}
   .proof p{margin-left:0}
   .sam{justify-content:flex-start}
   .side{grid-column:2;grid-row:1;position:sticky;top:24px}
@@ -98,7 +112,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
 </style>
 </head>
 <body>
-<div class="page">
+<div class="page" id="page">
+  <section class="incl" id="incl" hidden aria-label="What is included"></section>
   <div class="side">
     <p class="strip">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -132,6 +147,54 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
 <script type="module">
 const d = window.AS_PAY || {};
 if (d.w === 'i') { document.getElementById('gdot').hidden = true; document.getElementById('gtxt').hidden = true; }
+/* What is included. The closer's link carries a short package code as k. Each list below is copied from that
+   package's description on the normal Whop checkout page, so the buyer sees the same breakdown here.
+   No code, or a code this page does not know: no card, and the checkout looks the way it always has. */
+const PKG = {
+  asp: { n: 'The Actually Sleeping Program', t: 'Sleeping through the night in 14 days, or you don\u2019t pay.',
+    g: [['Done with you, step by step', ['The 1% Onboarding Diagnostic', 'Custom Sleep Plan (Built for Your Baby)', '7-Day Baby Sleep Bootcamp',
+      '40 Hours of Rapid Fire Slack Support a week', 'Real-Time Sleep Tracking & Adjustments', '3 Months of Sleep Insurance FREE',
+      '8-12 hours overnight within 14 days or 100% money back']]] },
+  scm: { n: 'Sleep Certified Mom', t: 'Your baby sleeping, forever, guaranteed.',
+    g: [['Everything in the Actually Sleeping Program', ['The 1% Onboarding Diagnostic', 'Custom Sleep Plan Built for Your Baby', '7-Day Baby Sleep Bootcamp',
+      '40 Hours of Rapid Fire Slack Support a week (Mon\u2013Fri)', 'Real-Time Sleep Tracking & Adjustments']],
+      ['Plus', ['The Full Method, Taught to You', 'Partner Coaching (Both Parents Trained)', 'Lifetime Coverage for This Baby',
+      'Naps & Wake-Ups Guaranteed. No clock. We don\u2019t stop until they\u2019re solid.', 'Toddler Transition Coverage (Crib-to-Bed & Beyond)',
+      'Lifetime Sleep Insurance Included', '8-12 Hours Overnight Within 14 Days or 100% Money Back']]] },
+  scf: { n: 'Sleep Certified Family', t: 'Every baby sleeping, forever, guaranteed.',
+    g: [['Everything in Sleep Certified Mom', ['The 1% Onboarding Diagnostic', 'Custom Sleep Plan Built for Your Baby', '7-Day Baby Sleep Bootcamp',
+      'Real-Time Sleep Tracking & Adjustments', 'The Full Method, Taught to You', 'Partner Coaching (Both Parents Trained)',
+      'Naps & Wake-Ups Guaranteed. No clock. We don\u2019t stop until they\u2019re solid.', 'Toddler Transition Coverage (Crib-to-Bed & Beyond)',
+      'Lifetime Sleep Insurance Included']],
+      ['Plus', ['Every Future Baby Covered FREE, Forever', '7-Day-a-Week Coaching (Not Just Mon\u2013Fri)', 'Night 1 Starts Within 24 Hours, Any Day',
+      '8-12 Hours Overnight Within 14 Days or 100% Money Back']]] },
+  d30: { n: 'The 30-Day Lock-In', t: 'Your baby sleeping in 14 days or you don\u2019t pay.',
+    g: [['The complete Actually Sleeping method, for 30 days', ['The 1% Onboarding Diagnostic', 'Custom Sleep Plan Built for Your Baby', '7-Day Baby Sleep Bootcamp',
+      'Rapid Fire Slack Support Through Day 30', 'Real-Time Sleep Tracking & Adjustments', 'Habit Lock-In Support (Days 15\u201330)',
+      '8-12 Hours Overnight Within 14 Days or 100% Money Back']]],
+    f: ['The guarantee: your baby sleeps through the night (8-12 hours) within 14 days, or you don\u2019t pay. Includes support through day 30.',
+      'Upgrade anytime: every dollar you pay today counts toward the full Actually Sleeping Program for your entire 30 days.'] },
+  d14: { n: 'The 14-Day Sprint', t: 'Your baby sleeps through the night in 14 days, or you don\u2019t pay.',
+    g: [['The complete Actually Sleeping method, for 14 days', ['The 1% Onboarding Diagnostic', 'Custom Sleep Plan Built for Your Baby', '7-Day Baby Sleep Bootcamp',
+      'Rapid Fire Slack Support Through Day 14', 'Real-Time Sleep Tracking & Adjustments', '8-12 Hours Overnight Within 14 Days or 100% Money Back']]],
+    f: ['The guarantee: your baby sleeps through the night (8-12 hours) within 14 days, or you don\u2019t pay. Includes support through day 14.',
+      'Upgrade anytime: every dollar you pay today counts toward the full Actually Sleeping Program for your entire 14 days.'] },
+  ins: { n: 'Sleep Insurance', t: 'Ongoing protection after graduation.',
+    g: [['Your sleep team on call', ['Sleep Regressions Covered', 'Sickness & Travel Recovery', 'Nap Transitions', 'Crib-to-Bed & Toddler Transitions',
+      'Direct Slack Access to the Expert Team', 'Cancel Anytime']]] },
+};
+try {
+  const pk = PKG[d.k] || null;
+  if (pk) {
+    const box = document.getElementById('incl'), mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const by = mk('p', 'by', 'Actually Sleeping');
+    box.appendChild(by); box.appendChild(mk('h2', null, pk.n)); box.appendChild(mk('p', 'tag', pk.t));
+    pk.g.forEach(([head, items]) => { box.appendChild(mk('h3', null, head)); const ul = mk('ul'); items.forEach(i => ul.appendChild(mk('li', null, i))); box.appendChild(ul); });
+    (pk.f || []).forEach(t => box.appendChild(mk('p', 'fine', t)));
+    box.hidden = false; document.getElementById('page').classList.add('has-incl');
+  }
+} catch (e) {}
+
 const show = (h, p) => { document.getElementById('checkout').hidden = true; document.getElementById('msg').hidden = false;
   document.getElementById('msgh').textContent = h; document.getElementById('msgp').textContent = p; };
 const okPlan = /^plan_[A-Za-z0-9]+$/.test(d.p || '');

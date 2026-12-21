@@ -283,7 +283,9 @@ function buildLink(){
     /* v = the sale amount, so the checkout page can report the purchase value to the Meta pixel. The checkout page
        strips everything after # from the address bar, so the buyer never sees it there. */
     var pm=String(state.prod.price||String(state.prod.s||'').split(' · ')[0]).match(/\$\s*([\d,]+(?:\.\d+)?)/),pv=pm?Number(pm[1].replace(/,/g,'')):NaN;
-    return 'https://go.actuallysleeping.com/pay/#p='+state.prod.id+'&e='+encodeURIComponent(L.email)+(ph?'&ph='+encodeURIComponent(ph):'')+(state.prod.ins?'&w=i':'')+(isFinite(pv)&&pv>0?'&v='+pv:'');
+    /* k = a short package code, so the checkout page can show what is included above the payment box. */
+    var pn=(state.prod.custom||state.prod.g==='Current offers')?String(state.prod.prog||state.prod.n||''):'',pk=!pn?'':state.prod.ins?'ins':/certified family/i.test(pn)?'scf':/certified mom/i.test(pn)?'scm':/14.day sprint/i.test(pn)?'d14':/30.day lock/i.test(pn)?'d30':/^the actually sleeping program/i.test(pn)?'asp':'';
+    return 'https://go.actuallysleeping.com/pay/#p='+state.prod.id+'&e='+encodeURIComponent(L.email)+(ph?'&ph='+encodeURIComponent(ph):'')+(state.prod.ins?'&w=i':'')+(isFinite(pv)&&pv>0?'&v='+pv:'')+(pk?'&k='+pk:'');
   }
   var u='https://whop.com/checkout/'+state.prod.id+'?email='+encodeURIComponent(L.email);
   if(ph)u+='&phone='+encodeURIComponent(ph);
