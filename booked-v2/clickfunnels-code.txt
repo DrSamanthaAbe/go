@@ -160,7 +160,7 @@ var tag='top',q=$('#findBox');
 function filter(){
   var w=q?norm(q.value).split(' ').filter(function(x){return x&&x!=='and'}):[],n=0;
   cards.forEach(function(c,i){var ok=w.length?w.every(function(x){return hay[i].indexOf(x)>=0}):(tag==='all'||(' '+c.getAttribute('data-tags')+' ').indexOf(' '+tag+' ')>=0);c.hidden=!ok;if(ok)n++});
-  var lab=$('#findCount');if(lab)lab.textContent=n?(w.length||tag!=='top'?n+(n===1?' family':' families')+' like that. Tap one and the next plays by itself.':'Start with these '+n+'. Tap one and the next plays by itself.'):'No match for that. Try an age like “7 months”, or a word like “rocking”.';
+  var lab=$('#findCount');if(lab)lab.textContent=n?(w.length||tag!=='top'?n+(n===1?' family':' families')+' like that. Tap one and the next plays by itself.':'Start with these '+n+'. Tap one and the next plays by itself.'):'No match for that. Try an age like \u201c7 months\u201d, or a word like \u201crocking\u201d.';
   $('#reviewRail').scrollLeft=0;$$('.as-chips button,.as-ages button').forEach(function(b){b.setAttribute('aria-pressed',String(!w.length&&b.getAttribute('data-f')===tag))});
 }
 $$('.as-chips button,.as-ages button').forEach(function(b){b.onclick=function(){tag=b.getAttribute('data-f');if(q)q.value='';filter()}});
@@ -175,7 +175,7 @@ $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){va
 /* ---------- thank-you page: one reminder. review page: how far down you are ---------- */
 var bar=function(){},N=document.createElement('div');
 if(PAGE==='booked'){
-  N.id='asNext';N.innerHTML='<div><p>Say yes in our group text<small>It’s in your messages now</small></p><button>Done</button></div>';document.body.appendChild(N);$('button',N).onclick=told;
+  N.id='asNext';N.innerHTML='<div><p>Say yes in our group text<small>It\u2019s in your messages now</small></p><button>Done</button></div>';document.body.appendChild(N);$('button',N).onclick=told;
   bar=function(){var a=$('#text-back').getBoundingClientRect(),g=$('#go').getBoundingClientRect();N.classList.toggle('on',!S[DONE]&&a.bottom<0&&g.top>innerHeight*.85)};
 }else{
   N.id='asWay';N.setAttribute('aria-hidden','true');N.innerHTML='<span></span><i></i><b>🎁</b>';document.body.appendChild(N);
