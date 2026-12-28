@@ -483,7 +483,7 @@ hyrosHead.appendChild(hyrosScript);
   <div class="adv-cta-box">
     <h3>Book Your Free Sleep Game Plan Consult</h3>
     <p>We only take a limited number of families at a time. On this consult, we'll diagnose what's breaking your baby's sleep and map out exactly how to fix it.</p>
-    <a href="/w/survey/?page_source=whop-reasons" data-survey class="adv-cta-btn">BOOK YOUR FREE CONSULT →</a>
+    <a href="/survey/?page_source=whop-reasons" data-survey class="adv-cta-btn">BOOK YOUR FREE CONSULT →</a>
     <div class="adv-cta-note">Free · No pressure · <strong>Both parents should join</strong></div>
   </div>
   <p style="text-align:center;font-size:14px;color:#999;margin-top:20px;">You don't need to scroll anymore. You don't need to Google anymore. You don't need to ask ChatGPT. You just need to book the consult.</p>
@@ -499,7 +499,7 @@ hyrosHead.appendChild(hyrosScript);
 <script>
 (function(){
   var TAG='whop-reasons';
-  function link(){var p=new URLSearchParams(location.search);p.set('page_source',TAG);return '/w/survey/?'+p.toString();}
+  function link(){var p=new URLSearchParams(location.search);p.set('page_source',TAG);return '/survey/?'+p.toString();}
   function fix(){document.querySelectorAll('a[data-survey]').forEach(function(a){a.href=link();});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
 })();
