@@ -1,6 +1,6 @@
-/* Actually Sleeping: Feefo reviews, highest rated first.
-   Replaces Feefo's own script. Fills Feefo's two boxes (the sideways row and the full list) with every live
-   Feefo review. None are left out. Sorted by stars, highest first, then newest first. */
+/* Actually Sleeping: our 5-star Feefo reviews, newest first, live from Feefo.
+   This is a highlights row, not the full list, and the page must keep saying so: the heading says "five-star
+   reviews" and the link goes to every review on Feefo. Never label this row "all reviews". */
 (function(){
   if(window.__asFeefo)return;window.__asFeefo=1;
   var F='https://api.feefo.com/api/20/reviews/',M='merchant_identifier=actually-sleeping',ALL='https://www.feefo.com/en-US/reviews/actually-sleeping';
@@ -22,22 +22,22 @@
     var f=el('footer','',((r.customer&&r.customer.display_name)||'Trusted Customer')+', '+new Date(s.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}));
     if(s.feedbackVerificationState==='feefoVerified'){f.appendChild(el('br'));f.appendChild(document.createTextNode('\u2713 Feefo verified'))}c.appendChild(f);return c}
   function draw(host,list,full,score,count){
-    if(host.__as)return;host.__as=1;host.textContent='';host.style.display='block';
+    if(host.__as)return;host.__as=1;var cap=host.closest&&host.closest('.as-feefo-cap');if(cap)cap.classList.add('scrolled');host.textContent='';host.style.display='block';
     var box=host.appendChild(el('div')),root=box.attachShadow?box.attachShadow({mode:'open'}):box,st=el('style','',CSS),w=el('div','w');root.appendChild(st);root.appendChild(w);
-    var h=el('div','h'),b=el('b','',score);b.appendChild(el('small','','out of 5'));h.appendChild(b);h.appendChild(stars(Math.round(score)));h.appendChild(el('em','','Independent Feefo rating'));w.appendChild(h);
+    var h=el('div','h');if(score){var b=el('b','',score);b.appendChild(el('small','','out of 5'));h.appendChild(b);h.appendChild(stars(Math.round(score)))}h.appendChild(el('em','',count+' five-star reviews'));w.appendChild(h);
     if(full){var g=el('div','b');[5,4,3,2,1].forEach(function(n){var k=list.filter(function(r){return Math.round(rate(r))===n}).length,d=el('div');d.appendChild(el('span','',n+' \u2605'));var u=el('u'),i=el('i');i.style.width=(list.length?100*k/list.length:0)+'%';u.appendChild(i);d.appendChild(u);d.appendChild(el('span','',k));g.appendChild(d)});w.appendChild(g)}
     var r=el('div',full?'l':'r');if(!full){r.tabIndex=0;r.setAttribute('role','region');r.setAttribute('aria-label','Customer reviews from Feefo')}
     list.forEach(function(x){r.appendChild(card(x))});w.appendChild(r);
-    var f=el('div','f'),a=el('a','','Read all '+count+' reviews on Feefo');a.href=ALL;a.target='_blank';a.rel='noopener';f.appendChild(a);w.appendChild(f);
+    var f=el('div','f'),a=el('a','','See every review on Feefo');a.href=ALL;a.target='_blank';a.rel='noopener';f.appendChild(a);w.appendChild(f);
     function trim(){[].forEach.call(r.children,function(c){var p=c.querySelector('p');if(!c.classList.contains('o')&&p.clientHeight)c.querySelector('button').hidden=p.scrollHeight<=p.clientHeight+2})}
     trim();if(window.ResizeObserver)new ResizeObserver(trim).observe(box)}
   function go(){
     var row=document.querySelectorAll('feefo-service-carousel'),full=document.querySelectorAll('.feefo-review-widget-service');if(!row.length&&!full.length)return;
     Promise.all([fetch(F+'service?'+M+'&page_size=100').then(function(r){return r.json()}),fetch(F+'summary/all?'+M).then(function(r){return r.json()}).catch(function(){return {}})]).then(function(a){
-      var L=(a[0].reviews||[]).filter(function(r){return r.service&&r.service.review});if(!L.length)return;
-      L.sort(function(x,y){return rate(y)-rate(x)||(x.service.created_at<y.service.created_at?1:-1)});
-      var v=a[1].rating&&+a[1].rating.rating,score=(v||L.reduce(function(t,r){return t+rate(r)},0)/L.length).toFixed(1),n=(a[0].summary&&a[0].summary.meta&&a[0].summary.meta.count)||L.length;
-      document.querySelectorAll('[data-feefo-count]').forEach(function(e){e.textContent=n});row.forEach(function(e){draw(e,L,false,score,n)});full.forEach(function(e){draw(e,L,true,score,n)});
+      var L=(a[0].reviews||[]).filter(function(r){return r.service&&r.service.review&&rate(r)===5});if(!L.length)return;
+      L.sort(function(x,y){return x.service.created_at<y.service.created_at?1:-1});
+      var v=a[1].rating&&+a[1].rating.rating,n=L.length,score=v?v.toFixed(1):'';
+      document.querySelectorAll('[data-feefo-count]').forEach(function(e){e.textContent=n});row.forEach(function(e){draw(e,L,false,score,n)});full.forEach(function(e){draw(e,L,false,score,n)});
     }).catch(function(){})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();

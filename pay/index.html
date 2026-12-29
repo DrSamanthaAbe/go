@@ -154,9 +154,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
     <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
     <p>Rated 5 out of 5 on Feefo by families who were exactly where you are right now.</p>
     <div class="feefo" id="feefo">
-      <div class="fh"><b><span id="fscore">5.0</span><small>out of 5</small></b><span class="st" aria-hidden="true">★★★★★</span><span>Independent Feefo rating</span></div>
+      <div class="fh"><b><span id="fscore">5.0</span><small>out of 5</small></b><span class="st" aria-hidden="true">★★★★★</span><span id="fnote">Five-star reviews</span></div>
       <div class="fr" id="frail" tabindex="0" role="region" aria-label="Customer reviews from Feefo"></div>
-      <div class="ff"><a id="fall" href="https://www.feefo.com/en-US/reviews/actually-sleeping" target="_blank" rel="noopener">Read all reviews on Feefo</a><div><button type="button" data-d="-1" aria-label="Previous reviews">‹</button><button type="button" data-d="1" aria-label="More reviews">›</button></div></div>
+      <div class="ff"><a id="fall" href="https://www.feefo.com/en-US/reviews/actually-sleeping" target="_blank" rel="noopener">See every review on Feefo</a><div><button type="button" data-d="-1" aria-label="Previous reviews">‹</button><button type="button" data-d="1" aria-label="More reviews">›</button></div></div>
     </div>
     <div class="sam">
       <img src="https://samanthaabrahamson.com/samantha-abrahamson.jpg" alt="Dr. Samantha Abrahamson" width="64" height="64" decoding="async">
@@ -167,15 +167,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
 <footer>Actually Healthy is the parent company of Actually Sleeping LLC.<br>You are covered by our No Stress Guarantee.</footer>
 
 <script>
-/* Reviews. Every Feefo review is loaded live and none are left out. They are sorted by star rating, highest first,
-   then newest first, so a new 5-star review moves to the front and anything lower sits at the end. */
+/* Our 5-star Feefo reviews, newest first, live from Feefo. This is a highlights row, not the full list, and the page
+   must keep saying so: the heading says "five-star reviews" and the link goes to every review on Feefo. */
 (function(){
   var F='https://api.feefo.com/api/20/reviews/',M='merchant_identifier=actually-sleeping',rail=document.getElementById('frail');
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function rate(r){return +(r.service&&r.service.rating&&r.service.rating.rating)||0}
   fetch(F+'service?'+M+'&page_size=100').then(function(r){return r.json()}).then(function(j){
-    var L=(j.reviews||[]).filter(function(r){return r.service&&r.service.review});
-    L.sort(function(a,b){return rate(b)-rate(a)||(a.service.created_at<b.service.created_at?1:-1)});
+    var L=(j.reviews||[]).filter(function(r){return r.service&&r.service.review&&rate(r)===5});
+    L.sort(function(a,b){return a.service.created_at<b.service.created_at?1:-1});
     L.forEach(function(r){
       var s=r.service,n=rate(r),c=el('article','fc'),st=el('div','st','★★★★★'.slice(0,n));
       st.setAttribute('role','img');st.setAttribute('aria-label',n+' out of 5 stars');if(n<5)st.appendChild(el('i','','★★★★★'.slice(n)));
@@ -186,7 +186,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
       var ft=el('footer','',who+', '+dt);if(s.feedbackVerificationState==='feefoVerified'){ft.appendChild(document.createElement('br'));ft.appendChild(document.createTextNode('✓ Feefo verified'))}c.appendChild(ft);
       rail.appendChild(c);b.hidden=p.scrollHeight<=p.clientHeight+2;
     });
-    var n=j.summary&&j.summary.meta&&j.summary.meta.count;if(n)document.getElementById('fall').textContent='Read all '+n+' reviews on Feefo';
+    if(L.length)document.getElementById('fnote').textContent=L.length+' five-star reviews';
   }).catch(function(){rail.hidden=true});
   fetch(F+'summary/all?'+M).then(function(r){return r.json()}).then(function(j){var v=j.rating&&+j.rating.rating;if(v)document.getElementById('fscore').textContent=v.toFixed(1)}).catch(function(){});
   document.querySelectorAll('.ff div button').forEach(function(b){b.onclick=function(){rail.scrollBy({left:b.dataset.d*292,behavior:'smooth'})}});
