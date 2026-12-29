@@ -4,7 +4,7 @@
 (function(){
   if(window.__asFeefo)return;window.__asFeefo=1;
   var F='https://api.feefo.com/api/20/reviews/',M='merchant_identifier=actually-sleeping',ALL='https://www.feefo.com/en-US/reviews/actually-sleeping';
-  var CSS=':host{all:initial;display:block}*{box-sizing:border-box}.w{font-family:Outfit,Poppins,system-ui,-apple-system,sans-serif;color:#1c1917;font-size:15px;line-height:1.5;text-align:left}'+
+  var CSS=':host{all:initial;display:block}*{box-sizing:border-box}.w{font-family:Outfit,Poppins,system-ui,-apple-system,sans-serif;color:#1c1917;font-size:15px;line-height:1.5;text-align:left;background:#fff;border-radius:18px}'+
   '.h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:14px 16px 0}.h b{font-size:36px;line-height:1.1;font-weight:700}.h b small{font-size:15px;font-weight:500;color:#5b524b;margin-left:6px}.h em{flex-basis:100%;font-style:normal;color:#5b524b;font-size:14px}'+
   '.s{color:#e0a92e;font-size:17px;letter-spacing:2px;line-height:1.2}.s i{color:#d5cec1;font-style:normal}.h .s{font-size:21px}'+
   '.r{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:14px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.r::-webkit-scrollbar{display:none}'+
