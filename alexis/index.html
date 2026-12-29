@@ -255,6 +255,7 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:40px 0 10px}
   if(id){a.innerHTML='<iframe src="https://fast.wistia.net/embed/iframe/'+id+'?seo=false&videoFoam=false&playerColor=df2e8c" allow="autoplay; fullscreen" allowfullscreen title="A message from Alexis"></iframe>'}
 })();
 </script>
+<!-- Feefo: highest rated reviews first, all reviews stay in the list --><script>(function(w,d){if(w.__asFeefoTop||!w.fetch)return;w.__asFeefoTop=1;var f=w.fetch,own=0;w.fetch=function(u){var a=[].slice.call(arguments);try{if(!own&&typeof u==='string'&&/feefo\.com\/.*\/reviews\/service\?/.test(u))a[0]=u.replace('sort=-updated_date','sort=-rating')}catch(e){}return f.apply(this,a)};d.addEventListener('click',function(e){if(own||!e.composedPath)return;var p=e.composedPath(),i,n;for(i=0;i<p.length;i++){n=p[i];if(!n.getAttribute)continue;if(/^sorting-dropdown.*list$/.test(n.id||'')){own=1;return}if(n.getAttribute('aria-label')==='Sort by'){var r=n.getRootNode();setTimeout(function(){if(own)return;var o=r.querySelectorAll('[id^=sorting-dropdown][id$=list] [role=option]');if(o.length>1){o[0].setAttribute('aria-selected','false');o[1].setAttribute('aria-selected','true')}},80);return}}},true)})(window,document);</script>
 <script type="text/javascript" src="https://api.feefo.com/api/javascript/actually-sleeping" async></script>
 <!-- as-embed-survey -->
 <script>
