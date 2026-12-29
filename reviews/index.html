@@ -25,7 +25,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_QBMCngJUujtY6g");whop.track("page");</script>
 <!-- end tracking -->
 </head><body><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=922216413839617&ev=PageView&noscript=1"></noscript><!-- Actually Sleeping reviews page -->
-<script src="https://api.feefo.com/api/javascript/actually-sleeping" async></script>
+<script src="https://go.actuallysleeping.com/feefo.js" async></script>
 <script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
 <link rel="preload" as="image" href="https://go.actuallysleeping.com/img/faces-1.webp"><link rel="preload" as="image" href="https://go.actuallysleeping.com/img/faces-2.webp"><link rel="preconnect" href="https://embed-ssl.wistia.com"><link rel="preconnect" href="https://fast.wistia.net">
 <style>@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap');
@@ -76,7 +76,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}paint(
 try{fetch('https://api.feefo.com/api/10/reviews/summary/all?merchant_identifier=actually-sleeping').then(function(r){return r.json()}).then(function(d){var n=d&&d.meta&&d.meta.count;if(n>=80)$$('[data-feefo]').forEach(function(e){e.textContent=n});var r=d&&d.rating&&d.rating.rating;if(r)$$('[data-rate]').forEach(function(e){e.textContent=+(+r).toFixed(1)})}).catch(function(){})}catch(e){}
 /* if Feefo's own box stays empty, show the same verified reviews from Feefo directly */
 (function(){var box=$('.as-feefo');if(!box)return;seen(box,function go(on){if(!on||go.d)return;go.d=1;setTimeout(function(){var w=$('.feefo-review-widget-service',box);if(w&&w.getBoundingClientRect().height>60)return;
-  fetch('https://api.feefo.com/api/20/reviews/service?merchant_identifier=actually-sleeping&page_size=40&sort=-created_date').then(function(r){return r.json()}).then(function(d){
+  fetch('https://api.feefo.com/api/20/reviews/service?merchant_identifier=actually-sleeping&page_size=40&sort=-rating').then(function(r){return r.json()}).then(function(d){
     (d.reviews||[]).forEach(function(r){var s=r.service||{};if(!s.review||w.getBoundingClientRect().height>60&&!box.querySelector('.as-fr'))return;var c=document.createElement('div');c.className='as-fr';var h=document.createElement('b'),n=document.createElement('span'),t=document.createElement('p');h.textContent=s.title||'';n.textContent='★★★★★'.slice(0,Math.round(s.rating&&s.rating.rating||5))+'  '+((r.customer||{}).display_name||'Verified parent');t.textContent=s.review;c.appendChild(n);c.appendChild(h);c.appendChild(t);box.appendChild(c)})}).catch(function(){})},6000)},.05)})();
 /* Wistia player loader. Falls back to a plain embed if the script is blocked. */
 window._wq=window._wq||[];var uid=0;
