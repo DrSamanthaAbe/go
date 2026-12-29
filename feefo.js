@@ -37,7 +37,7 @@
       var L=(a[0].reviews||[]).filter(function(r){return r.service&&r.service.review});if(!L.length)return;
       L.sort(function(x,y){return rate(y)-rate(x)||(x.service.created_at<y.service.created_at?1:-1)});
       var v=a[1].rating&&+a[1].rating.rating,score=(v||L.reduce(function(t,r){return t+rate(r)},0)/L.length).toFixed(1),n=(a[0].summary&&a[0].summary.meta&&a[0].summary.meta.count)||L.length;
-      row.forEach(function(e){draw(e,L,false,score,n)});full.forEach(function(e){draw(e,L,true,score,n)});
+      document.querySelectorAll('[data-feefo-count]').forEach(function(e){e.textContent=n});row.forEach(function(e){draw(e,L,false,score,n)});full.forEach(function(e){draw(e,L,true,score,n)});
     }).catch(function(){})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
