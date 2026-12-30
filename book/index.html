@@ -146,9 +146,9 @@ document.addEventListener('DOMContentLoaded',function(){
   })(i)}
   days.forEach(widget);
   window.asDays=days;
-  /* gray out days that are booked out, like Calendly does. The list is refreshed all day; if it is old or missing, every day stays open to tap and Calendly itself says if it is full */
+  /* gray out days that are booked out, like Calendly does. Only trusted when it is under 20 minutes old, so a day that opens up is never hidden; otherwise every day can be tapped and Calendly itself says if it is full */
   try{fetch('/book/days.json?t='+Math.floor(Date.now()/60000)).then(function(r){return r.json()}).then(function(j){
-    if(!j||!j.full||Math.abs(Date.now()-j.at)>3*36e5)return;
+    if(!j||!j.full||Math.abs(Date.now()-j.at)>12e5)return;
     var f=days.filter(function(x){var d=x.date;return j.full.indexOf(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2))>-1});
     if(f.length>=days.length)return;
     f.forEach(function(x){if(x.btn.getAttribute('aria-pressed')==='true')return;x.btn.disabled=true;x.btn.classList.add('full');x.btn.setAttribute('aria-label',x.btn.innerText.replace(/\s+/g,' ')+', no times available')});
