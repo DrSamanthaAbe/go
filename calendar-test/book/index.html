@@ -55,7 +55,7 @@ p b{color:var(--ink)}
 </div>
 <script src="https://assets.calendly.com/assets/external/widget.js"></script>
 <script>
-(function(){
+document.addEventListener('DOMContentLoaded',function(){
   /* ---------- settings ---------- */
   var REAL='https://calendly.com/d/cw7b-dcr-36z/sleep-gameplan-call-actually-sleeping';
   var AHEAD=2;            /* same window as Calendly: today plus 2 days */
@@ -108,7 +108,7 @@ p b{color:var(--ink)}
   days.forEach(widget);
   show(days[first?0:1]);
   window.asDays=days;
-})();
+});
 </script>
 </body>
 </html>
