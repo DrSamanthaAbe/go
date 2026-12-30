@@ -13,9 +13,9 @@
 <script src="//embed.typeform.com/next/embed.js"></script>
 <link rel="stylesheet" href="//embed.typeform.com/next/css/widget.css">
 <script>
-/* new = new booking step, anything else = calendar inside the survey. Test copy: ?cal=old shows today's way */
-var CAL=/[?&]cal=old/.test(location.search)?'':'new';
-window.tf.createWidget('zbxB42nG',{container:document.getElementById('asSurvey'),hidden:{page_source:'KaleTEST-duplicate',cal:CAL},redirectTarget:'_top',inlineOnMobile:true,autoFocus:true,iframeProps:{title:'See if you qualify'}});
+/* This phrase = the new booking step, empty = calendar inside the survey. Other tools look for the phrase on her lead. Test copy: ?cal=old shows today's way */
+var CAL=/[?&]cal=old/.test(location.search)?'':'has not booked yet';
+window.tf.createWidget('zbxB42nG',{container:document.getElementById('asSurvey'),hidden:{page_source:'KaleTEST-duplicate',when_she_finished:CAL},redirectTarget:'_top',inlineOnMobile:true,autoFocus:true,iframeProps:{title:'See if you qualify'}});
 </script>
 </body>
 </html>
