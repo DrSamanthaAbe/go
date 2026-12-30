@@ -103,6 +103,13 @@ document.addEventListener('DOMContentLoaded',function(){
     finally{delete document.createElement}
     day.win=day.frame.querySelector('iframe').contentWindow;
   }
+  /* Calendly hands her details over only once, right as its box loads. On a slow phone that is too early and they are lost,
+     so hand them over again each time the box says it is ready, until she picks a time. */
+  function tell(day){
+    var p=prefill(),d={},k;if(day.chose||!day.win)return;
+    if(p.name)d.name=p.name;if(p.email)d.email=p.email;if(p.customAnswers)d.a1=p.customAnswers.a1;
+    for(k in d){day.win.postMessage({event:'calendly.prefill',payload:d},'https://calendly.com');return}
+  }
   function finish(){
     if(TEST){setTimeout(function(){location.href='/calendar-test/done/#booked'},6000);return}
     try{if(mom.e)navigator.sendBeacon(BOOKED,JSON.stringify({email:mom.e}))}catch(e){}
@@ -119,6 +126,8 @@ document.addEventListener('DOMContentLoaded',function(){
     if(e.origin!=='https://calendly.com'||!e.data||!e.data.event)return;
     var day=days.filter(function(x){return x.win===e.source})[0];if(!day)return;
     if(window.asLog)window.asLog(day,e.data);
+    if(e.data.event==='calendly.date_and_time_selected')day.chose=true;
+    else if(!done){tell(day);setTimeout(function(){tell(day)},400)}
     if(e.data.event==='calendly.page_height'){day.h=parseInt(e.data.payload.height,10)||0;size(day)}
     if(e.data.event==='calendly.event_scheduled'&&!done){done=true;log('booked');finish()}
   });
