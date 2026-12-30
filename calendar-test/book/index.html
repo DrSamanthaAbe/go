@@ -46,8 +46,8 @@ p b{color:var(--ink)}
 .d span{display:block;font-size:14px;color:var(--soft)}
 .d[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .d[aria-pressed=true] span{color:#e9dcc0}
-.d.full:not([aria-pressed=true]){background:transparent;color:#8b8478;border-style:dashed}
-.d.full:not([aria-pressed=true]) span{color:#8b8478}
+.d.full:not([aria-pressed=true]){background:#f4f2ec;color:#a8a297;border-color:#ece8de;cursor:default}
+.d.full:not([aria-pressed=true]) span{color:#a8a297}
 .d:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #cal{position:relative;background:#fff;overflow:hidden;height:640px;margin:14px -16px 0;border-top:1px solid #e9e4d9}
 #cal[hidden]{display:block;height:0;margin:0;border:0}
@@ -146,6 +146,13 @@ document.addEventListener('DOMContentLoaded',function(){
   })(i)}
   days.forEach(widget);
   window.asDays=days;
+  /* gray out days that are booked out, like Calendly does. The list is refreshed all day; if it is old or missing, every day stays open to tap and Calendly itself says if it is full */
+  try{fetch('/book/days.json?t='+Math.floor(Date.now()/60000)).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.full||Math.abs(Date.now()-j.at)>3*36e5)return;
+    var f=days.filter(function(x){var d=x.date;return j.full.indexOf(d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2))>-1});
+    if(f.length>=days.length)return;
+    f.forEach(function(x){if(x.btn.getAttribute('aria-pressed')==='true')return;x.btn.disabled=true;x.btn.classList.add('full');x.btn.setAttribute('aria-label',x.btn.innerText.replace(/\s+/g,' ')+', no times available')});
+  }).catch(function(){})}catch(e){}
 });
 </script>
 </body>
