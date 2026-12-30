@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="origin">
-<!-- test only: the calendar box may only ever show Calendly, so the real thank-you page cannot open in it -->
-<meta http-equiv="Content-Security-Policy" content="frame-src https://calendly.com https://*.calendly.com">
+<script>
+/* The same file runs the test copy (/calendar-test/book/) and the real step (/book/). On the test copy the calendar box may only ever show Calendly, so the real thank-you page cannot open in it. */
+window.asTest=location.pathname.indexOf('/calendar-test/')===0;
+if(window.asTest){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content='frame-src https://calendly.com https://*.calendly.com';document.head.appendChild(m)}
+</script>
 <title>You Qualify | Actually Sleeping</title>
-<!-- TEST PAGE for the new booking step. Not linked from the live site, no tracking on it.
-     The survey hands her name, email and phone over after the # so they never go in a web address that gets sent anywhere.
+<!-- The booking step after the survey. The survey hands her name, email and phone over after the # so they never go in a web address that gets sent anywhere.
      They are taken out of the address bar here, before anything else on the page runs. -->
 <script>
 (function(){
@@ -75,9 +77,10 @@ document.addEventListener('DOMContentLoaded',function(){
   var REAL='https://calendly.com/d/cw7b-dcr-36z/sleep-gameplan-call-actually-sleeping';
   var AHEAD=2;            /* same window as Calendly: today plus 2 days */
   var TODAY_CUTOFF=19;    /* after 7pm her time, start with tomorrow */
-  var TEST=true;          /* true: ends on our test page and can never open the real thank-you page */
-  var THANKS='/calendar-test/done/#booked';
+  var TEST=window.asTest; /* test copy: ends on our test page, tells nobody */
+  var BOOKED='https://dropoff-instant.sam-783.workers.dev/booked'; /* stops the "didn't pick a time" emails */
   /* ------------------------------ */
+  if(!window.Calendly){location.replace(REAL);return} /* calendar code blocked on her phone: use the plain Calendly page */
   var q=new URLSearchParams(location.search),t=q.get('today'),EVENT=REAL;
   if(TEST&&/^https:\/\/calendly\.com\/[\w\/-]+$/.test(q.get('event')||''))EVENT=q.get('event');
   var now=t&&/^\d{4}-\d\d-\d\d$/.test(t)?new Date(t+'T09:00:00'):new Date();
@@ -94,10 +97,17 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   function widget(day){
     var s=iso(day.date),make=document.createElement;
-    if(TEST)document.createElement=function(x){var n=make.apply(document,arguments);if(String(x).toLowerCase()==='iframe')n.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups');return n};
+    /* the calendar may not move the whole page by itself, same as when it was inside the survey */
+    document.createElement=function(x){var n=make.apply(document,arguments);if(String(x).toLowerCase()==='iframe')n.setAttribute('sandbox','allow-forms allow-scripts allow-same-origin');return n};
     try{Calendly.initInlineWidget({url:EVENT+'?hide_event_type_details=1&hide_gdpr_banner=1&month='+s.slice(0,7)+'&date='+s,parentElement:day.frame,prefill:prefill()})}
-    finally{if(TEST)delete document.createElement}
+    finally{delete document.createElement}
     day.win=day.frame.querySelector('iframe').contentWindow;
+  }
+  function finish(){
+    if(TEST){setTimeout(function(){location.href='/calendar-test/done/#booked'},6000);return}
+    try{if(mom.e)navigator.sendBeacon(BOOKED,JSON.stringify({email:mom.e}))}catch(e){}
+    try{sessionStorage.removeItem('asBook')}catch(e){}
+    location.replace('https://www.actuallysleeping.com/boom-lets-go-now?email='+encodeURIComponent(mom.e||'')); /* same address the survey sends her to */
   }
   function show(day){
     cal.hidden=false;
@@ -110,7 +120,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var day=days.filter(function(x){return x.win===e.source})[0];if(!day)return;
     if(window.asLog)window.asLog(day,e.data);
     if(e.data.event==='calendly.page_height'){day.h=parseInt(e.data.payload.height,10)||0;size(day)}
-    if(e.data.event==='calendly.event_scheduled'&&!done){done=true;log('booked');setTimeout(function(){location.href=THANKS},TEST?6000:4000)}
+    if(e.data.event==='calendly.event_scheduled'&&!done){done=true;log('booked');finish()}
   });
   var first=now.getHours()>=TODAY_CUTOFF?1:0;
   for(var i=first;i<=AHEAD;i++){(function(i){
