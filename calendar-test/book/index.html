@@ -112,9 +112,11 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   function finish(){
     if(TEST){setTimeout(function(){location.href='/calendar-test/done/#booked'},6000);return}
-    try{if(mom.e)navigator.sendBeacon(BOOKED,JSON.stringify({email:mom.e}))}catch(e){}
+    if(mom.e){var body=JSON.stringify({email:mom.e}),ok=false;
+      try{ok=navigator.sendBeacon(BOOKED,body)}catch(e){}
+      if(!ok)try{fetch(BOOKED,{method:'POST',mode:'no-cors',keepalive:true,body:body}).catch(function(){})}catch(e){}}
     try{sessionStorage.removeItem('asBook')}catch(e){}
-    location.replace('https://www.actuallysleeping.com/boom-lets-go-now?email='+encodeURIComponent(mom.e||'')); /* same address the survey sends her to */
+    setTimeout(function(){location.replace('https://www.actuallysleeping.com/boom-lets-go-now?email='+encodeURIComponent(mom.e||''))},350); /* same address the survey sends her to */
   }
   function show(day){
     cal.hidden=false;
