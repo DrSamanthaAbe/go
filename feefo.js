@@ -1,9 +1,11 @@
 /* Actually Sleeping: our 5-star Feefo reviews, newest first, live from Feefo.
    This is a highlights row, not the full list, and the page must keep saying so: the heading says "five-star
-   reviews" and the link goes to every review on Feefo. Never label this row "all reviews". */
+   reviews". Never label this row "all reviews".
+   TEMPORARY since Dec 29 2026: the link goes to Feefo's own page about how it verifies reviews while Feefo decides on a
+   reported review. When settled, put back ALL='https://www.feefo.com/en-US/reviews/actually-sleeping' with the text "See every review on Feefo". */
 (function(){
   if(window.__asFeefo)return;window.__asFeefo=1;
-  var F='https://api.feefo.com/api/20/reviews/',M='merchant_identifier=actually-sleeping',ALL='https://www.feefo.com/en-US/reviews/actually-sleeping';
+  var F='https://api.feefo.com/api/20/reviews/',M='merchant_identifier=actually-sleeping',ALL='https://business.feefo.com/consumer/who-are-feefo';
   var CSS=':host{all:initial;display:block}*{box-sizing:border-box}.w{font-family:Outfit,Poppins,system-ui,-apple-system,sans-serif;color:#1c1917;font-size:15px;line-height:1.5;text-align:left;background:#fff;border-radius:18px}'+
   '.h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:14px 16px 0}.h b{font-size:36px;line-height:1.1;font-weight:700}.h b small{font-size:15px;font-weight:500;color:#5b524b;margin-left:6px}.h em{flex-basis:100%;font-style:normal;color:#5b524b;font-size:14px}'+
   '.s{color:#e0a92e;font-size:17px;letter-spacing:2px;line-height:1.2}.s i{color:#d5cec1;font-style:normal}.h .s{font-size:21px}'+
@@ -28,7 +30,7 @@
     if(full){var g=el('div','b');[5,4,3,2,1].forEach(function(n){var k=list.filter(function(r){return Math.round(rate(r))===n}).length,d=el('div');d.appendChild(el('span','',n+' \u2605'));var u=el('u'),i=el('i');i.style.width=(list.length?100*k/list.length:0)+'%';u.appendChild(i);d.appendChild(u);d.appendChild(el('span','',k));g.appendChild(d)});w.appendChild(g)}
     var r=el('div',full?'l':'r');if(!full){r.tabIndex=0;r.setAttribute('role','region');r.setAttribute('aria-label','Customer reviews from Feefo')}
     list.forEach(function(x){r.appendChild(card(x))});w.appendChild(r);
-    var f=el('div','f'),a=el('a','','See every review on Feefo');a.href=ALL;a.target='_blank';a.rel='noopener';f.appendChild(a);w.appendChild(f);
+    var f=el('div','f'),a=el('a','','How Feefo verifies our reviews');a.href=ALL;a.target='_blank';a.rel='noopener';f.appendChild(a);w.appendChild(f);
     function trim(){[].forEach.call(r.children,function(c){var p=c.querySelector('p');if(!c.classList.contains('o')&&p.clientHeight)c.querySelector('button').hidden=p.scrollHeight<=p.clientHeight+2})}
     trim();if(window.ResizeObserver)new ResizeObserver(trim).observe(box)}
   function go(){
