@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="origin">
+<!-- test only: the calendar box may only ever show Calendly, so the real thank-you page cannot open in it -->
+<meta http-equiv="Content-Security-Policy" content="frame-src https://calendly.com https://*.calendly.com">
 <title>You Qualify | Actually Sleeping</title>
 <!-- TEST PAGE for the new booking step. Not linked from the live site, no tracking on it.
      The survey hands her name, email and phone over after the # so they never go in a web address that gets sent anywhere.
@@ -67,6 +69,8 @@ document.addEventListener('DOMContentLoaded',function(){
   if(TEST&&/^https:\/\/calendly\.com\/[\w\/-]+$/.test(q.get('event')||''))EVENT=q.get('event');
   var now=t&&/^\d{4}-\d\d-\d\d$/.test(t)?new Date(t+'T09:00:00'):new Date();
   var mom=window.asMom||{},box=document.getElementById('days'),cal=document.getElementById('cal'),days=[],picked=false,done=false;
+  function log(x){if(!TEST)return;try{var l=JSON.parse(sessionStorage.getItem('asLog')||'[]');l.push(Math.round(performance.now())+' '+x);sessionStorage.setItem('asLog',JSON.stringify(l))}catch(e){}}
+  document.addEventListener('securitypolicyviolation',function(e){log('box tried to open '+e.blockedURI)});
   function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
   function name(d,o){return d.toLocaleDateString('en-US',o)}
   function prefill(){
@@ -92,7 +96,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var day=days.filter(function(x){return x.win===e.source})[0];if(!day)return;
     if(window.asLog)window.asLog(day,e.data);
     if(e.data.event==='calendly.page_height'){day.h=parseInt(e.data.payload.height,10)||0;size(day)}
-    if(e.data.event==='calendly.event_scheduled'&&!done){done=true;setTimeout(function(){location.href=THANKS},TEST?0:4000)}
+    if(e.data.event==='calendly.event_scheduled'&&!done){done=true;log('booked');setTimeout(function(){location.href=THANKS},TEST?6000:4000)}
   });
   var first=now.getHours()>=TODAY_CUTOFF?1:0;
   for(var i=first;i<=AHEAD;i++){(function(i){
