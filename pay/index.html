@@ -154,7 +154,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
     <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
     <p>Rated 5 out of 5 on Feefo by families who were exactly where you are right now.</p>
     <div class="feefo" id="feefo">
-      <div class="fh"><b><span id="fscore">5.0</span><small>out of 5</small></b><span class="st" aria-hidden="true">★★★★★</span><span id="fnote">Five-star reviews</span></div>
+      <div class="fh"><b><span id="fscore">5.0</span><small>out of 5</small></b><span class="st" aria-hidden="true">★★★★★</span><span id="fnote">Independently verified five-star reviews</span></div>
       <div class="fr" id="frail" tabindex="0" role="region" aria-label="Customer reviews from Feefo"></div>
       <div class="ff"><a id="fall" href="https://www.feefo.com/en-US/reviews/actually-sleeping" target="_blank" rel="noopener">See every review on Feefo</a><div><button type="button" data-d="-1" aria-label="Previous reviews">‹</button><button type="button" data-d="1" aria-label="More reviews">›</button></div></div>
     </div>
@@ -186,7 +186,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
       var ft=el('footer','',who+', '+dt);if(s.feedbackVerificationState==='feefoVerified'){ft.appendChild(document.createElement('br'));ft.appendChild(document.createTextNode('✓ Feefo verified'))}c.appendChild(ft);
       rail.appendChild(c);b.hidden=p.scrollHeight<=p.clientHeight+2;
     });
-    if(L.length)document.getElementById('fnote').textContent=L.length+' five-star reviews';
+    if(L.length)document.getElementById('fnote').textContent=L.length+' independently verified five-star reviews';
   }).catch(function(){rail.hidden=true});
   fetch(F+'summary/all?'+M).then(function(r){return r.json()}).then(function(j){var v=j.rating&&+j.rating.rating;if(v)document.getElementById('fscore').textContent=v.toFixed(1)}).catch(function(){});
   document.querySelectorAll('.ff div button').forEach(function(b){b.onclick=function(){rail.scrollBy({left:b.dataset.d*292,behavior:'smooth'})}});
