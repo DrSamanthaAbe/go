@@ -28,7 +28,7 @@
   function draw(host,list,full,score,count){
     if(host.__as)return;host.__as=1;var cap=host.closest&&host.closest('.as-feefo-cap');if(cap)cap.classList.add('scrolled');host.textContent='';host.style.display='block';
     var box=host.appendChild(el('div')),root=box.attachShadow?box.attachShadow({mode:'open'}):box,mini=host.hasAttribute&&host.hasAttribute('data-mini'),st=el('style','',CSS+(mini?MINI:'')),w=el('div','w');root.appendChild(st);root.appendChild(w);
-    var h=el('div','h');if(score){var b=el('b','',score);b.appendChild(el('small','','out of 5 OVERALL RATING'));h.appendChild(b);h.appendChild(stars(Math.round(score)))}h.appendChild(el('em','',count+' independently verified five-star reviews'));w.appendChild(h);
+    var h=el('div','h');if(score){var b=el('b','',score);b.appendChild(el('small','','out of 5 OVERALL RATING'));h.appendChild(b);h.appendChild(stars(Math.round(score)))}/* data-nocount: the page already says it in its own headline above the box */if(!(host.hasAttribute&&host.hasAttribute('data-nocount')))h.appendChild(el('em','',count+' independently verified five-star reviews'));w.appendChild(h);
     if(full){var g=el('div','b');[5,4,3,2,1].forEach(function(n){var k=list.filter(function(r){return Math.round(rate(r))===n}).length,d=el('div');d.appendChild(el('span','',n+' \u2605'));var u=el('u'),i=el('i');i.style.width=(list.length?100*k/list.length:0)+'%';u.appendChild(i);d.appendChild(u);d.appendChild(el('span','',k));g.appendChild(d)});w.appendChild(g)}
     var r=el('div',full?'l':'r');if(!full){r.tabIndex=0;r.setAttribute('role','region');r.setAttribute('aria-label','Customer reviews from Feefo')}
     list.forEach(function(x){r.appendChild(card(x))});w.appendChild(r);
