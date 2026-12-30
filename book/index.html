@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="origin">
+<script>
+/* The same file runs the test copy (/calendar-test/book/) and the real step (/book/). On the test copy the calendar box may only ever show Calendly, so the real thank-you page cannot open in it. */
+window.asTest=location.pathname.indexOf('/calendar-test/')===0;
+if(window.asTest){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content='frame-src https://calendly.com https://*.calendly.com';document.head.appendChild(m)}
+</script>
+<title>You Qualify | Actually Sleeping</title>
+<!-- The booking step after the survey. The survey hands her name, email and phone over after the # so they never go in a web address that gets sent anywhere.
+     They are taken out of the address bar here, before anything else on the page runs. -->
+<script>
+(function(){
+  var d={},h=location.hash.slice(1);
+  if(/(^|&)e=/.test(h)){
+    h.split('&').forEach(function(p){var i=p.indexOf('=');if(i<1)return;var v=p.slice(i+1);try{v=decodeURIComponent(v.replace(/\+(?=\D)/g,' '))}catch(e){}d[p.slice(0,i)]=v.trim()});
+    try{sessionStorage.setItem('asBook',JSON.stringify(d))}catch(e){}
+  }else{try{d=JSON.parse(sessionStorage.getItem('asBook')||'{}')}catch(e){}}
+  history.replaceState(null,'',location.pathname+location.search);
+  window.asMom=d;
+})();
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap');
+:root{--cream:#faf7f1;--ink:#14110d;--soft:#4a443a;--gold:#c9a24b;--line:rgba(201,162,75,.45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Outfit,system-ui,sans-serif;font-size:17px;line-height:1.45}
+.w{max-width:680px;margin:0 auto;padding:22px 16px 40px}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(30px,8vw,38px);line-height:1.15;margin:0 0 8px;text-align:center}
+p{margin:0 auto 8px;max-width:32em;text-align:center;color:var(--soft)}
+p b{color:var(--ink)}
+.ev{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 16px 16px}
+.ev h2{font-weight:700;font-size:clamp(22px,6.2vw,27px);line-height:1.25;margin:0 0 16px;text-align:center;text-wrap:balance}
+.len{display:flex;align-items:center;gap:9px;font-weight:600;color:var(--soft);margin:0 0 14px}
+.len svg{color:var(--ink)}
+.ev p{margin:0 0 22px;max-width:none;text-align:left;color:var(--ink);line-height:1.55}
+.ev h3{font-weight:700;font-size:22px;line-height:1.2;margin:0;padding-top:20px;border-top:1px solid #e9e4d9;text-align:center;scroll-margin-top:8px}
+.days{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin:16px 0 0}
+.d{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 6px 12px;font:inherit;color:var(--ink);cursor:pointer;text-align:center;min-height:92px}
+.d b{display:block;font-size:17px;font-weight:700;line-height:1.2}
+.d i{display:block;font-style:normal;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:27px;line-height:1.2;margin-top:3px}
+.d span{display:block;font-size:14px;color:var(--soft)}
+.d[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.d[aria-pressed=true] span{color:#e9dcc0}
+.d.full:not([aria-pressed=true]){background:transparent;color:#8b8478;border-style:dashed}
+.d.full:not([aria-pressed=true]) span{color:#8b8478}
+.d:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#cal{position:relative;background:#fff;overflow:hidden;height:640px;margin:14px -16px 0;border-top:1px solid #e9e4d9}
+#cal[hidden]{display:block;height:0;margin:0;border:0}
+.f{position:absolute;inset:0 0 auto 0;height:640px;visibility:hidden}
+.f.on{visibility:visible}
+.f iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>You Qualify 🎉</h1>
+  <p>Your family made it through — book your <b>Sleep Gameplan™ Consultation below!</b></p>
+  <p>We only take a limited number of families each month👇</p>
+  <section class="ev">
+    <h2>Sleep Gameplan Call&nbsp;– Actually Sleeping</h2>
+    <div class="len"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6.5V12l3 2"/></svg>45 min</div>
+    <p>We diagnose exactly what's blocking YOUR baby's sleep, guaranteed results in 14 days or you pay nothing. <b>Both partners required</b> (if married/dating/co-parenting), please <b>pick a time that works for BOTH of you</b> so we don't have to cancel! ❤️</p>
+    <h3 id="pick">Select a Day</h3>
+    <div class="days" id="days"></div>
+    <div id="cal" hidden></div>
+  </section>
+</div>
+<script src="https://assets.calendly.com/assets/external/widget.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  /* ---------- settings ---------- */
+  var REAL='https://calendly.com/d/cw7b-dcr-36z/sleep-gameplan-call-actually-sleeping';
+  var AHEAD=2;            /* same window as Calendly: today plus 2 days */
+  var TODAY_CUTOFF=19;    /* after 7pm her time, start with tomorrow */
+  var TEST=window.asTest; /* test copy: ends on our test page, tells nobody */
+  var BOOKED='https://dropoff-instant.sam-783.workers.dev/booked'; /* stops the "didn't pick a time" emails */
+  /* ------------------------------ */
+  if(!window.Calendly){location.replace(REAL);return} /* calendar code blocked on her phone: use the plain Calendly page */
+  var q=new URLSearchParams(location.search),t=q.get('today'),EVENT=REAL;
+  if(TEST&&/^https:\/\/calendly\.com\/[\w\/-]+$/.test(q.get('event')||''))EVENT=q.get('event');
+  var now=t&&/^\d{4}-\d\d-\d\d$/.test(t)?new Date(t+'T09:00:00'):new Date();
+  var mom=window.asMom||{},box=document.getElementById('days'),cal=document.getElementById('cal'),days=[],picked=false,done=false;
+  function log(x){if(!TEST)return;try{var l=JSON.parse(sessionStorage.getItem('asLog')||'[]');l.push(Math.round(performance.now())+' '+x);sessionStorage.setItem('asLog',JSON.stringify(l))}catch(e){}}
+  document.addEventListener('securitypolicyviolation',function(e){log('box tried to open '+e.blockedURI)});
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function name(d,o){return d.toLocaleDateString('en-US',o)}
+  function prefill(){
+    var p={},n=((mom.fn||'')+' '+(mom.ln||'')).trim(),ph=(mom.p||'').replace(/[^\d+]/g,'');
+    if(n)p.name=n; if(mom.e)p.email=mom.e;
+    if(ph)p.customAnswers={a1:(ph[0]==='+'?'':'+')+ph.replace(/\+/g,'')};
+    return p;
+  }
+  function widget(day){
+    var s=iso(day.date),make=document.createElement;
+    /* the calendar may not move the whole page by itself, same as when it was inside the survey */
+    document.createElement=function(x){var n=make.apply(document,arguments);if(String(x).toLowerCase()==='iframe')n.setAttribute('sandbox','allow-forms allow-scripts allow-same-origin');return n};
+    try{Calendly.initInlineWidget({url:EVENT+'?hide_event_type_details=1&hide_gdpr_banner=1&month='+s.slice(0,7)+'&date='+s,parentElement:day.frame,prefill:prefill()})}
+    finally{delete document.createElement}
+    day.win=day.frame.querySelector('iframe').contentWindow;
+  }
+  /* Calendly hands her details over only once, right as its box loads. On a slow phone that is too early and they are lost,
+     so hand them over again each time the box says it is ready, until she picks a time. */
+  function tell(day){
+    var p=prefill(),d={},k;if(day.chose||!day.win)return;
+    if(p.name)d.name=p.name;if(p.email)d.email=p.email;if(p.customAnswers)d.a1=p.customAnswers.a1;
+    for(k in d){day.win.postMessage({event:'calendly.prefill',payload:d},'https://calendly.com');return}
+  }
+  function finish(){
+    if(TEST){setTimeout(function(){location.href='/calendar-test/done/#booked'},6000);return}
+    if(mom.e){var body=JSON.stringify({email:mom.e}),ok=false;
+      try{ok=navigator.sendBeacon(BOOKED,body)}catch(e){}
+      if(!ok)try{fetch(BOOKED,{method:'POST',mode:'no-cors',keepalive:true,body:body}).catch(function(){})}catch(e){}}
+    try{sessionStorage.removeItem('asBook')}catch(e){}
+    setTimeout(function(){location.replace('https://www.actuallysleeping.com/boom-lets-go-now?email='+encodeURIComponent(mom.e||''))},350); /* same address the survey sends her to */
+  }
+  function show(day){
+    cal.hidden=false;
+    days.forEach(function(x){x.btn.setAttribute('aria-pressed',x===day);x.frame.className='f'+(x===day?' on':'')});
+    size(day);
+  }
+  function size(day){var h=Math.max(day.h||0,420);day.frame.style.height=h+'px';if(day.frame.className==="f on"&&!cal.hidden)cal.style.height=h+"px"}
+  window.addEventListener('message',function(e){
+    if(e.origin!=='https://calendly.com'||!e.data||!e.data.event)return;
+    var day=days.filter(function(x){return x.win===e.source})[0];if(!day)return;
+    if(window.asLog)window.asLog(day,e.data);
+    if(e.data.event==='calendly.date_and_time_selected')day.chose=true;
+    else if(!done){tell(day);setTimeout(function(){tell(day)},400)}
+    if(e.data.event==='calendly.page_height'){day.h=parseInt(e.data.payload.height,10)||0;size(day)}
+    if(e.data.event==='calendly.event_scheduled'&&!done){done=true;log('booked');finish()}
+  });
+  var first=now.getHours()>=TODAY_CUTOFF?1:0;
+  for(var i=first;i<=AHEAD;i++){(function(i){
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),b=document.createElement('button'),day={date:d,btn:b,frame:document.createElement('div')};
+    b.type='button';b.className='d';b.setAttribute('aria-pressed','false');
+    var top=document.createElement('b'),num=document.createElement('i'),mo=document.createElement('span');
+    top.textContent=i===0?'Today':i===1?'Tomorrow':name(d,{weekday:'long'});
+    num.textContent=d.getDate();mo.textContent=name(d,{month:'long'});day.small=mo;
+    b.setAttribute('aria-label',top.textContent+', '+name(d,{weekday:'long',month:'long',day:'numeric'}));
+    b.appendChild(top);b.appendChild(num);b.appendChild(mo);b.onclick=function(){picked=true;show(day);document.getElementById('pick').scrollIntoView({behavior:'smooth',block:'start'})};box.appendChild(b);
+    day.frame.className='f';cal.appendChild(day.frame);days.push(day);
+  })(i)}
+  days.forEach(widget);
+  window.asDays=days;
+});
+</script>
+</body>
+</html>
