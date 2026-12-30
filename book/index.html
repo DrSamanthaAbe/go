@@ -55,6 +55,7 @@ p b{color:var(--ink)}
 .ev p{margin:0 0 22px;max-width:none;text-align:left;color:var(--ink);line-height:1.55}
 .ev h3{font-weight:700;font-size:22px;line-height:1.2;margin:0;padding-top:20px;border-top:1px solid #e9e4d9;text-align:center;scroll-margin-top:8px}
 .days{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin:16px 0 0}
+@media(max-width:560px){.days.four{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
 .d{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 6px 12px;font:inherit;color:var(--ink);cursor:pointer;text-align:center;min-height:92px}
 .d b{display:block;font-size:17px;font-weight:700;line-height:1.2}
 .d i{display:block;font-style:normal;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:27px;line-height:1.2;margin-top:3px}
@@ -90,7 +91,7 @@ p b{color:var(--ink)}
 document.addEventListener('DOMContentLoaded',function(){
   /* ---------- settings ---------- */
   var REAL='https://calendly.com/d/cw7b-dcr-36z/sleep-gameplan-call-actually-sleeping';
-  var AHEAD=2;            /* same window as Calendly: today plus 2 days */
+  var AHEAD=3;            /* same window as Calendly: today plus 3 days (normally 2, opened up Dec 30) */
   var TODAY_CUTOFF=19;    /* after 7pm her time, start with tomorrow */
   var TEST=window.asTest; /* test copy: ends on our test page, tells nobody */
   var BOOKED='https://dropoff-instant.sam-783.workers.dev/booked'; /* stops the "didn't pick a time" emails */
@@ -159,6 +160,7 @@ document.addEventListener('DOMContentLoaded',function(){
     b.appendChild(top);b.appendChild(num);b.appendChild(mo);b.onclick=function(){picked=true;show(day);document.getElementById('pick').scrollIntoView({behavior:'smooth',block:'start'})};box.appendChild(b);
     day.frame.className='f';cal.appendChild(day.frame);days.push(day);
   })(i)}
+  if(days.length>3)box.className='days four';
   days.forEach(widget);
   window.asDays=days;
   /* gray out days that are booked out, like Calendly does. Only trusted when it is under 20 minutes old, so a day that opens up is never hidden; otherwise every day can be tapped and Calendly itself says if it is full */
