@@ -113,7 +113,7 @@ h1 em{font-style:italic;color:var(--gold-deep)}
 .vids{margin:16px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 0;overflow:hidden;text-align:left}
 .vids h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:23px;line-height:1.25;letter-spacing:-.005em;margin:0;padding:0 20px 8px;text-wrap:balance}
 .vr{height:150px;margin-top:8px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.vr i{display:block;height:150px;width:calc(var(--w) + 100%);background:#fff 0 0/var(--w) 150px repeat-x;animation:vs 190s linear infinite}
+.vr i{display:block;height:150px;width:calc(var(--w) + 100%);background:0 0/var(--w) 150px repeat-x;animation:vs 190s linear infinite}
 .vr:nth-of-type(2) i{animation-direction:reverse;animation-duration:215s}
 @keyframes vs{to{transform:translate3d(calc(-1 * var(--w)),0,0)}}
 @media (prefers-reduced-motion:reduce){.vr i{animation:none}}
@@ -123,6 +123,42 @@ h1 em{font-style:italic;color:var(--gold-deep)}
 .sam span{display:block;color:var(--soft);font-size:14.5px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px}
 [hidden]{display:none!important}
+@media (max-width:919px){
+  .page{padding-top:12px;gap:16px}
+  .proof{display:contents}
+  .ptop{order:-1;min-width:0;text-align:center}
+  .ptop .stars,.ptop>p{display:none}
+  .tot{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
+  .count{font-size:clamp(50px,14.6vw,72px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+  .count-label{margin:0;max-width:8.2em;font-size:17.5px;line-height:1.18;font-weight:600;color:var(--ink)}
+  .feefo{margin-top:10px;padding:12px 0 11px}
+  .fh{gap:2px 10px;padding:0 14px}
+  .fh b{font-size:31px}
+  .fh b small{font-size:14px}
+  .fh .st{font-size:18px}
+  .fh span:last-child{font-size:14px}
+  .fr{gap:10px;padding:10px 14px 2px;scroll-padding:0 14px}
+  .fc{flex-basis:min(240px,72%);padding:11px 13px;border-radius:12px}
+  .fc .st{font-size:14px}
+  .fc h3{font-size:15px;margin:6px 0 3px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+  .fc.open h3{display:block}
+  .proof .fc p{font-size:14px;line-height:1.4;-webkit-line-clamp:3}
+  .fc button{padding:4px 0 0;font-size:13.5px}
+  .fc footer{padding-top:7px;font-size:12px}
+  .ff{padding:7px 14px 0;font-size:13.5px}
+  .vids{margin-top:10px;padding:12px 0}
+  .vids h2{font-size:clamp(16.5px,4.7vw,21px);line-height:1.22;padding:0 14px 9px;font-variant-numeric:lining-nums}
+  .vrs{--h:132px;position:relative;height:var(--h);overflow:hidden}
+  .vr{--w:calc(var(--h)*37.33333)!important;position:absolute;left:0;top:0;width:var(--w);height:var(--h);margin:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .vr i,.vr:nth-of-type(n) i{width:var(--w);height:var(--h);background-size:var(--w) var(--h);background-repeat:no-repeat;animation:va 195s linear infinite}
+  .vr:nth-of-type(1) i{animation-delay:-130s}
+  .vr:nth-of-type(2) i{animation-delay:-65s}
+  .sam{margin:4px auto 0}
+  /* Someone sent back after a payment that did not go through, or a link that is not complete, sees that message first. */
+  .page:has(#retry:not([hidden])) .ptop,.page:has(#msg:not([hidden])) .ptop{order:0}
+}
+@keyframes va{from{transform:translate3d(calc(2*var(--w)),0,0)}to{transform:translate3d(calc(-1*var(--w)),0,0)}}
+@media (max-width:919px) and (prefers-reduced-motion:reduce){.vr i,.vr:nth-of-type(n) i{animation:none}.vr:nth-of-type(n+2){display:none}}
 @media (min-width:920px){
   .page{grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:26px 44px;padding:38px 28px 56px;align-items:start}
   .proof{grid-column:1;grid-row:1;text-align:left}
@@ -156,8 +192,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
   </div>
 
   <div class="proof">
-    <div class="count">900+</div>
-    <div class="count-label">babies sleeping, and counting</div>
+   <div class="ptop">
+    <div class="tot"><div class="count">900+</div>
+    <div class="count-label">babies sleeping, and counting</div></div>
     <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
     <p>Rated 5 out of 5 on Feefo by families who were exactly where you are right now.</p>
     <div class="feefo" id="feefo">
@@ -167,10 +204,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
     </div>
     <div class="vids" id="vids">
       <h2>150 real clients happy enough to interrupt their day and leave us a 5-star video review</h2>
+      <div class="vrs">
       <div class="vr" style="--w:5600px" aria-hidden="true"><i data-n="1"></i></div>
       <div class="vr" style="--w:5600px" aria-hidden="true"><i data-n="2"></i></div>
       <div class="vr" style="--w:5600px" aria-hidden="true"><i data-n="3"></i></div>
+      </div>
     </div>
+   </div>
     <div class="sam">
       <img src="https://samanthaabrahamson.com/samantha-abrahamson.jpg" alt="Dr. Samantha Abrahamson" width="64" height="64" decoding="async">
       <div><strong>Dr. Samantha Abrahamson</strong><span>Founder, Actually Sleeping</span></div>
@@ -184,8 +224,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
    payment form, and only when this part of the page is near the screen. */
 (function(){
   var v=document.getElementById('vids');
-  function go(){v.querySelectorAll('i').forEach(function(i){i.style.backgroundImage='url(https://go.actuallysleeping.com/img/video-reviews-c'+i.dataset.n+'.webp)'})}
-  function wait(){if(!('IntersectionObserver' in window))return go();var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'600px'});o.observe(v)}
+  var all=v.querySelectorAll('.vr i'),phone=window.matchMedia&&matchMedia('(max-width:919px)').matches;
+  function put(i){var u='https://go.actuallysleeping.com/img/video-reviews-d'+i.dataset.n+'.webp',m=new Image();try{m.fetchPriority='low'}catch(e){}m.onload=function(){i.style.backgroundImage='url('+u+')'};m.src=u}
+  function rest(){for(var k=phone?1:0;k<all.length;k++)put(all[k])}
+  function wait(){if(phone)return setTimeout(rest,4000);if(!('IntersectionObserver' in window))return rest();var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();rest()}},{rootMargin:'600px'});o.observe(v)}
+  /* On a phone this sits at the top, so the first third loads right away and the rest once the payment form is in. */
+  if(phone)put(all[0]);
   if(document.readyState==='complete')wait();else window.addEventListener('load',wait);
 })();
 </script>
