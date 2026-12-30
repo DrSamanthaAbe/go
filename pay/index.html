@@ -110,6 +110,13 @@ h1 em{font-style:italic;color:var(--gold-deep)}
 .ff div{display:none;gap:8px}
 .ff div button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
 @media (hover:hover) and (min-width:700px){.ff div{display:flex}}
+.vids{margin:16px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 0;overflow:hidden;text-align:left}
+.vids h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:23px;line-height:1.25;letter-spacing:-.005em;margin:0;padding:0 20px 8px;text-wrap:balance}
+.vr{height:96px;margin-top:8px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.vr i{display:block;height:96px;width:calc(var(--w) + 100%);background:#fff 0 0/var(--w) 96px repeat-x;animation:vs 130s linear infinite}
+.vr:nth-of-type(2) i{animation-direction:reverse;animation-duration:150s}
+@keyframes vs{to{transform:translate3d(calc(-1 * var(--w)),0,0)}}
+@media (prefers-reduced-motion:reduce){.vr i{animation:none}}
 .sam{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0;text-align:left}
 .sam img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--warm)}
 .sam strong{display:block;font-family:'Playfair Display',Georgia,serif;font-size:19px}
@@ -158,6 +165,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
       <div class="fr" id="frail" tabindex="0" role="region" aria-label="Customer reviews from Feefo"></div>
       <div class="ff"><a id="fall" href="https://business.feefo.com/consumer/who-are-feefo" target="_blank" rel="noopener">How Feefo verifies our reviews</a><div><button type="button" data-d="-1" aria-label="Previous reviews">‹</button><button type="button" data-d="1" aria-label="More reviews">›</button></div></div>
     </div>
+    <div class="vids" id="vids">
+      <h2>150 real clients happy enough to interrupt their day and leave us a 5-star video review</h2>
+      <div class="vr" style="--w:3920px" aria-hidden="true"><i data-n="1"></i></div>
+      <div class="vr" style="--w:3920px" aria-hidden="true"><i data-n="2"></i></div>
+      <div class="vr" style="--w:3840px" aria-hidden="true"><i data-n="3"></i></div>
+    </div>
     <div class="sam">
       <img src="https://samanthaabrahamson.com/samantha-abrahamson.jpg" alt="Dr. Samantha Abrahamson" width="64" height="64" decoding="async">
       <div><strong>Dr. Samantha Abrahamson</strong><span>Founder, Actually Sleeping</span></div>
@@ -166,6 +179,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 34px
 </div>
 <footer>Actually Healthy is the parent company of Actually Sleeping LLC.<br>You are covered by our No Stress Guarantee.</footer>
 
+<script>
+/* Faces from our video reviews. Pictures only: nothing here opens, so nobody leaves the checkout. They load after the
+   payment form, and only when this part of the page is near the screen. */
+(function(){
+  var v=document.getElementById('vids');
+  function go(){v.querySelectorAll('i').forEach(function(i){i.style.backgroundImage='url(https://go.actuallysleeping.com/img/video-reviews-'+i.dataset.n+'.webp)'})}
+  function wait(){if(!('IntersectionObserver' in window))return go();var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'600px'});o.observe(v)}
+  if(document.readyState==='complete')wait();else window.addEventListener('load',wait);
+})();
+</script>
 <script>
 /* Our 5-star Feefo reviews, newest first, live from Feefo. This is a highlights row, not the full list, and the page
    must keep saying so: the heading says "five-star reviews". The link is temporary, see feefo.js. */
