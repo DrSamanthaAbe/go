@@ -31,7 +31,7 @@ body.hint #asSurvey{top:var(--h,46px);height:calc(100% - var(--h,46px))}
     h.hidden=!show;document.body.classList.toggle('hint',show);
     if(show){h.innerHTML='Want a day in '+M(last)+'? Tap the <b>&rsaquo;</b> arrow next to '+M(now)+' '+now.getFullYear()+'.';document.body.style.setProperty('--h',h.offsetHeight+'px')}
   }
-  window.tf.createWidget('tNALmTdl',{container:document.getElementById('asSurvey'),hidden:{page_source:'calendar-test'},redirectTarget:'_top',inlineOnMobile:true,autoFocus:false,
+  window.tf.createWidget('tNALmTdl',{container:document.getElementById('asSurvey'),hidden:{page_source:'calendar-test'},redirectTarget:'_top',inlineOnMobile:true,autoFocus:false,enableSandbox:true,
     onQuestionChanged:function(e){on(e&&e.ref)},iframeProps:{title:'Survey hint test'}});
 })();
 </script>
